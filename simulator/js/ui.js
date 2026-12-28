@@ -45,7 +45,7 @@ const titelFor = x => x.tilstand === 'varsling' ? 'Beredskabsmeddelelse' : x.til
 // Kanalflise til skærmvæggen
 function flise(k, cls = '') {
   const x = paaSkaerm(k.id), m = sendeminut(), pct = (m - x.s) / (x.slut - x.s) * 100;
-  return `<button type="button" class="flise ${cls} ${x.tilstand}" data-do="vaelgKanal" data-id="${k.id}" aria-label="${esc(k.navn)}: ${esc(titelFor(x))}">${sceneFor(x, k.type === 'lokal' ? { farve: '#b8405c' } : k)}<span class="ftekst"><b>${esc(k.type === 'lokal' ? REG[k.region].kaelenavn : k.navn)}</b><em>${esc(titelFor(x))}</em></span>${x.tilstand === 'varsling' || k.type === 'lokal' ? '' : kmark(k.id, 'bug')}<i style="width:${pct}%"></i></button>`;
+  return `<button type="button" class="flise ${cls} ${x.tilstand}" data-do="vaelgKanal" data-id="${k.id}" aria-label="${esc(k.navn)}: ${esc(titelFor(x))}">${sceneFor(x, k.type === 'lokal' ? { farve: '#b8405c' } : k)}<span class="ftekst"><b>${esc(k.type === 'lokal' ? REG[k.region].kaelenavn : k.navn)}</b><em>${esc(titelFor(x))}</em></span>${x.tilstand === 'varsling' || x.tilstand === 'reserve' || k.type === 'lokal' ? '' : kmark(k.id, 'bug')}<i style="width:${pct}%"></i></button>`;
 }
 
 // --- Markdown -----------------------------------------------------------------------
@@ -56,10 +56,10 @@ const dokTitel = f => D.docs[f].match(/^# (.+)$/m)?.[1] || f;
 function md(tekst, fil) {
   const mappe = fil.split('/').slice(0, -1);
   const link = l => {
-    if (/^https?:/.test(l)) return `href="${esc(l)}"`;
-    const [sti, anker] = l.split('#'); if (!sti) return `href="#${dokId(fil)}" data-anker="${esc(anker)}"`;
+    if (/^https?:/.test(l)) return `href="${l}"`;
+    const [sti, anker] = l.split('#'); if (!sti) return `href="#${dokId(fil)}" data-anker="${anker}"`;
     const del = [...mappe]; for (const x of sti.split('/')) x === '..' ? del.pop() : x !== '.' && del.push(x);
-    const m = del.join('/'); return D.docs[m] ? `href="#${dokId(m)}"${anker ? ` data-anker="${esc(anker)}"` : ''}` : 'href="#overblik"';
+    const m = del.join('/'); return D.docs[m] ? `href="#${dokId(m)}"${anker ? ` data-anker="${anker}"` : ''}` : 'href="#overblik"';
   };
   const inl = s => { const kode = []; return esc(s).replace(/`([^`]+)`/g, (_, k) => `\u0001${kode.push(k) - 1}\u0001`).replace(/&lt;br\/?&gt;/g, '<br>').replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, t, l) => `<a ${link(l)}>${t}</a>`).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\u0001(\d+)\u0001/g, (_, i) => `<code>${kode[i]}</code>`); };
   const ud = [], L = tekst.split('\n'); let i = 0;
@@ -67,7 +67,7 @@ function md(tekst, fil) {
     const l = L[i]; let m;
     if (/^<!--/.test(l) || !l.trim()) i++;
     else if ((m = l.match(/^<a id="([\w-]+)"/))) { ud.push(`<a id="x-${m[1]}"></a>`); i++; }
-    else if ((m = l.match(/^```(\w*)/))) { const k = []; while (!/^```/.test(L[++i])) k.push(L[i]); i++; ud.push(m[1] === 'mermaid' ? `<figure class="mermaid" data-kode="${esc(k.join('\n'))}"><p class="tom">Diagrammet hentes …</p></figure>` : `<pre><code>${esc(k.join('\n'))}</code></pre>`); }
+    else if ((m = l.match(/^```(\w*)/))) { const k = []; while (++i < L.length && !/^```/.test(L[i])) k.push(L[i]); i++; ud.push(m[1] === 'mermaid' ? `<figure class="mermaid" data-kode="${esc(k.join('\n'))}"><p class="tom">Diagrammet hentes …</p></figure>` : `<pre><code>${esc(k.join('\n'))}</code></pre>`); }
     else if ((m = l.match(/^(#+) (.+)$/))) { ud.push(`<h${m[1].length} id="x-${esc(slug(m[2]))}">${inl(m[2])}</h${m[1].length}>`); i++; }
     else if (/^\|/.test(l)) { const r = []; while (/^\|/.test(L[i] || '')) r.push(L[i++].slice(1, -1).split(' | ').map(c => c.replace(/^\||\|$/g, '').trim())); const h = r[0], b = r.slice(2), tomt = h.every(x => !x); ud.push(`<div class="rul"><table>${tomt ? '' : `<thead><tr>${h.map(c => `<th>${inl(c)}</th>`).join('')}</tr></thead>`}<tbody>${b.map(x => `<tr>${x.map(c => `<td>${inl(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`); }
     else if (/^[-*] /.test(l)) { const r = []; while (/^[-*] /.test(L[i] || '')) r.push(L[i++].slice(2)); ud.push(`<ul>${r.map(x => `<li>${inl(x)}</li>`).join('')}</ul>`); }

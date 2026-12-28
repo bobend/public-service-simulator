@@ -1,6 +1,6 @@
 // Motoren: tilstand, simuleret tid, hændelser på Rørposten og regler på tværs af systemer.
 const D = window.DPS;
-const DAG = 1440, START_SENDEDAG = 360, SLUT = 1800, NOEGLE = 'dps-simulator-v3', U = D.u, PF = D.pf, DE = D.de, BO = D.bo;
+const DAG = 1440, START_SENDEDAG = 360, SLUT = 1800, NOEGLE = 'dps-simulator-v4', U = D.u, PF = D.pf, DE = D.de, BO = D.bo;
 const byId = l => Object.fromEntries(l.map(x => [x.id, x]));
 const SYS = byId(D.systemer), KAN = byId(D.kanaler), REG = byId(D.regioner), PROG = byId(D.programmer), ROL = byId(D.roller), DIR = byId(D.direktorater), DOM = byId(D.domaener), TYPE = Object.fromEntries(D.haendelser.map(h => [h.type, h]));
 const kopi = x => JSON.parse(JSON.stringify(x));
@@ -11,7 +11,7 @@ function nyTilstand() {
   const planer = {};
   for (const k of D.kanaler) planer[k.id] = laesPlan(D.sendeplan[k.type === 'lokal' ? 'lokal' : k.id]);
   return {
-    v: 3, t: 0, fart: 1, rolle: 'journalist', nr: 0, log: [], koe: {}, nede: {}, gjort: {}, ui: {}, taeller: {},
+    v: 4, t: 0, fart: 1, rolle: 'journalist', nr: 0, log: [], koe: {}, nede: {}, gjort: {}, ui: {}, taeller: {},
     tip: D.start.tip.slice(0, 5).map((x, i) => ({ ...x, id: 't' + i, status: 'ny', set: {}, modt: -20 * i - 5 })), tipNaeste: 5,
     historier: kopi(D.start.historier), koereplan: kopi(D.start.koereplan), koerelaast: false,
     forside: [], push: [], planer, mastPlan: kopi(planer), webPlan: kopi(planer), prog: {}, reserve: {}, reserveAuto: {}, tavleBesked: [],
@@ -29,7 +29,7 @@ function nyTilstand() {
   };
 }
 function hent() {
-  try { const g = JSON.parse(localStorage.getItem(NOEGLE)); if (g && g.v === 3) return g; } catch { /* ingen gemt tilstand */ }
+  try { const g = JSON.parse(localStorage.getItem(NOEGLE)); if (g && g.v === 4) return g; } catch { /* ingen gemt tilstand */ }
   return null;
 }
 let gemTimer;
@@ -205,7 +205,7 @@ for (const s of ['forsiden', 'opslaget', 'masten']) paa('kerne.rettet.v1', s, fo
 paa('opslag.udgivet.v1', 'postkassen', d => { const h = historie(d.historie); nyKlage({ emne: `Kommentar til "${h.titel}"`, fra: 'Følger på sociale medier', type: 'Spørgsmål', tekst: 'Findes den også som noget, man kan læse?', til: 'publikum' }); });
 
 // Børnenyheder: udgaver fra kernen først, derefter de faste. Et udsnit pr. historie.
-const boerneudgave = hid => { const [, hvad, hvorfor, dig] = udgTekst(hid, 'boern').match(/HVAD: (.*) HVORFOR: (.*) DIG: (.*)/); return { historie: hid, titel: historie(hid).titel, hvad, hvorfor, dig, kerne: true }; };
+const boerneudgave = hid => { const m = udgTekst(hid, 'boern').match(/HVAD:\s*(.*?)\s*HVORFOR:\s*(.*?)\s*DIG:\s*(.*)/s), h = historie(hid); return { historie: hid, titel: h.titel, hvad: m ? m[1] : h.manchet, hvorfor: m ? m[2] : '', dig: m ? m[3] : '', kerne: true }; };
 const boernenyt = () => [...Object.keys(S.deling).filter(h => S.deling[h].udg.boern?.status === 'udgivet').map(boerneudgave), ...BO.nyt.filter(n => S.deling[n.historie]?.udg.boern?.status !== 'udgivet')];
 
 // --- Flow og on demand -------------------------------------------------------------------------

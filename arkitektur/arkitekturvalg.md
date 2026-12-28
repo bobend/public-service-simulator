@@ -56,6 +56,7 @@ Laboratoriet kører den samme aften igennem to gange: én gang med dine valg og 
 | Udgivne udgaver med forkert oplysning | Troværdighed |
 | Tabte hændelser | Robusthed |
 | Minutter, til Kvart i Syv kan ses on demand | Værdien af flow på digitale flader |
+| Klip fra Kvart i Syv | Hvor meget af udsendelsen der lever videre som selvstændige klip |
 | Forkerte tider i guiden | Om publikum kan stole på planen |
 
 ## Hvad målingen ikke siger
@@ -66,7 +67,7 @@ Tid, hændelser og fejl kommer fra simulatorens motor. Arbejdsminutter er antage
 
 1. Beskriv valget og mulighederne under `arkitekturvalg` i `data/udgivelse.mjs`.
 2. Lad motoren i `simulator/js/motor.js` læse valget med `valgt('dit-id')`.
-3. Tilføj en måling i `koerAften`, hvis de fem ikke viser forskellen.
+3. Tilføj en måling i `koerAften`, hvis de seks ikke viser forskellen.
 4. Skriv resultatet ind i [beslutningerne](beslutninger.md).
 
 Oplagte næste valg er fælles eller lokal afvikling i regionerne, eget eller fælles leveringsnetværk og personalisering med eller uden login.

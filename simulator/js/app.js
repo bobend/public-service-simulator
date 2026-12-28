@@ -54,22 +54,41 @@ VIEW.wiki = () => dokSide('wiki/README.md');
 VIEW.arkitektur = () => dokSide('arkitektur/README.md');
 function dokSide(f) { const m = f.split('/')[0], l = Object.keys(D.docs).filter(x => x.startsWith(m + '/')).sort((a, b) => (a.includes('README') ? -1 : b.includes('README') ? 1 : 0) || a.split('/').length - b.split('/').length || dokTitel(a).localeCompare(dokTitel(b), 'da')); return `<div class="dok"><nav aria-label="Sider">${l.map(x => `<a href="#${dokId(x)}"${x === f ? ' aria-current="page"' : ''}>${esc(dokTitel(x))}</a>`).join('')}</nav><article class="md">${md(D.docs[f], f)}</article></div>`; }
 
+const SIDEHOVED = { design: ['Designmanual', 'Logo, kanalmærker, farver og det, seerne møder mellem programmerne.'], systemkort: ['Systemkort', `De ${D.systemer.length} systemer i otte domæner. De fleste taler sammen gennem Rørposten.`], flader: ['Web og apps', 'Sådan møder borgerne DPS lige nu.'], organisation: ['Organisation', 'Hvem gør hvad, hvor store er de, og hvem ejer systemerne?'], laboratorium: ['Laboratoriet', 'Skift arkitekturvalg, og se, hvad de gør ved en almindelig torsdag.'] };
+const fokusSpor = (boks, akt) => {
+  if (!akt || !boks.contains(akt)) return null;
+  if (akt.id) return { id: akt.id, sel: 'selectionStart' in akt ? [akt.selectionStart, akt.selectionEnd] : null };
+  let q = akt.tagName.toLowerCase();
+  if (akt.dataset.do) q = [...akt.attributes].filter(a => a.name.startsWith('data-')).map(a => `[${a.name}="${CSS.escape(a.value)}"]`).join('');
+  else if (akt.tagName === 'A' && akt.getAttribute('href')) q = `a[href="${CSS.escape(akt.getAttribute('href'))}"]`;
+  const alle = [...boks.querySelectorAll(q)], idx = alle.indexOf(akt);
+  return idx >= 0 ? { q, idx } : null;
+};
+const genskabFokus = (boks, spor) => {
+  if (!spor) return;
+  const e = spor.id ? document.getElementById(spor.id) : boks.querySelectorAll(spor.q)[spor.idx];
+  e?.focus({ preventScroll: true });
+  if (spor.sel && spor.sel[0] !== null) try { e.setSelectionRange(...spor.sel); } catch { /* ikke et tekstfelt */ }
+};
+let sidst = '', sidstHtml = '', sidstFane = '', sidstMenu = '', sidstUr = '', sidstScen = '', sidstLab = '';
 function tegnMenu() {
   const r = rute(), a = (id, n, x = '') => `<a href="#${id}"${r === id || (id === 'wiki' && r.startsWith('d-wiki')) || (id === 'arkitektur' && r.startsWith('d-arkitektur')) ? ' aria-current="page"' : ''}>${esc(n)}${x}</a>`;
-  document.getElementById('menu').innerHTML = `<div>${a('overblik', 'Overblik')}${a('wiki', 'Wiki')}${a('arkitektur', 'Arkitektur')}${a('organisation', 'Organisation')}${a('systemkort', 'Systemkort')}${a('laboratorium', 'Laboratoriet', afviger().length ? '<i class="prik gul" title="Afviger fra målarkitekturen"></i>' : '')}${a('flader', 'Web og apps')}${a('design', 'Designmanual')}</div>${D.domaener.map(d => `<div><h2>${esc(d.navn)}</h2>${D.systemer.filter(s => s.dom === d.id).map(s => a(s.id, s.navn, S.nede[s.id] !== undefined ? '<i class="prik" title="Nede"></i>' : s.sim ? '' : '<small>beskrevet</small>')).join('')}</div>`).join('')}<div>${knap('nulstil', S.ui.sikker ? 'Klik igen for at nulstille' : 'Begynd forfra', {}, 'stille')}</div>`;
+  const mh = `<div>${a('overblik', 'Overblik')}${a('wiki', 'Wiki')}${a('arkitektur', 'Arkitektur')}${a('organisation', 'Organisation')}${a('systemkort', 'Systemkort')}${a('laboratorium', 'Laboratoriet', afviger().length ? '<i class="prik gul" title="Afviger fra målarkitekturen"></i>' : '')}${a('flader', 'Web og apps')}${a('design', 'Designmanual')}</div>${D.domaener.map(d => `<div><h2>${esc(d.navn)}</h2>${D.systemer.filter(s => s.dom === d.id).map(s => a(s.id, s.navn, S.nede[s.id] !== undefined ? '<i class="prik" title="Nede"></i>' : s.sim ? '' : '<small>beskrevet</small>')).join('')}</div>`).join('')}<div>${knap('nulstil', S.ui.sikker ? 'Klik igen for at nulstille' : 'Begynd forfra', {}, 'stille')}</div>`;
+  if (mh !== sidstMenu) { const n = document.getElementById('menu'), fp = fokusSpor(n, document.activeElement); n.innerHTML = mh; sidstMenu = mh; genskabFokus(n, fp); }
 }
 function tegnTop() {
-  const d = dato();
-  document.getElementById('ur').innerHTML = `<b>${tidspunkt(S.t)}</b><span>${['Søndag', 'Mandag', 'Tirsdag', 'Onsdag', 'Torsdag', 'Fredag', 'Lørdag'][d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}</span>`;
-  document.querySelectorAll('#fart button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === S.fart));
+  const d = dato(), uh = `<b>${tidspunkt(S.t)}</b><span>${['Søndag', 'Mandag', 'Tirsdag', 'Onsdag', 'Torsdag', 'Fredag', 'Lørdag'][d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}</span>`;
+  if (uh !== sidstUr) { document.getElementById('ur').innerHTML = uh; sidstUr = uh; }
+  document.querySelectorAll('#fart button').forEach(b => { const p = String(+b.dataset.v === S.fart); if (b.getAttribute('aria-pressed') !== p) b.setAttribute('aria-pressed', p); });
   const r = document.getElementById('rolle'); if (document.activeElement !== r || r.value !== S.rolle) r.value = S.rolle;
-  const st = scenTrin(), el = document.getElementById('scen');
-  el.innerHTML = st ? `<b>${esc(st.s.titel)}</b>${st.n === st.s.trin.length ? '<span>Forløbet er gennemført. Se sporene i Rørposten.</span><a class="knap lille" href="#roerposten">Åbn Rørposten</a>' : `<span>Trin ${st.n + 1} af ${st.s.trin.length}: ${esc(st.s.trin[st.n][1])}</span>${rute() !== st.s.trin[st.n][2] ? `<a class="knap lille" href="#${st.s.trin[st.n][2]}">Gå til ${esc(SYS[st.s.trin[st.n][2]]?.navn || 'Laboratoriet')}</a>` : ''}`}${knap('slutScenarie', 'Afslut', {}, 'lille stille')}` : '';
+  const st = scenTrin(), el = document.getElementById('scen'), maal = st && st.n < st.s.trin.length ? st.s.trin[st.n][2] : '';
+  const sh = st ? `<b>${esc(st.s.titel)}</b>${st.n === st.s.trin.length ? '<span>Forløbet er gennemført. Se sporene i Rørposten.</span><a class="knap lille" href="#roerposten">Åbn Rørposten</a>' : `<span>Trin ${st.n + 1} af ${st.s.trin.length}: ${esc(st.s.trin[st.n][1])}</span>${rute() !== maal ? `<a class="knap lille" href="#${maal}">Gå til ${esc(SYS[maal]?.navn || SIDEHOVED[maal]?.[0] || 'Overblik')}</a>` : ''}`}${knap('slutScenarie', 'Afslut', {}, 'lille stille')}` : '';
+  if (sh !== sidstScen) { const fp = fokusSpor(el, document.activeElement); el.innerHTML = sh; sidstScen = sh; genskabFokus(el, fp); }
   el.hidden = !st;
-  const lv = afviger(), le = document.getElementById('labnote'); le.hidden = !lv.length || rute() === 'laboratorium'; le.innerHTML = lv.length ? `<span>Du prøver: ${esc(lv.map(a => valgnavn(S.valg, a.id)).join(', '))}</span><a href="#laboratorium">Åbn Laboratoriet</a>` : '';
+  const lv = afviger(), le = document.getElementById('labnote'), lh = lv.length ? `<span>Du prøver: ${esc(lv.map(a => valgnavn(S.valg, a.id)).join(', '))}</span><a href="#laboratorium">Åbn Laboratoriet</a>` : '';
+  le.hidden = !lv.length || rute() === 'laboratorium';
+  if (lh !== sidstLab) { const fp = fokusSpor(le, document.activeElement); le.innerHTML = lh; sidstLab = lh; genskabFokus(le, fp); }
 }
-const SIDEHOVED = { design: ['Designmanual', 'Logo, kanalmærker, farver og det, seerne møder mellem programmerne.'], systemkort: ['Systemkort', `De ${D.systemer.length} systemer i otte domæner. De fleste taler sammen gennem Rørposten.`], flader: ['Web og apps', 'Sådan møder borgerne DPS lige nu.'], organisation: ['Organisation', 'Hvem gør hvad, hvor store er de, og hvem ejer systemerne?'], laboratorium: ['Laboratoriet', 'Skift arkitekturvalg, og se, hvad de gør ved en almindelig torsdag.'] };
-let sidst = '', sidstHtml = '', sidstFane = '';
 function tegn(tving) {
   const r = rute(), m = document.getElementById('main'), s = SYS[r], dokf = DOK[r];
   tegnMenu(); tegnTop();
@@ -81,9 +100,9 @@ function tegn(tving) {
       : `<div class="ind">${er === 'berørt' ? `<p class="note obs">Systemet kører, men ${esc(s.deps.filter(d => S.nede[d] !== undefined).map(d => SYS[d].navn).join(' og '))} er nede. Noget kan være forsinket.</p>` : ''}${VIEW[s.id] ? VIEW[s.id]() : `<section class="kort"><p class="note">${esc(s.navn)} er beskrevet i arkitekturen, men har endnu ikke et klikbart skærmbillede.</p>${systemInfo(s)}</section>`}</div>`);
   } else h = (SIDEHOVED[r] ? `<header class="hoved" style="--df:var(--fyld)"><div><h1>${SIDEHOVED[r][0]}</h1><p>${SIDEHOVED[r][1]}</p></div></header><div class="ind">${VIEW[r]()}</div>` : VIEW[r]());
   if (h !== sidstHtml || tving) {
-    const ny = r !== sidst, akt = document.activeElement, id = m.contains(akt) ? akt.id : '', sel = id && 'selectionStart' in akt ? [akt.selectionStart, akt.selectionEnd] : null, rul = Object.fromEntries([...m.querySelectorAll('[data-rul]')].map(e => [e.dataset.rul, e.scrollLeft])), indre = ny ? [] : ruller(m).map(e => [e.scrollLeft, e.scrollTop, vindueId(e)]);
+    const ny = r !== sidst, fp = ny ? null : fokusSpor(m, document.activeElement), rul = Object.fromEntries([...m.querySelectorAll('[data-rul]')].map(e => [e.dataset.rul, e.scrollLeft])), indre = ny ? [] : ruller(m).map(e => [e.scrollLeft, e.scrollTop, vindueId(e)]);
     m.innerHTML = h; if (r !== 'flader') document.body.classList.remove('fuld'); m.className = 'r-' + (dokf || r === 'wiki' || r === 'arkitektur' ? 'dok' : r); sidstHtml = h;
-    if (id && !ny) { const e = document.getElementById(id); e?.focus({ preventScroll: true }); if (sel && sel[0] !== null) try { e.setSelectionRange(...sel); } catch { /* ikke et tekstfelt */ } }
+    if (!ny) genskabFokus(m, fp);
     m.querySelectorAll('[data-rul]').forEach(e => { e.scrollLeft = !ny && e.dataset.rul in rul ? rul[e.dataset.rul] : Math.max(0, (sendeminut() - 360) * 3.2 - 80); });
     if (!ny) ruller(m).forEach((e, i) => { if (indre[i]?.[2] === vindueId(e) && !e.dataset.rul) [e.scrollLeft, e.scrollTop] = indre[i]; });
     if (r === 'maaleren') tegnGraf();

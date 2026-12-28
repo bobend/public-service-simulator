@@ -18,6 +18,7 @@ flowchart LR
   kerne --> l[Radioindslag]
   kerne --> k[Kort lodret video]
   kerne --> b[Billedserie]
+  kerne --> bo[Børneudgave]
   a --> web[(dps.example<br/>og DPS Nyt)]
   p --> web
   t --> flow[(Kvart i Syv)]
@@ -26,6 +27,7 @@ flowchart LR
   l --> lyt[(DPS Lyt)]
   k --> some[(Sociale medier)]
   b --> some
+  bo --> halv[(Halvstor og<br/>Kvart over Seks)]
 ```
 
 | Lag | Indhold | Ejer |
