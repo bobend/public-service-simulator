@@ -98,12 +98,25 @@ Beslutningerne er korte og kan ændres. En ny beslutning erstatter en gammel, me
 **Fravalgt:** Automatisk navngivning af personer og automatisk udgivelse.
 **Konsekvens:** Hver arbejdsgang har et trin, hvor et menneske godkender. Det koster tid og er meningen. Se [medieanalyse](medieanalyse.md).
 
+## B-17: Børnenyheder er en udgave, ikke et særskilt system
+
+**Valgt:** Børneudgaven laves i Pulten af samme kerne som de andre udgaver. En redaktionschef udgiver den.
+**Fravalgt:** En selvstændig børneredaktion med eget udgivelsessystem og automatisk omskrivning med AI.
+**Konsekvens:** Rettelser når også børnene, men en redaktionschef skal være på arbejde før kl. 18.15. Se [Børn og digitale flader](boern.md).
+
+## B-18: Designet har én kilde
+
+**Valgt:** Former, farver og regler ligger ét sted og hentes af grafik på tv, web og apps.
+**Fravalgt:** En manual som dokument, der tegnes af hver for sig.
+**Konsekvens:** En fejl i kilden når alle flader på én gang. Derfor kontrolleres kontrast og mærker, før en ændring slipper igennem. Se [designmanualen](../wiki/designmanual.md).
+
 ## Åbne beslutninger
 
 - Skal Bavnen eller varsling i DAB+ have førsteprioritet?
 - Hvor meget må live forsinkes for at få bedre undertekster?
 - Skal tegnsprog sendes på sin egen kanal, når antenne-tv ikke kan vælge spor?
 - Skal de regionale redaktioner have fuldt lokalt playout eller kun en nødløsning?
+- Skal øen Pjat have sin egen app eller være en børnetilstand i DPS Se?
 - Hvor meget må en udgave til sociale medier afvige fra kernen, før den er en ny historie?
 - Skal Strømmen bygges af DPS selv eller deles med andre public service-medier?
 - Hvor længe skal afspilningsdata gemmes?

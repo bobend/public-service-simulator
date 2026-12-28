@@ -21,7 +21,7 @@ export const kanaler = [
   { id: 'et', navn: 'DPS Ét', type: 'tv', kort: 'Den brede hovedkanal', farve: '#8e1230' },
   { id: 'nu', navn: 'DPS Nu', type: 'tv', kort: 'Nyheder og debat hele døgnet', farve: '#c8202f' },
   { id: 'lup', navn: 'DPS Lup', type: 'tv', kort: 'Dokumentar, kultur og fordybelse', farve: '#2f4a6d' },
-  { id: 'pjat', navn: 'DPS Pjat', type: 'tv', kort: 'Børn fra 3 til 10 år', farve: '#e0761a' },
+  { id: 'pjat', navn: 'DPS Pjat', type: 'tv', kort: 'Børn fra 3 til 12 år', farve: '#e0761a' },
   { id: 'ord', navn: 'DPS Ord', type: 'radio', kort: 'Tale, nyheder og samtale', farve: '#5a3a66' },
   { id: 'stroem', navn: 'DPS Strøm', type: 'radio', kort: 'Musik og aktualitet for de mange', farve: '#0c6f7c' },
   { id: 'puls', navn: 'DPS Puls', type: 'radio', kort: 'Ny musik og unge stemmer', farve: '#b3285f' },
@@ -34,7 +34,7 @@ export const flader = [
   { id: 'app-nyt', navn: 'DPS Nyt', kort: 'Nyhedsapp med push og regionalt udsnit' },
   { id: 'app-se', navn: 'DPS Se', kort: 'Streaming af tv, direkte og on demand' },
   { id: 'app-lyt', navn: 'DPS Lyt', kort: 'Radio, podcast og koncerter' },
-  { id: 'app-pjat', navn: 'DPS Pjat', kort: 'Børneapp uden login, reklamer og uendelig scroll' },
+  { id: 'app-pjat', navn: 'DPS Pjat', kort: 'Børneapp med øen Pjat og Halvstor. Uden login, reklamer og uendelig scroll' },
 ];
 
 export const direktorater = [
@@ -43,7 +43,7 @@ export const direktorater = [
   { id: 'nyheder', navn: 'DPS Nyheder', leder: 'Anders Holm-Kjærulf', titel: 'Nyhedsdirektør', ansatte: 520, budget: 690, opgave: 'Nyheder, aktualitet, sport og vejr til alle flader.',
     afd: [['Centralredaktionen', 'Prioriterer dagens historier og driver DPS Nu.'], ['Politik og samfund', 'Dækker Rigsdagen, regionsråd og vejrforhandlinger.'], ['Undersøgende redaktion', 'Lange historier, aktindsigter og dataanalyser.'], ['Verificering og data', 'Kontrollerer kilder, billeder og påstande, før de udgives.'], ['Udland', 'Korrespondenter i ni byer og en i Doggerhavn ved lavvande.'], ['Sport', 'Fodbold, håndbold og ringridning på nationalt niveau.'], ['Vejrredaktionen', 'Formidler både det vedtagne og det faktiske vejr.']] },
   { id: 'indhold', navn: 'DPS Indhold', leder: 'Fatima Rosenlund', titel: 'Indholdsdirektør', ansatte: 430, budget: 1010, opgave: 'Drama, underholdning, børn, fakta og indkøbte programmer.',
-    afd: [['Drama', 'Udvikler egne serier. Mindst én scene pr. sæson skal foregå i dagslys.'], ['Underholdning', 'Store fredagsprogrammer, quiz og dyster.'], ['Børn og unge', 'DPS Pjat, app og skoleindhold.'], ['Fakta og kultur', 'Dokumentar, historie, videnskab og kunst.'], ['Indkøb og koproduktion', 'Køber serier og film og forhandler med udenlandske partnere.']] },
+    afd: [['Drama', 'Udvikler egne serier. Mindst én scene pr. sæson skal foregå i dagslys.'], ['Underholdning', 'Store fredagsprogrammer, quiz og dyster.'], ['Børn og unge', 'DPS Pjat, øen med figurerne, nyheder på Halvstor og skoleindhold.'], ['Fakta og kultur', 'Dokumentar, historie, videnskab og kunst.'], ['Indkøb og koproduktion', 'Køber serier og film og forhandler med udenlandske partnere.']] },
   { id: 'lyd', navn: 'DPS Lyd og Musik', leder: 'Jeppe Tangsø', titel: 'Lyd- og musikdirektør', ansatte: 410, budget: 480, opgave: 'Landsdækkende radio, podcast, orkester og kor.',
     afd: [['Radioredaktionerne', 'DPS Ord, Strøm, Puls og Klang.'], ['Podcast', 'Originale lydserier og genudgivelser.'], ['Musikredaktionen', 'Vælger musik og passer på danskandelen.'], ['DPS Symfonikerne og Koret', '92 musikere, 48 sangere og en triangel med egen forsikring.']] },
   { id: 'regioner', navn: 'DPS Regioner', leder: 'Karna Bølling', titel: 'Regionsdirektør', ansatte: 385, budget: 370, opgave: 'Syv lokale radiokanaler og regionale nyheder til tv, web og apps.',
@@ -203,6 +203,8 @@ export const programmer = [
   p('kutter', 'Kutteren Kirsten', 'ekstern', 'Børn', 30, 'skib', 3, 'En lille kutter med store meninger.'),
   p('taelmed', 'Tæl med fårene', 'egen', 'Børn', 30, 'faar', 5, 'Matematik for de mindste. Fårene er meget tålmodige.'),
   p('monsterskole', 'Monsterskolen', 'indkøb', 'Børn', 30, 'mose', 2, 'Canadisk animation med dansk tale og én skånsk trold.', { visn: 40, udloeber: '2027-12-31' }),
+  p('pjatoe', 'Øen Pjat', 'egen', 'Børn', 15, 'pjatoe', 4, 'En sky, en kartoffel og seks venner på en ø, der næsten ligger stille.'),
+  p('kvartoverseks', 'Kvart over Seks', 'egen', 'Børn', 15, 'boernenyt', 5, 'Dagens nyheder til børn fra 8 til 12 år. En halv time før de voksne får deres.'),
   p('pjatsover', 'Pjat sover', 'egen', 'Børn', 600, 'soevn', 5, 'Kanalen er gået i seng. Vis hensyn.', { flex: true }),
   p('kartoffel', 'Natkartoflen', 'egen', 'Langsom-tv', 300, 'kartoffel', 2, 'En samsøkartoffel, direkte, hele natten.', { flex: true }),
   // radio
@@ -224,7 +226,7 @@ export const sendeplan = {
   et: '06:00 morgenvagten|10:00 traktor|12:00 nytkort|12:30 thistlewood|13:30 kartoffeldysten|14:30 toldboden|15:30 haveskuret|16:30 faerge|17:15 hammeren|18:00 syvpaastribe|18:45 kvart|19:20 vejrforliget|20:00 kartoffeldysten|21:00 slusen|22:00 nytkort|22:30 fjeldpolitiet|23:30 toldboden|24:30 kartoffel',
   nu: '06:00 morgenvagten|10:00 doegnet|12:00 nytkort|13:00 doegnet|17:00 grundlag|18:00 doegnet|18:45 kvart|19:20 doegnet|21:00 grundlag|22:00 nytkort|23:00 doegnet',
   lup: '06:00 traktor|10:00 mosen|11:00 vaadvinter|12:00 koncert|14:00 forliget|15:00 mosen|16:00 hylde37|17:00 vaadvinter|18:00 mosen|19:00 forliget|20:00 vaadvinter|21:00 gartenhaus|22:00 hylde37|23:00 koncert|25:00 kartoffel',
-  pjat: '06:00 taelmed|06:30 kutter|07:00 bent|07:30 monsterskole|08:00 taelmed|08:30 kutter|09:00 bent|09:30 monsterskole|10:00 kutter|10:30 taelmed|11:00 bent|11:30 kutter|12:00 monsterskole|12:30 taelmed|13:00 bent|13:30 kutter|14:00 taelmed|14:30 monsterskole|15:00 bent|15:30 kutter|16:00 taelmed|16:30 bent|17:00 monsterskole|17:30 kutter|18:00 bent|18:30 taelmed|19:00 kutter|19:30 bent|20:00 pjatsover',
+  pjat: '06:00 taelmed|06:30 kutter|07:00 bent|07:30 monsterskole|08:00 taelmed|08:30 kutter|09:00 bent|09:30 monsterskole|10:00 kutter|10:30 taelmed|11:00 bent|11:30 kutter|12:00 monsterskole|12:30 taelmed|13:00 bent|13:30 kutter|14:00 taelmed|14:30 monsterskole|15:00 bent|15:30 kutter|16:00 taelmed|16:30 bent|17:00 monsterskole|17:30 kutter|18:00 pjatoe|18:15 kvartoverseks|18:30 taelmed|19:00 kutter|19:30 bent|20:00 pjatsover',
   ord: '06:00 ordetsmorgen|09:00 spoerg|11:45 fiskeri|12:00 ordetsmorgen|15:00 spoerg|17:45 fiskeri|18:00 ordetsmorgen|21:00 spoerg|23:45 fiskeri|24:00 natradio',
   stroem: '06:00 stroemmorgen|10:00 ingenting|14:00 stroemmorgen|18:00 ingenting|22:00 natradio',
   puls: '06:00 pulszonen|12:00 pulszonen|16:00 pulszonen|22:00 natradio',

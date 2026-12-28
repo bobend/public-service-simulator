@@ -45,6 +45,8 @@ Indkøbte programmer skal igennem kontrakt, levering, teknisk kontrol og tekstni
 | **Kutteren Kirsten** | Børn | Ekstern | En lille kutter med store meninger. |
 | **Tæl med fårene** | Børn | Egen | Matematik for de mindste. Fårene er meget tålmodige. |
 | **Monsterskolen** | Børn | Indkøb | Canadisk animation med dansk tale og én skånsk trold. |
+| **Øen Pjat** | Børn | Egen | En sky, en kartoffel og seks venner på en ø, der næsten ligger stille. |
+| **Kvart over Seks** | Børn | Egen | Dagens nyheder til børn fra 8 til 12 år. En halv time før de voksne får deres. |
 | **Pjat sover** | Børn | Egen | Kanalen er gået i seng. Vis hensyn. |
 | **Natkartoflen** | Langsom-tv | Egen | En samsøkartoffel, direkte, hele natten. |
 | **Ordets morgen** | Radio | Egen | Interview, analyse og lange tænkepauser. |

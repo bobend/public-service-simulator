@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url';
 import * as V from '../data/verden.mjs';
 import * as U from '../data/udgivelse.mjs';
 import * as PF from '../data/platform.mjs';
+import * as DE from '../data/design.mjs';
+import * as BO from '../data/boern.mjs';
 import * as START from '../data/startindhold.mjs';
 import { afdelingstekster as T } from '../data/afdelingstekster.mjs';
 
@@ -120,6 +122,20 @@ ${t.kendt}
 blok('arkitektur/indholdsmodel.md', 'udgaver', tabel(['Udgave', 'Hvor', 'Ejes af', 'Form', 'Ved rettelse'], U.udgavetyper.map(u => [`**${u.navn}**`, u.hvor, u.ejer, u.form, u.auto ? 'Opdateres fra kernen' : 'Skal laves om af redaktionen'])));
 blok('arkitektur/planlaegning.md', 'modeller', tabel(['Model', 'Hvad sker der?', 'Eksempler'], U.modeller.map(m => [`**${m.navn}**`, m.om, Object.entries(U.programmodel).filter(([, v]) => v === m.id).slice(0, 3).map(([k]) => prog[k].titel).join(', ')])));
 blok('arkitektur/live-og-events.md', 'strategier', tabel(['Regel', 'Hvad sker der?'], U.strategier.map(m => [`**${m.navn}**`, m.om])));
+krav(BO.nyt.every(n => START.historier.some(h => h.id === n.historie)), 'Børnenyhed uden historie');
+krav(V.kanaler.every(k => DE.maerker[k.type === 'lokal' ? 'lokal' : k.id]), 'Kanal uden mærke');
+const lys = h => { const [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(x => x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b; };
+for (const f of DE.farver) { const [a, b] = [lys(f.hex), lys(f.paa)].sort((x, y) => y - x); krav((a + .05) / (b + .05) >= 4.5, `For lav kontrast: ${f.navn}`); }
+blok('wiki/designmanual.md', 'farver', tabel(['Farve', 'Kode', 'Tekst på farven', 'Bruges til'], DE.farver.map(f => [`**${f.navn}**`, '`' + f.hex + '`', '`' + f.paa + '`', f.brug])));
+blok('wiki/designmanual.md', 'maerker', tabel(['Mærke', 'Idé'], Object.values(DE.maerker).map(m => [`**${m.navn}**`, m.ide])));
+blok('wiki/designmanual.md', 'elementer', tabel(['Element', 'Hvad sker der?', 'Varighed', 'Regel'], DE.elementer.map(e => [`**${e.navn}**`, e.om, e.tid, e.regel])));
+blok('wiki/designmanual.md', 'regler', DE.regler.map(r => `- **${r[0]}:** ${r[1]}`).join('\n'));
+blok('wiki/boernefigurer.md', 'figurer', BO.figurer.map(f => `### ${f.navn}\n\n*${f.kort}*\n\n${tabel(['', ''], [['Hvad er det?', f.hvad], ['Udseende', f.udseende], ['Karakter', f.karakter], ['Kan', f.kan], ['Synes, det er svært', f.svaert], ['Bor', f.sted], ['Leg på øen', f.leg]])}\n\n> ${f.siger[0]}`).join('\n\n'));
+const svg = (vb, farve, d) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" fill="${farve}"><path d="${d}"/></svg>\n`, hel = DE.logo.dele.map(x => x[1]).join('');
+mkdirSync(join(rod, 'design/logo'), { recursive: true });
+skriv('design/logo/dps-roedgroed.svg', svg(`0 0 ${DE.logo.bredde} ${DE.logo.hoejde}`, '#8e1230', hel)); skriv('design/logo/dps-floede.svg', svg(`0 0 ${DE.logo.bredde} ${DE.logo.hoejde}`, '#fff6e8', hel));
+for (const [id, m] of Object.entries(DE.maerker)) skriv(`design/logo/maerke-${id}.svg`, svg('0 0 120 120', id === 'halvstor' ? '#3d2a78' : V.kanaler.find(k => k.id === id)?.farve || '#8e1230', m.form));
+
 blok('arkitektur/tilgaengelighed.md', 'tjenester', tabel(['Tjeneste', 'Hvad er det?', 'Mål kl. 17-24'], PF.tjenester.map(t => [`**${t.navn}**`, t.om, t.maal + ' %'])));
 blok('arkitektur/tilgaengelighed.md', 'live', tabel(['Metode', 'Forsinkelse', 'Fejl i ord', 'Bruges, når'], PF.livetekst.map(t => [`**${t.navn}**`, `${tal(t.forsink)} sek.`, `${tal(t.fejl)} %`, t.om])));
 blok('arkitektur/sendekaede.md', 'led', tabel(['Led', 'Ben A', 'Ben B', 'Opgave'], PF.kaede.map(t => [`**${t.navn}**`, t.a, t.b, t.om])));
@@ -179,7 +195,7 @@ for (const [f, t] of Object.entries({ ...docs, 'README.md': readFileSync(join(ro
 }
 
 // --- Simulator -------------------------------------------------------------
-skriv('simulator/js/data.js', `// Genereret af tools/build.mjs. Ret i data/, wiki/ eller arkitektur/ i stedet.\nwindow.DPS = ${JSON.stringify({ ...V, u: { ...U }, pf: { ...PF }, start: { ...START }, docs })};\n`.replaceAll('</', '<\\/'));
+skriv('simulator/js/data.js', `// Genereret af tools/build.mjs. Ret i data/, wiki/ eller arkitektur/ i stedet.\nwindow.DPS = ${JSON.stringify({ ...V, u: { ...U }, pf: { ...PF }, de: { ...DE }, bo: { ...BO }, start: { ...START }, docs })};\n`.replaceAll('</', '<\\/'));
 
 if (forældet.length) fejl.push('Ikke opdateret, kør node tools/build.mjs: ' + forældet.join(', '));
 if (fejl.length) { console.error('Fejl:\n- ' + fejl.join('\n- ')); process.exit(1); }

@@ -1,4 +1,4 @@
-// Røgtest: åbner alle sider og gennemfører alle 14 forløb i en rigtig browser.
+// Røgtest: åbner alle sider og gennemfører alle 16 forløb i en rigtig browser.
 // Kræver Playwright med Chromium. Brug: node tools/roegtest.mjs [sider|forloeb|alt] [mappe til skærmbilleder]
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
@@ -18,7 +18,7 @@ await forfra();
 
 // Alle sider på bred, smal og telefonskærm
 if (del !== 'forloeb') {
-const ruter = await p.evaluate(() => ['overblik', 'wiki', 'arkitektur', 'systemkort', 'flader', 'organisation', 'laboratorium', ...D.systemer.map(s => s.id), ...Object.keys(DOK)]);
+const ruter = await p.evaluate(() => ['overblik', 'wiki', 'arkitektur', 'systemkort', 'flader', 'organisation', 'laboratorium', 'design', ...D.systemer.map(s => s.id), ...Object.keys(DOK)]);
 for (const [navn, w] of [['bred', 1440], ['smal', 700], ['telefon', 375]]) {
   await p.setViewportSize({ width: w, height: 900 });
   for (const r of ruter) {
@@ -31,7 +31,7 @@ for (const [navn, w] of [['bred', 1440], ['smal', 700], ['telefon', 375]]) {
 }
 await p.setViewportSize({ width: 1440, height: 900 });
 // Alle faner, sider på dps.example, historier og begivenheder
-const FANER = [['pulten', 'pulten', ['deling', 'koereplan']], ['tavlen', 'tavle', ['udgiv']], ['masten', 'mast', ['afvikling', 'cont', 'kaede', 'noed']], ['tolken', 'tolk', ['daek', 'seer', 'live']], ['stroemmen', 'stroem', ['cdn']], ['vaerkstedet', 'vaerk', ['trans']], ['bavnen', 'bavnf', ['net', 'besked', 'plan']], ['bisidderen', 'bis', ['raa', 'proces', 'regler']], ['noegleskabet', 'nskab', ['ress']], ['organisation', 'org', ['stoerrelse', 'forloeb', 'ejer']], ['flader', 'enhed', ['some', 'app']]];
+const FANER = [['pulten', 'pulten', ['deling', 'koereplan']], ['tavlen', 'tavle', ['udgiv']], ['masten', 'mast', ['afvikling', 'cont', 'kaede', 'noed']], ['tolken', 'tolk', ['daek', 'seer', 'live']], ['stroemmen', 'stroem', ['cdn']], ['vaerkstedet', 'vaerk', ['trans']], ['bavnen', 'bavnf', ['net', 'besked', 'plan']], ['bisidderen', 'bis', ['raa', 'proces', 'regler']], ['noegleskabet', 'nskab', ['ress']], ['organisation', 'org', ['stoerrelse', 'forloeb', 'ejer']], ['design', 'dman', ['air', 'farver', 'regler']], ['flader', 'enhed', ['some', 'app']]];
 const tjekSide = async n => { const s = await p.evaluate(() => ({ bred: document.documentElement.scrollWidth > innerWidth + 1, brudt: /undefined|NaN|\[object/.test(main.innerHTML) })); if (s.bred || s.brudt) krav(false, `${n}: ${JSON.stringify(s)}`); if (billeder) await p.screenshot({ path: `${billeder}/${n}.png`, fullPage: true }); };
 for (const [navn, w] of [['bred', 1440], ['telefon', 375]]) {
   await p.setViewportSize({ width: w, height: 900 }); await forfra();
@@ -39,6 +39,8 @@ for (const [navn, w] of [['bred', 1440], ['telefon', 375]]) {
   for (const [r, k, l] of FANER) for (const v of l) { await gaa(r); await p.evaluate(([k, v]) => { S.ui[k] = v; tegn(true); }, [k, v]); await tjekSide(`fane-${navn}-${r}-${v}`); }
   for (const v of ['pokal', 'storm', 'lund', 'valg']) { await p.evaluate(v => { location.hash = 'noegleskabet'; S.ui.nskab = 'events'; S.ui.event = v; }, v); await gaa('noegleskabet'); await p.evaluate(() => tegn(true)); await tjekSide(`event-${navn}-${v}`); }
   await gaa('flader'); for (const v of ['forside', 'nyheder', 'artikel', 'se', 'program', 'guide', 'lyt', 'blog']) { await p.evaluate(v => { S.ui.enhed = 'web'; S.ui.side = v; S.ui.sideid = { artikel: 'h1', program: S.od[0]?.id, blog: 'pokal' }[v] || ''; tegn(true); }, v); await tjekSide(`web-${navn}-${v}`); }
+  for (const v of ['', ...await p.evaluate(() => Object.keys(FIG))]) { await p.evaluate(v => { S.ui.side = 'pjat'; S.ui.pjfig = v; tegn(true); }, v); await tjekSide(`pjat-${navn}-${v || 'oe'}`); }
+  for (const v of ['', 'h1']) { await p.evaluate(v => { S.ui.side = 'halvstor'; S.ui.hsid = v; tegn(true); }, v); await tjekSide(`halvstor-${navn}-${v || 'alle'}`); }
   krav(true, `Faner, events og websider vist på ${navn} skærm`);
 }
 }
@@ -118,6 +120,19 @@ await forloeb('sort', async () => {
 await forloeb('bavn', async () => {
   await rolle('vagt'); await klik('bavnproeve'); const foer = await p.evaluate(() => S.bavn.proeve.pct); await p.check('#bv-fiber'); await p.check('#bv-mobil'); await klik('bavnproeve');
   krav(await p.evaluate(f => S.bavn.proeve.pct <= f, foer), 'Dækningen falder, når forbindelser mangler'); console.log('      prøver:', foer, await p.evaluate(() => S.bavn.proeve.pct));
+});
+await forloeb('boern', async () => {
+  await klik('lavUdg', '[data-t=boern]');
+  await p.evaluate(() => { GOER.udgivUdg({ id: 'h3', t: 'boern' }); }); krav(await p.evaluate(() => S.deling.h3?.udg.boern?.status !== 'udgivet'), 'Journalisten kan ikke udgive til børn');
+  await rolle('redaktoer'); await klik('udgivUdg', '[data-t=boern]'); await gaa('flader'); await klik('hsaaben', '[data-id=h3]');
+  krav(/Hvorfor\?/.test(await p.innerText('.hsnyt .aaben')), 'Børneudgaven kan læses på Halvstor');
+});
+await forloeb('air', async () => {
+  for (const e of await p.evaluate(() => DE.elementer.map(x => x.id))) { await klik('airvis', `[data-v=${e}]`); await p.waitForTimeout(60); if (billeder) await p.locator('.luft').screenshot({ path: `${billeder}/air-${e}.png` }); }
+  await gaa('flader');
+  for (const id of await p.evaluate(() => BO.figurer.map(f => f.id))) { await klik('pjbesoeg', `[data-id=${id}]`); krav(await p.locator('.pjleg svg, .pjleg button').count() > 0, 'Figur har en leg: ' + id); await klik('pjhjem'); }
+  krav(/lege ude/.test(await p.innerText('.pjhjaelp')), 'Øen foreslår en pause, når alle er besøgt');
+  krav(await p.evaluate(() => { while (sendeminut() < 1200) minut(); tegn(true); return /Øen sover/.test(main.innerText) && !main.querySelector('[data-do=pjbesoeg]'); }), 'Øen sover efter kl. 20');
 });
 // Regneregler
 krav(await p.evaluate(() => Math.abs(lufttid(12, 37) - 1.974) < .01 && Math.abs(lufttid(10, 57) - .657) < .01), 'Sendetid for LoRa passer med dokumentet');

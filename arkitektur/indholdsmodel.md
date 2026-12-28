@@ -48,6 +48,7 @@ En udgave gemmer, hvilken version af kernen den bygger på. Det er hele tricket:
 | **Radioindslag** | DPS Ord, regionerne og DPS Lyt | Radioredaktionerne | Speak og lydklip, 1 til 4 minutter | Skal laves om af redaktionen |
 | **Kort lodret video** | Sociale medier og DPS Nyt | Digital redaktion | Højst 60 sekunder, tekst på billedet | Skal laves om af redaktionen |
 | **Billedserie** | Sociale medier | Digital redaktion | Tre til fem kort med én oplysning på hvert | Opdateres fra kernen |
+| **Børneudgave** | Halvstor og Kvart over Seks | Børneredaktionen | Hvad sker der, hvorfor, og hvad betyder det for dig? | Skal laves om af redaktionen |
 <!-- /GENERERET -->
 
 ## Hvad deles, og hvad deles ikke?

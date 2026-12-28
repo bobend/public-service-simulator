@@ -23,6 +23,10 @@ Alle personer, tal, programmer og hændelser er opdigtede. Eventuelle sammenfald
 - [Organisationen](organisation.md): direktorater, ledelse og størrelse
 - [Kanaler og flader](kanaler.md): tv, radio, web og apps
 - [Programmer](programmer.md): egne, eksterne og indkøbte
+- [DPS Pjat](dps-pjat.md): børneuniverset på øen Pjat
+- [Figurerne på øen Pjat](boernefigurer.md): otte figurer og deres særheder
+- [Halvstor](halvstor.md): nyheder til børn mellem 8 og 12 år
+- [Designmanual](designmanual.md): logo, kanalmærker og on air
 - [Alle skal kunne være med](tilgaengelighed.md): undertekster, synstolkning og tegnsprog
 - [Året på DPS](aarets-gang.md)
 - [Et døgn på DPS](et-doegn.md): sådan hænger det hele sammen

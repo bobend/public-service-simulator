@@ -28,11 +28,14 @@ Fast viden, som kun ændres efter aftale:
 8. Nutiden er den 11. marts 2027.
 9. Stormfloden på Dogger var i november 1998. Alle kom i sikkerhed.
 10. Tilgængelighed og beredskab behandles med respekt. Humoren må ramme skabet, kaffen og reglementet, aldrig brugerne.
+11. Øen Pjat er et børneunivers inde i DPS. Figurerne findes ikke i nyhederne eller i resten af verden.
 
 ## Hvor står hvad
 
 - Navne, tal, kanaler, programmer, systemer og hændelser står i `data/verden.mjs`.
 - Tilgængelighed, sendekæde, transkodning, Bavnen, nødsendeplaner og medieanalyse står i `data/platform.mjs`.
+- Logo, kanalmærker, farver og on air-elementer står i `data/design.mjs`.
+- Børnefigurer og nyheder til børn står i `data/boern.mjs`.
 - Tekst om afdelinger står i `data/afdelingstekster.mjs`.
 - Øvrige wikisider og arkitektursider skrives direkte i Markdown.
 - `node tools/build.mjs` opdaterer oversigter og simulator og kontrollerer links og summer.

@@ -10,6 +10,7 @@ export const udgavetyper = [
   { id: 'radio', navn: 'Radioindslag', flade: 'radio', hvor: 'DPS Ord, regionerne og DPS Lyt', ejer: 'Radioredaktionerne', system: 'masten', min: 30, ekstra: 20, auto: false, brug: ['lyd', 'video'], form: 'Speak og lydklip, 1 til 4 minutter' },
   { id: 'kort', navn: 'Kort lodret video', flade: 'some', hvor: 'Sociale medier og DPS Nyt', ejer: 'Digital redaktion', system: 'opslaget', min: 20, ekstra: 20, auto: false, brug: ['video'], form: 'Højst 60 sekunder, tekst på billedet' },
   { id: 'billeder', navn: 'Billedserie', flade: 'some', hvor: 'Sociale medier', ejer: 'Digital redaktion', system: 'opslaget', min: 10, ekstra: 15, auto: true, brug: ['foto'], form: 'Tre til fem kort med én oplysning på hvert' },
+  { id: 'boern', navn: 'Børneudgave', flade: 'web', hvor: 'Halvstor og Kvart over Seks', ejer: 'Børneredaktionen', system: 'forsiden', min: 25, ekstra: 20, auto: false, brug: ['foto', 'video'], form: 'Hvad sker der, hvorfor, og hvad betyder det for dig?' },
 ];
 
 // Kerner til udvalgte historier. {id} i teksterne erstattes af oplysningen i kernen.
@@ -31,7 +32,8 @@ export const kerner = {
       tv: 'SPEAK: {pendlere} mennesker tager færgen på arbejde. Fra {fra} koster det {pris} mere hver gang. KLIP: Pendler på dækket.',
       radio: 'VÆRT: Har du prøvet at cykle til Aarhus fra Samsø? Det har {pendlere} pendlere heller ikke. Billetten stiger med {pris}',
       kort: 'TEKST PÅ BILLEDET: +{pris} pr. tur. {pendlere} pendlere. Nul alternativer.',
-      billeder: 'KORT 1: Færgen stiger {pris} KORT 2: Det gælder fra {fra}. KORT 3: {pendlere} pendlere er berørt.' },
+      billeder: 'KORT 1: Færgen stiger {pris} KORT 2: Det gælder fra {fra}. KORT 3: {pendlere} pendlere er berørt.',
+      boern: 'HVAD: Det bliver {pris} dyrere at sejle til Samsø. Det begynder {fra}. HVORFOR: Færgen bruger brændstof, og det er blevet dyrere. {pendlere} voksne sejler på arbejde og skal betale mere. DIG: Når noget bliver dyrere, må man vælge. Spørg en voksen, hvad de vælger fra.' },
     rettelse: ['pris', '9 kr.'],
   },
   h3: {
@@ -48,7 +50,8 @@ export const kerner = {
       tv: 'SPEAK: Der er {laengde} til den anden side. Der er en mark. Projektet har kostet {pris}',
       radio: 'REPORTAGE: Skridt på asfalt. Fuglesang. "Er vi der nu?" Broen blev besluttet i {aar}.',
       kort: 'TEKST PÅ BILLEDET: Vi gik over broen, ingen har bedt om. Den kostede {pris}',
-      billeder: 'KORT 1: {laengde} bro. KORT 2: {pris} KORT 3: 0 veje.' },
+      billeder: 'KORT 1: {laengde} bro. KORT 2: {pris} KORT 3: 0 veje.',
+      boern: 'HVAD: I Skåneland er der bygget en bro på {laengde}. Den ender på en mark. HVORFOR: Broen og vejen blev bestemt i {aar}. Siden blev der sparet, og vejen blev aldrig bygget. Broen kostede {pris} DIG: Prøv at tegne, hvad du synes, broen skulle føre til.' },
     rettelse: ['pris', '34 mio. kr.'],
   },
 };
@@ -61,10 +64,10 @@ export const modeller = [
   { id: 'altid', navn: 'Altid tilgængelig', kort: 'Fast i kataloget', om: 'Ligger i kataloget uafhængigt af tv-planen.', foer: 60, efter: 365 },
   { id: 'kunflow', navn: 'Kun flow', kort: 'Ingen on demand', om: 'Vises kun på kanalen. Bruges, når rettighederne ikke dækker streaming.', foer: 0, efter: 0 },
 ];
-export const programmodel = { kvart: 'flow', morgenvagten: 'flow', nytkort: 'flow', doegnet: 'kunflow', syvpaastribe: 'flow', grundlag: 'flow', vejrforliget: 'flow', kartoffeldysten: 'samtidig', faerge: 'samtidig', hammeren: 'samtidig', haveskuret: 'altid', toldboden: 'altid', slusen: 'digital', saltvand: 'digital', thistlewood: 'samtidig', fjeldpolitiet: 'kunflow', gartenhaus: 'samtidig', fyr: 'digital', vaadvinter: 'altid', forliget: 'altid', mosen: 'altid', hylde37: 'digital', koncert: 'flow', traktor: 'altid', kartoffel: 'kunflow', udfyld: 'kunflow', pokalfinale: 'kunflow', stormflod: 'flow' };
+export const programmodel = { kvart: 'flow', kvartoverseks: 'flow', morgenvagten: 'flow', nytkort: 'flow', doegnet: 'kunflow', syvpaastribe: 'flow', grundlag: 'flow', vejrforliget: 'flow', kartoffeldysten: 'samtidig', faerge: 'samtidig', hammeren: 'samtidig', haveskuret: 'altid', toldboden: 'altid', slusen: 'digital', saltvand: 'digital', thistlewood: 'samtidig', fjeldpolitiet: 'kunflow', gartenhaus: 'samtidig', fyr: 'digital', vaadvinter: 'altid', forliget: 'altid', mosen: 'altid', hylde37: 'digital', koncert: 'flow', traktor: 'altid', kartoffel: 'kunflow', udfyld: 'kunflow', pokalfinale: 'kunflow', stormflod: 'flow' };
 
 // Hvordan er et program produceret? Alt andet er en færdig fil.
-export const live = ['kvart', 'morgenvagten', 'nytkort', 'doegnet', 'syvpaastribe', 'vejrforliget', 'grundlag', 'pokalfinale', 'stormflod', 'koncert'];
+export const live = ['kvart', 'kvartoverseks', 'morgenvagten', 'nytkort', 'doegnet', 'syvpaastribe', 'vejrforliget', 'grundlag', 'pokalfinale', 'stormflod', 'koncert'];
 export const ankre = ['kvart', 'syvpaastribe', 'slusen', 'nytkort', 'saltvand'];
 
 export const ressourcer = [

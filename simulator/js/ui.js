@@ -45,7 +45,7 @@ const titelFor = x => x.tilstand === 'varsling' ? 'Beredskabsmeddelelse' : x.til
 // Kanalflise til skærmvæggen
 function flise(k, cls = '') {
   const x = paaSkaerm(k.id), m = sendeminut(), pct = (m - x.s) / (x.slut - x.s) * 100;
-  return `<button type="button" class="flise ${cls} ${x.tilstand}" data-do="vaelgKanal" data-id="${k.id}" aria-label="${esc(k.navn)}: ${esc(titelFor(x))}">${sceneFor(x, k.type === 'lokal' ? { farve: '#b8405c' } : k)}<span class="ftekst"><b>${esc(k.type === 'lokal' ? REG[k.region].kaelenavn : k.navn)}</b><em>${esc(titelFor(x))}</em></span><i style="width:${pct}%"></i></button>`;
+  return `<button type="button" class="flise ${cls} ${x.tilstand}" data-do="vaelgKanal" data-id="${k.id}" aria-label="${esc(k.navn)}: ${esc(titelFor(x))}">${sceneFor(x, k.type === 'lokal' ? { farve: '#b8405c' } : k)}<span class="ftekst"><b>${esc(k.type === 'lokal' ? REG[k.region].kaelenavn : k.navn)}</b><em>${esc(titelFor(x))}</em></span>${x.tilstand === 'varsling' || k.type === 'lokal' ? '' : kmark(k.id, 'bug')}<i style="width:${pct}%"></i></button>`;
 }
 
 // --- Markdown -----------------------------------------------------------------------
