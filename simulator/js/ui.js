@@ -39,8 +39,8 @@ const SCENER = {
   varsling: `<rect width="160" height="90" fill="#ffd23f"/><path d="M80 14l40 62H40z" fill="#1d1013"/><path d="M77 34h6v22h-6zM77 61h6v6h-6z" fill="#ffd23f"/>`,
 };
 const scene = (navn, farve) => `<svg class="scene" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"${farve ? ` style="--kf:${farve}"` : ''}>${SCENER[navn] || SCENER.studie}</svg>`;
-const sceneFor = (x, k) => scene(x.tilstand === 'varsling' ? 'varsling' : x.tilstand === 'reserve' ? 'kartoffel' : x.tilstand === 'hoejvande' ? 'boelge' : x.p.scene, k.farve);
-const titelFor = x => x.tilstand === 'varsling' ? 'Beredskabsmeddelelse' : x.tilstand === 'reserve' ? 'Pausekartoflen' : x.tilstand === 'hoejvande' ? 'Højvande, sendepause' : x.p.titel;
+const sceneFor = (x, k) => scene(x.tilstand === 'varsling' ? 'varsling' : x.tilstand === 'reserve' ? 'kartoffel' : x.tilstand === 'hoejvande' ? 'boelge' : x.tilstand === 'noed' ? 'studie' : x.p.scene, k.farve);
+const titelFor = x => x.tilstand === 'varsling' ? 'Beredskabsmeddelelse' : x.tilstand === 'reserve' ? 'Pausekartoflen' : x.tilstand === 'hoejvande' ? 'Højvande, sendepause' : x.tilstand === 'noed' ? 'Fælles nødudsendelse' : x.p.titel;
 
 // Kanalflise til skærmvæggen
 function flise(k, cls = '') {

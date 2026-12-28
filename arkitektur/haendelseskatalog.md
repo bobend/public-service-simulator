@@ -18,8 +18,8 @@ Simulatoren udveksler præcis disse hændelser. Åbn Rørposten i simulatoren fo
 | `musik.indberettet.v1` | Pladetasken | Husholdningen | Spillet musik er indberettet til Tonekassen |
 | `henvendelse.besvaret.v1` | Postkassen | Måleren | En borger har fået svar |
 | `faktura.godkendt.v1` | Husholdningen | Måleren | En faktura er frigivet til betaling |
-| `beredskab.aktiveret.v1` | Sirenen | Masten, Forsiden, Vagttårnet | En meddelelse til befolkningen er frigivet |
-| `beredskab.afblaest.v1` | Sirenen | Masten, Forsiden, Vagttårnet | Faren er drevet over |
+| `beredskab.aktiveret.v1` | Sirenen | Masten, Forsiden, Bavnen, Vagttårnet | En meddelelse til befolkningen er frigivet |
+| `beredskab.afblaest.v1` | Sirenen | Masten, Forsiden, Bavnen, Vagttårnet | Faren er drevet over |
 | `kerne.rettet.v1` | Pulten | Forsiden, Opslaget, Masten, Strømmen | En oplysning i en historie er rettet, og udgaverne skal følge med |
 | `udgave.klar.v1` | Pulten | Forsiden, Opslaget, Masten, Strømmen | En udgave af en historie er klar til en flade |
 | `opslag.udgivet.v1` | Opslaget | Pulten, Måleren, Postkassen | En udgave er lagt på sociale medier |
@@ -28,6 +28,11 @@ Simulatoren udveksler præcis disse hændelser. Åbn Rørposten i simulatoren fo
 | `udgivelse.aendret.v1` | Tavlen | Strømmen, Forsiden | Et program har fået en ny udgivelsesmodel |
 | `begivenhed.planlagt.v1` | Nøgleskabet | Tavlen, Strømmen, Forsiden, Pulten | Et live event er godkendt med flader og ressourcer |
 | `afvikling.forskudt.v1` | Masten | Tavlen, Forsiden, Strømmen | Live trækker ud, og resten af aftenen har fået nye tider |
+| `tilgaengelighed.klar.v1` | Tolken | Magasinet, Masten, Strømmen, Tavlen | Undertekster, synstolkning, tegnsprog eller oplæsning er klar til et program |
+| `analyse.klar.v1` | Bisidderen | Pulten, Magasinet, Tolken | Et menneske har kontrolleret og frigivet resultatet af en analyse |
+| `transkodning.faerdig.v1` | Værkstedet | Strømmen, Magasinet | En fil er omsat til alle udgaver i kvalitetsstigen |
+| `noedplan.aktiveret.v1` | Masten | Tavlen, Vagttårnet, Forsiden | En nødsendeplan er taget i brug |
+| `noedplan.afsluttet.v1` | Masten | Tavlen, Vagttårnet, Forsiden | Kanalerne er tilbage på den almindelige plan |
 | `drift.aendret.v1` | Vagttårnet | Måleren | Et system har skiftet driftstilstand |
 
-`beredskab.*` leveres til Masten og Forsiden ad Sirenens egen linje. De når derfor frem, selv om Rørposten er nede.
+`beredskab.*` leveres til Masten, Forsiden og Bavnen ad Sirenens egen linje. De når derfor frem, selv om Rørposten er nede.

@@ -18,6 +18,10 @@ gantt
   Strømmen, Nøglen, Nikket, Postkassen :active, 2026-06, 12M
   section Data og AI
   Måleren, Bisidderen :active, 2026-09, 12M
+  section Alle med
+  Tolken og nyt CDN :active, 2027-01, 12M
+  section Beredskab
+  Bavnen, tre trin :2027-04, 31M
 ```
 
 | Trin | Resultat | Færdig når |
@@ -28,8 +32,10 @@ gantt
 | 4. Rettigheder og drift | Kontrakter, budget og løn på standard | Første årsregnskab er lukket uden regneark |
 | 5. Publikum | Nye apps og fælles profil | Rugbrødsreglen er målt og overholdt |
 | 6. Data og AI | Samlet public service-regnskab | Lytternes Ombud kan læse det uden hjælp |
+| 7. Alle med | Tolken, tilgængelige afspillere og flere leveringsnet | Målene for de fire tjenester er nået tre måneder i træk |
+| 8. Beredskab | Bavnen i syv regioner og øvede nødsendeplaner | 72 timer uden strøm, fiber og mobilnet er øvet |
 
-I simulatoren er året 2027. Trin 1 til 4 er færdige, og trin 5 og 6 er i gang.
+I simulatoren er året 2027. Trin 1 til 4 er færdige, og trin 5 til 7 er i gang. I simulatoren kan Bavnen prøves, som om den var bygget.
 
 ## Største risici
 

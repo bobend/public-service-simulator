@@ -6,6 +6,7 @@ import { join, dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as V from '../data/verden.mjs';
 import * as U from '../data/udgivelse.mjs';
+import * as PF from '../data/platform.mjs';
 import * as START from '../data/startindhold.mjs';
 import { afdelingstekster as T } from '../data/afdelingstekster.mjs';
 
@@ -57,6 +58,10 @@ tjekId(U.udgavetyper.map(x => x.system), sys, 'udgavetyper');
 tjekId(Object.values(U.programmodel), Object.fromEntries(U.modeller.map(m => [m.id, m])), 'programmodel');
 V.programmer.filter(x => x.genre !== 'Radio' && x.genre !== 'Børn').forEach(x => krav(U.programmodel[x.id], `Mangler udgivelsesmodel: ${x.id}`));
 for (const [id, k] of Object.entries(U.kerner)) { const f = k.fakta.map(x => x[0]); krav(START.historier.some(h => h.id === id), `Kerne uden historie: ${id}`); for (const t of U.udgavetyper) for (const [, n] of (k.tekst[t.id] || `{mangler ${t.id}}`).matchAll(/\{([^}]+)\}/g)) krav(f.includes(n), `${id}/${t.id}: ukendt oplysning ${n}`); }
+
+tjekId([...PF.harSyn, ...PF.harTegn, ...PF.fremmedTale, ...Object.keys(PF.uddrag), ...PF.klip.map(k => k.prog).filter(Boolean)], prog, 'platform.mjs');
+tjekId(PF.bavn.map(b => b.region), reg, 'bavn');
+PF.klip.forEach(k => krav(!k.historie || START.historier.some(h => h.id === k.historie), `Klip uden historie: ${k.id}`));
 
 // --- Wiki ------------------------------------------------------------------
 blok('wiki/landet.md', 'regioner', tabel(['Region', 'Største by for DPS', 'Indbyggere', 'Lokalradio', 'Særkende'], V.regioner.map(r => [r.navn, r.by, tal(r.indb), r.kaelenavn, r.saerkende])));
@@ -115,6 +120,17 @@ ${t.kendt}
 blok('arkitektur/indholdsmodel.md', 'udgaver', tabel(['Udgave', 'Hvor', 'Ejes af', 'Form', 'Ved rettelse'], U.udgavetyper.map(u => [`**${u.navn}**`, u.hvor, u.ejer, u.form, u.auto ? 'Opdateres fra kernen' : 'Skal laves om af redaktionen'])));
 blok('arkitektur/planlaegning.md', 'modeller', tabel(['Model', 'Hvad sker der?', 'Eksempler'], U.modeller.map(m => [`**${m.navn}**`, m.om, Object.entries(U.programmodel).filter(([, v]) => v === m.id).slice(0, 3).map(([k]) => prog[k].titel).join(', ')])));
 blok('arkitektur/live-og-events.md', 'strategier', tabel(['Regel', 'Hvad sker der?'], U.strategier.map(m => [`**${m.navn}**`, m.om])));
+blok('arkitektur/tilgaengelighed.md', 'tjenester', tabel(['Tjeneste', 'Hvad er det?', 'Mål kl. 17-24'], PF.tjenester.map(t => [`**${t.navn}**`, t.om, t.maal + ' %'])));
+blok('arkitektur/tilgaengelighed.md', 'live', tabel(['Metode', 'Forsinkelse', 'Fejl i ord', 'Bruges, når'], PF.livetekst.map(t => [`**${t.navn}**`, `${tal(t.forsink)} sek.`, `${tal(t.fejl)} %`, t.om])));
+blok('arkitektur/sendekaede.md', 'led', tabel(['Led', 'Ben A', 'Ben B', 'Opgave'], PF.kaede.map(t => [`**${t.navn}**`, t.a, t.b, t.om])));
+blok('arkitektur/sendekaede.md', 'forsinkelse', tabel(['Vej til publikum', 'Fra kamera til skærm', 'Største led'], PF.leveringer.map(l => { const s = sum(PF.kaede, 'ms') + l.led.reduce((a, x) => a + x[1], 0), m = [...l.led].sort((a, b) => b[1] - a[1])[0]; return [l.navn, `${tal(Math.round(s / 100) / 10)} sek.`, `${m[0]}, ${tal(m[1] / 1000)} sek.`]; })));
+blok('arkitektur/beredskabsnet.md', 'net', tabel(['Region', 'Basestationer', 'Modtagere', 'Byggetrin'], [...PF.bavn.map(b => [reg[b.region].navn, tal(b.gw), tal(b.mod), b.trin]), ['**I alt**', `**${tal(sum(PF.bavn, 'gw'))}**`, `**${tal(sum(PF.bavn, 'mod'))}**`, '']]));
+blok('arkitektur/beredskabsnet.md', 'felter', tabel(['Felt', 'Byte'], [...PF.beskedfelter.map(b => [b[0], b[1]]), ['**I alt**', `**${PF.beskedfelter.reduce((a, b) => a + b[1], 0)}**`]]));
+blok('arkitektur/beredskabsnet.md', 'modtagere', tabel(['Modtager', 'Til hvad?', 'Klasse'], PF.modtagere.map(b => [`**${b.navn}**`, b.om, b.klasse])));
+blok('arkitektur/noedsendeplaner.md', 'planer', PF.noedplaner.map(n => `### ${n.id.toUpperCase()}: ${n.navn}\n\n**Udløses af:** ${n.udloeser}.\n**Sådan sendes der:** ${n.sender}${n.sender.endsWith('.') ? '' : '.'}\n**Mål:** i luften igen inden ${n.maal} ${n.maal === 1 ? 'minut' : 'minutter'}.\n\n${tabel(['Minut', 'Hvem', 'Hvad'], n.trin.map(t => [t[0], t[1], t[2]]))}`).join('\n\n'));
+blok('arkitektur/noedsendeplaner.md', 'time', tabel(['Tid', 'Indhold'], PF.noedplaner.find(n => n.time).time));
+blok('arkitektur/transkodning.md', 'codecs', tabel(['Format', 'Regnearbejde', 'Data pr. seer', 'Kan bruges af', 'Bemærkning'], PF.codecs.map(c => [`**${c.navn}**`, `${c.arbejde}×`, `${tal(c.mbit)} Mbit/s`, `${c.andel * 100} %`, c.om])));
+blok('arkitektur/medieanalyse.md', 'processer', tabel(['Proces', 'Trin', 'Mennesket', 'Leverer til', 'Kører'], PF.processer.map(p => [`**${p.navn}**`, p.trin.join(', '), p.menneske, p.ud, p.sted])));
 blok('arkitektur/arkitekturvalg.md', 'valg', U.arkitekturvalg.map(a => `### ${a.navn}\n\n${a.spoergsmaal}\n\n${tabel(['Mulighed', 'Hvad betyder det?', 'Valgt i målarkitekturen'], a.muligheder.map(m => [`**${m.navn}**`, m.om, m.id === a.maal ? 'Ja' : '']))}`).join('\n\n'));
 
 // --- Arkitektur ------------------------------------------------------------
@@ -145,7 +161,7 @@ Simulatoren udveksler præcis disse hændelser. Åbn Rørposten i simulatoren fo
 
 ${tabel(['Hændelse', 'Udgives af', 'Modtages af', 'Betydning'], V.haendelser.map(h => ['`' + h.type + '`', sys[h.fra].navn, h.til.map(t => sys[t].navn).join(', '), h.om]))}
 
-\`beredskab.*\` leveres til Masten og Forsiden ad Sirenens egen linje. De når derfor frem, selv om Rørposten er nede.
+\`beredskab.*\` leveres til Masten, Forsiden og Bavnen ad Sirenens egen linje. De når derfor frem, selv om Rørposten er nede.
 `);
 
 // --- Links -----------------------------------------------------------------
@@ -163,7 +179,7 @@ for (const [f, t] of Object.entries({ ...docs, 'README.md': readFileSync(join(ro
 }
 
 // --- Simulator -------------------------------------------------------------
-skriv('simulator/js/data.js', `// Genereret af tools/build.mjs. Ret i data/, wiki/ eller arkitektur/ i stedet.\nwindow.DPS = ${JSON.stringify({ ...V, u: { ...U }, start: { ...START }, docs })};\n`.replaceAll('</', '<\\/'));
+skriv('simulator/js/data.js', `// Genereret af tools/build.mjs. Ret i data/, wiki/ eller arkitektur/ i stedet.\nwindow.DPS = ${JSON.stringify({ ...V, u: { ...U }, pf: { ...PF }, start: { ...START }, docs })};\n`.replaceAll('</', '<\\/'));
 
 if (forældet.length) fejl.push('Ikke opdateret, kør node tools/build.mjs: ' + forældet.join(', '));
 if (fejl.length) { console.error('Fejl:\n- ' + fejl.join('\n- ')); process.exit(1); }

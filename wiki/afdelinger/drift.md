@@ -29,7 +29,7 @@ flowchart LR
 | **Jura og rettigheder** | Kontrakter, ophavsret, persondata og værker uden kendt ophav. |
 | **Indkøb** | Udbud, leverandører og rammeaftaler. |
 | **Ejendomme og færge** | Bygninger, vagt, kantine og personalefærgen M/F Sendefladen. |
-| **Beredskab** | Planer, øvelser og Sirenen. |
+| **Beredskab** | Planer, øvelser, Sirenen og Bavnen. |
 
 ## Hverdagen
 
@@ -45,6 +45,7 @@ Fakturaer betales hver fredag. Løn udbetales sidste bankdag i måneden.
 
 - [Hjemmel](../../arkitektur/systemkatalog.md#hjemmel): rettigheder og kontrakter
 - [Sirenen](../../arkitektur/systemkatalog.md#sirenen): beredskabsmeddelelser
+- [Bavnen](../../arkitektur/systemkatalog.md#bavnen): lora-net til beredskab
 - [Husholdningen](../../arkitektur/systemkatalog.md#husholdningen): økonomi, hr og løn
 
 ## Kendt for

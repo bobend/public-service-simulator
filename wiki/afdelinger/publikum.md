@@ -27,7 +27,7 @@ flowchart LR
 | **Digitale produkter** | Produktteams for web, Nyt, Se, Lyt og Pjat. |
 | **Publikumsindsigt** | Måler brug, rækkevidde og tillid. |
 | **Publikumskontakt** | Besvarer 210.000 henvendelser om året. |
-| **Tilgængelighed** | Undertekster, synstolkning, tegnsprog og letlæst. |
+| **Tilgængelighed** | Undertekster, synstolkning, tegnsprog og let dansk. Ejer Tolken. |
 
 ## Hverdagen
 
@@ -42,6 +42,7 @@ Kanalplanlægningen låser tv-planen 14 dage før udsendelse, men ændrer den st
 ## Systemer, afdelingen ejer
 
 - [Tavlen](../../arkitektur/systemkatalog.md#tavlen): kanal- og udgivelsesplan
+- [Tolken](../../arkitektur/systemkatalog.md#tolken): tilgængelighedstjenester
 - [Forsiden](../../arkitektur/systemkatalog.md#forsiden): udgivelse til web og apps
 - [Opslaget](../../arkitektur/systemkatalog.md#opslaget): udgivelse til sociale medier
 - [Nøglen](../../arkitektur/systemkatalog.md#noeglen): publikumslogin og samtykke

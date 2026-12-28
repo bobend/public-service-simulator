@@ -3,6 +3,10 @@ const SCENARIER = [
   { id: 'deling', titel: 'Én historie, fire flader', om: 'Lav udgaver til web, tv, radio og sociale medier. Ret en fejl, og se, hvem der følger med.', ui: { pulten: 'deling', delt: 'h1' }, trin: [['historie.godkendt.v1', 'Skift til redaktionschef, og godkend kernen', 'pulten'], ['udgave', 'Lav alle udgaver, og læg mærke til rettighederne', 'pulten'], ['udgivet:web', 'Udgiv artiklen', 'pulten'], ['udgivet:some', 'Udgiv en udgave til sociale medier', 'pulten'], ['kerne.rettet.v1', 'Ret prisen i kernen', 'pulten']] },
   { id: 'ondemand', titel: 'Fra flow til on demand', om: 'Kvart i Syv bliver til et helt program, klip og lyd, få minutter efter udsendelsen.', ui: { tavle: 'udgiv', uprog: 'grundlag' }, trin: [['udgivelse.aendret.v1', 'Skift til kanalplanlægger, og giv et program en ny model', 'tavlen'], ['udsendelse.sluttet.v1', 'Sæt farten på 10×, og vent på, at et program slutter', 'stroemmen'], ['ondemand.udgivet.v1', 'Se programmet blive lagt on demand', 'stroemmen']] },
   { id: 'event', titel: 'Planlæg pokalfinalen', om: 'Vælg flader, vogne og plan B til et live event i aften.', ui: { nskab: 'events', event: 'pokal' }, trin: [['begivenhed.planlagt.v1', 'Udfyld eventplanen, og godkend den som kanalplanlægger', 'noegleskabet'], ['traek', 'Lad finalen trække ud', 'masten'], ['afvikling.forskudt.v1', 'Vælg en regel, og send nye tider som vagthavende', 'masten']] },
+  { id: 'tilg', titel: 'Alle skal kunne være med', om: 'Bestil synstolkning og tegnsprog, og prøv derefter afspilleren som seer.', ui: { tolk: 'daek', tolkkan: 'et' }, trin: [['tilgbestilt', 'Skift til tilgængelighedsredaktør, og bestil en tjeneste', 'tolken'], ['seer:opl', 'Slå oplæste undertekster til under "Prøv som seer"', 'tolken']] },
+  { id: 'raa', titel: 'Fra råbånd til citat', om: 'Søg i tale og billeder, ret det, maskinen hørte forkert, og send citatet til Pulten.', ui: { bis: 'raa', bklip: 'faergen', bq: '' }, trin: [['analyseret', 'Find det usikre sted i udskriften, og ret det', 'bisidderen'], ['analyse.klar.v1', 'Send et citat til Pulten', 'bisidderen']] },
+  { id: 'sort', titel: 'Sort skærm', om: 'Bryd sendekæden, tag en nødsendeplan i brug, og få kanalerne i luften igen.', ui: { mast: 'kaede', npl: 'n4' }, trin: [['kaedebrud', 'Skift til vagthavende, og afbryd begge ben i samme led', 'masten'], ['kaedehel', 'Genopret kæden', 'masten'], ['noedplan.aktiveret.v1', 'Tag en nødsendeplan i brug', 'masten'], ['noedplan.afsluttet.v1', 'Følg trinene, og vend tilbage til normal', 'masten']] },
+  { id: 'bavn', titel: 'Når alt andet er væk', om: 'Prøv LoRa-nettet uden fiber, mobilnet og strøm, og se, hvor mange der stadig nås.', ui: { bavnf: 'net' }, trin: [['bavnproeve', 'Skift til vagthavende, og send en prøve', 'bavnen'], ['bavnfejl', 'Slå en fejl til, og send en prøve til', 'bavnen']] },
   { id: 'lab', titel: 'Prøv en anden arkitektur', om: 'Skift ét arkitekturvalg, og mål, hvad det gør ved aftenen.', trin: [['valgt', 'Vælg noget andet end målarkitekturen', 'laboratorium'], ['koert', 'Kør aftenen igennem', 'laboratorium']] },
   { id: 'tip', titel: 'Fra tip til forside', om: 'Følg en historie gennem kildekontrol, skrivning, godkendelse og udgivelse.', trin: [['tip.verificeret.v1', 'Kontrollér et tip, og opret et udkast', 'kilden'], ['tilGodk', 'Skriv brødtekst, og send til godkendelse', 'pulten'], ['historie.godkendt.v1', 'Skift rolle til redaktionschef, og godkend', 'pulten'], ['historie.udgivet.v1', 'Udgiv historien på web og apps', 'forsiden']] },
   { id: 'udloebet', titel: 'Den udløbne serie', om: 'Das Gartenhaus er på planen i aften, men kontrakten er udløbet.', trin: [['rettighed.aendret.v1', 'Forlæng kontrakten på Das Gartenhaus', 'hjemmel'], ['koebt', 'Køb nye visninger til programmet', 'hjemmel'], ['faktura.godkendt.v1', 'Godkend fakturaen', 'husholdningen']] },
@@ -63,7 +67,7 @@ function tegnTop() {
   const lv = afviger(), le = document.getElementById('labnote'); le.hidden = !lv.length || rute() === 'laboratorium'; le.innerHTML = lv.length ? `<span>Du prøver: ${esc(lv.map(a => valgnavn(S.valg, a.id)).join(', '))}</span><a href="#laboratorium">Åbn Laboratoriet</a>` : '';
 }
 const SIDEHOVED = { systemkort: ['Systemkort', `De ${D.systemer.length} systemer i otte domæner. De fleste taler sammen gennem Rørposten.`], flader: ['Web og apps', 'Sådan møder borgerne DPS lige nu.'], organisation: ['Organisation', 'Hvem gør hvad, hvor store er de, og hvem ejer systemerne?'], laboratorium: ['Laboratoriet', 'Skift arkitekturvalg, og se, hvad de gør ved en almindelig torsdag.'] };
-let sidst = '', sidstHtml = '';
+let sidst = '', sidstHtml = '', sidstFane = '';
 function tegn(tving) {
   const r = rute(), m = document.getElementById('main'), s = SYS[r], dokf = DOK[r];
   tegnMenu(); tegnTop();
@@ -75,16 +79,28 @@ function tegn(tving) {
       : `<div class="ind">${er === 'berørt' ? `<p class="note obs">Systemet kører, men ${esc(s.deps.filter(d => S.nede[d] !== undefined).map(d => SYS[d].navn).join(' og '))} er nede. Noget kan være forsinket.</p>` : ''}${VIEW[s.id] ? VIEW[s.id]() : `<section class="kort"><p class="note">${esc(s.navn)} er beskrevet i arkitekturen, men har endnu ikke et klikbart skærmbillede.</p>${systemInfo(s)}</section>`}</div>`);
   } else h = (SIDEHOVED[r] ? `<header class="hoved" style="--df:var(--fyld)"><div><h1>${SIDEHOVED[r][0]}</h1><p>${SIDEHOVED[r][1]}</p></div></header><div class="ind">${VIEW[r]()}</div>` : VIEW[r]());
   if (h !== sidstHtml || tving) {
-    const ny = r !== sidst, akt = document.activeElement, id = m.contains(akt) ? akt.id : '', sel = id && 'selectionStart' in akt ? [akt.selectionStart, akt.selectionEnd] : null, rul = Object.fromEntries([...m.querySelectorAll('[data-rul]')].map(e => [e.dataset.rul, e.scrollLeft]));
+    const ny = r !== sidst, akt = document.activeElement, id = m.contains(akt) ? akt.id : '', sel = id && 'selectionStart' in akt ? [akt.selectionStart, akt.selectionEnd] : null, rul = Object.fromEntries([...m.querySelectorAll('[data-rul]')].map(e => [e.dataset.rul, e.scrollLeft])), indre = ny ? [] : ruller(m).map(e => [e.scrollLeft, e.scrollTop, vindueId(e)]);
     m.innerHTML = h; if (r !== 'flader') document.body.classList.remove('fuld'); m.className = 'r-' + (dokf || r === 'wiki' || r === 'arkitektur' ? 'dok' : r); sidstHtml = h;
     if (id && !ny) { const e = document.getElementById(id); e?.focus({ preventScroll: true }); if (sel && sel[0] !== null) try { e.setSelectionRange(...sel); } catch { /* ikke et tekstfelt */ } }
     m.querySelectorAll('[data-rul]').forEach(e => { e.scrollLeft = !ny && e.dataset.rul in rul ? rul[e.dataset.rul] : Math.max(0, (sendeminut() - 360) * 3.2 - 80); });
+    if (!ny) ruller(m).forEach((e, i) => { if (indre[i]?.[2] === vindueId(e) && !e.dataset.rul) [e.scrollLeft, e.scrollTop] = indre[i]; });
     if (r === 'maaleren') tegnGraf();
     if (m.querySelector('.mermaid')) diagrammer();
     if (ny) { document.title = (s?.navn || (dokf ? dokTitel(dokf) : { wiki: 'Wiki', arkitektur: 'Arkitektur', systemkort: 'Systemkort', flader: 'Web og apps', organisation: 'Organisation', laboratorium: 'Laboratoriet' }[r]) || 'Overblik') + ' – DPS-simulator'; }
   }
-  sidst = r; gem();
+  if (r !== sidst) { const n = document.getElementById('menu'), a = n.querySelector('[aria-current]'); if (a && n.scrollHeight > n.clientHeight) { const y = a.getBoundingClientRect().top - n.getBoundingClientRect().top; if (y < 40 || y > n.clientHeight - 80) n.scrollTop += y - n.clientHeight / 2; } }
+  // En valgt fane, der ligger uden for skærmen, rulles frem, men kun når valget er nyt
+  const vf = [...m.querySelectorAll('.faner [aria-selected=true], .faner [aria-pressed=true], .faner [aria-current]')], nf = r + vf.map(e => e.textContent); if (nf !== sidstFane) { sidstFane = nf; vf.forEach(e => { const f = e.closest('.faner'); if (f.scrollWidth > f.clientWidth) f.scrollLeft = e.offsetLeft - f.offsetLeft - 40; }); }
+  sidst = r; gem(); kanter();
 }
+// Indre vinduer, der kan rulles, får en blød kant i den retning, hvor der er mere
+const RULLER = '.rul,.tidslinje,.faner,.tavle,.w-hylde,.w-chips,.obillede,.telefoner .sted,.dok nav,.mermaid,pre';
+// Samme vindue med samme overskrift beholder sin rulning. Et nyt indhold begynder forfra.
+const vindueId = e => e.classList[0] + (e.querySelector('h1,h2,h3,th')?.textContent || '');
+const ruller = m => [...m.querySelectorAll(RULLER)];
+function kant(e) { const x = e.scrollWidth - e.clientWidth, y = e.scrollHeight - e.clientHeight, k = e.classList; k.toggle('mv', x > 2 && e.scrollLeft > 2); k.toggle('mh', x > 2 && e.scrollLeft < x - 2); k.toggle('mo', y > 2 && x <= 2 && e.scrollTop > 2); k.toggle('mn', y > 2 && x <= 2 && e.scrollTop < y - 2); if (x > 2 && !e.matches('.faner,.sted') && !e.hasAttribute('tabindex')) e.tabIndex = 0; }
+const kanter = () => { ruller(document.getElementById('main')).forEach(kant); const n = document.getElementById('menu'); kant(n); };
+document.addEventListener('scroll', e => { if (e.target.matches?.(RULLER + ',#menu')) kant(e.target); }, true);
 
 // Diagrammer hentes kun, når en side bruger dem. Uden net vises kilden.
 const MERMAID = 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js';
@@ -117,7 +133,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') document.bod
 document.getElementById('rolle').innerHTML = D.roller.map(r => `<option value="${r.id}">${esc(r.navn)}, ${esc(r.titel.split(',')[0].toLowerCase())}</option>`).join('');
 document.getElementById('rolle').addEventListener('change', e => { S.rolle = e.target.value; tegn(); });
 addEventListener('hashchange', () => { tegn(); scrollTo(0, 0); });
-addEventListener('resize', () => tegnGraf());
+addEventListener('resize', () => { tegnGraf(); kanter(); });
 // Tegn ikke om, mens nogen trykker ned eller har en valgliste åben
 addEventListener('pointerdown', () => { holdt = true; }); addEventListener('pointerup', () => { holdt = false; }); addEventListener('pointercancel', () => { holdt = false; });
 

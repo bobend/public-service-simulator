@@ -23,4 +23,4 @@ Et system bygges kun internt, hvis svaret er ja til mindst to af spørgsmålene:
 2. Findes der ingen standardløsning, som dækker mindst 80 % af behovet?
 3. Vil afhængighed af en leverandør true redaktionel uafhængighed eller beredskab?
 
-Derfor er kun Vejrhanen, Nikket og Sirenen markeret som "Byg" i [systemkataloget](systemkatalog.md).
+Derfor er kun Vejrhanen, Nikket, Sirenen og Bavnen markeret som "Byg" i [systemkataloget](systemkatalog.md).

@@ -1,4 +1,4 @@
-// Røgtest: åbner alle sider og gennemfører alle ti forløb i en rigtig browser.
+// Røgtest: åbner alle sider og gennemfører alle 14 forløb i en rigtig browser.
 // Kræver Playwright med Chromium. Brug: node tools/roegtest.mjs [sider|forloeb|alt] [mappe til skærmbilleder]
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
@@ -31,7 +31,7 @@ for (const [navn, w] of [['bred', 1440], ['smal', 700], ['telefon', 375]]) {
 }
 await p.setViewportSize({ width: 1440, height: 900 });
 // Alle faner, sider på dps.example, historier og begivenheder
-const FANER = [['pulten', 'pulten', ['deling', 'koereplan']], ['tavlen', 'tavle', ['udgiv']], ['masten', 'mast', ['afvikling']], ['noegleskabet', 'nskab', ['ress']], ['organisation', 'org', ['stoerrelse', 'forloeb', 'ejer']], ['flader', 'enhed', ['some', 'app']]];
+const FANER = [['pulten', 'pulten', ['deling', 'koereplan']], ['tavlen', 'tavle', ['udgiv']], ['masten', 'mast', ['afvikling', 'cont', 'kaede', 'noed']], ['tolken', 'tolk', ['daek', 'seer', 'live']], ['stroemmen', 'stroem', ['cdn']], ['vaerkstedet', 'vaerk', ['trans']], ['bavnen', 'bavnf', ['net', 'besked', 'plan']], ['bisidderen', 'bis', ['raa', 'proces', 'regler']], ['noegleskabet', 'nskab', ['ress']], ['organisation', 'org', ['stoerrelse', 'forloeb', 'ejer']], ['flader', 'enhed', ['some', 'app']]];
 const tjekSide = async n => { const s = await p.evaluate(() => ({ bred: document.documentElement.scrollWidth > innerWidth + 1, brudt: /undefined|NaN|\[object/.test(main.innerHTML) })); if (s.bred || s.brudt) krav(false, `${n}: ${JSON.stringify(s)}`); if (billeder) await p.screenshot({ path: `${billeder}/${n}.png`, fullPage: true }); };
 for (const [navn, w] of [['bred', 1440], ['telefon', 375]]) {
   await p.setViewportSize({ width: w, height: 900 }); await forfra();
@@ -98,6 +98,35 @@ await forloeb('event', async () => {
   await rolle('vagt'); await klik('sendTider'); krav(await p.evaluate(() => guidefejl() === 0), 'Guiden følger med, når live trækker ud');
 });
 await forloeb('lab', async () => { await klik('labvalg', '[data-id=integration][data-v=direkte]'); await klik('koer'); krav(await p.evaluate(() => S.forsoeg[0].m.tabt > 0 && S.forsoeg[0].ref.tabt === 0), 'Direkte kald taber hændelser under nedbrud'); });
+await forloeb('tilg', async () => {
+  await klik('bestilTilg'); krav(await p.evaluate(() => !S.gjort.tilgbestilt && Object.keys(S.tilg).length === 0), 'Journalisten kan ikke bestille tilgængelighed');
+  await rolle('tilg'); await klik('bestilTilg', '[data-t=syn]'); const id = await p.evaluate(() => Object.keys(S.tilg)[0]); await p.evaluate(() => { for (let i = 0; i < 241; i++) minut(); tegn(); });
+  krav(await p.evaluate(id => tjeneste(id, 'syn') === 'klar', id), 'Synstolkning bliver klar efter fristen');
+  await p.evaluate(() => { S.ui.tolk = 'seer'; tegn(true); }); await klik('seervalg', '[data-k=opl]'); await klik('seervalg', '[data-k=tegn]').catch(() => {}); krav(/Oplæst undertekst/.test(await p.innerText('#main')), 'Oplæst undertekst erstatter tale på engelsk');
+});
+await forloeb('raa', async () => {
+  await klik('retTale'); await klik('brugCitat', '[data-i="2"]'); krav(await p.evaluate(() => S.citater.h1?.[0].includes('hund')), 'Rettet citat når frem til Pulten');
+  krav(await p.evaluate(() => { S.ui.bklip = 'anonym'; tegn(true); return /Spærret/.test(main.innerText) && !main.querySelector('.asp'); }), 'Anonym kilde kan ikke analyseres'); await p.evaluate(() => { S.ui.bklip = 'faergen'; });
+});
+await forloeb('sort', async () => {
+  await rolle('vagt'); await p.evaluate(() => { GOER.kaedeKlik({ k: 'conta' }); tegn(true); }); krav(await p.evaluate(() => kaedeOk()), 'Én fejl slukker ikke');
+  await p.evaluate(() => { GOER.kaedeKlik({ k: 'kodb' }); tegn(true); }); krav(await p.evaluate(() => { const a = kaedeOk(); S.kaede.kryds = false; const b = kaedeOk(); S.kaede.kryds = true; return a && !b; }), 'Krydsforbindelser redder to fejl i hvert sit led');
+  await p.evaluate(() => { GOER.kaedeKlik({ k: 'contb' }); tegn(true); }); krav(await p.evaluate(() => paaSkaerm('et').tilstand === 'reserve'), 'To fejl i samme led giver Pausekartoflen');
+  await klik('kaedeHel'); await p.evaluate(() => { S.ui.mast = 'noed'; tegn(true); }); await klik('noedstart'); krav(await p.evaluate(() => D.kanaler.every(k => paaSkaerm(k.id).tilstand === 'noed')), 'Nødplan N4 samler alle kanaler');
+  for (let i = 0; i < 4; i++) await klik('noedtrin'); await klik('noedslut'); krav(await p.evaluate(() => !S.noed), 'Nødplan afsluttet');
+});
+await forloeb('bavn', async () => {
+  await rolle('vagt'); await klik('bavnproeve'); const foer = await p.evaluate(() => S.bavn.proeve.pct); await p.check('#bv-fiber'); await p.check('#bv-mobil'); await klik('bavnproeve');
+  krav(await p.evaluate(f => S.bavn.proeve.pct <= f, foer), 'Dækningen falder, når forbindelser mangler'); console.log('      prøver:', foer, await p.evaluate(() => S.bavn.proeve.pct));
+});
+// Regneregler
+krav(await p.evaluate(() => Math.abs(lufttid(12, 37) - 1.974) < .01 && Math.abs(lufttid(10, 57) - .657) < .01), 'Sendetid for LoRa passer med dokumentet');
+krav(await p.evaluate(() => [-60, 0, 30, 55, 90, 140, 150].every(o => { const h = 150 - o, r = overgang(h); return r.ud.reduce((a, x) => a + x[1], 0) === h; }) && overgang(-20).sent === 20), 'Continuity fylder hullet på sekundet');
+krav(await p.evaluate(() => { S.cdn.seere = 1400000; const a = cdnRegn(); S.cdn.fejl.a = true; const b = cdnRegn(); S.cdn.skaerm = false; const c = cdnRegn(); return b.kap < a.kap && b.mbit <= a.mbit && c.op > b.op * 30; }), 'CDN: nedbrud sænker kapacitet, og skjoldet aflaster oprindelsen');
+krav(await p.evaluate(() => { const a = transRegn(); S.trans.koe = 'faelles'; const b = transRegn(); return a.jobs.filter(j => j.ok).length > b.jobs.filter(j => j.ok).length; }), 'Prioriteret kø redder flere frister end fælles kø');
+// Indre vinduer beholder rulning, når skærmen tegnes igen
+await p.setViewportSize({ width: 375, height: 800 }); await forfra(); await gaa('tolken'); krav(await p.evaluate(() => { const e = main.querySelector('.rul'); e.scrollLeft = 120; tegn(); return main.querySelector('.rul').scrollLeft === 120; }), 'Rulning i indre vinduer bevares');
+await p.setViewportSize({ width: 1440, height: 900 }); await gaa('flader'); krav(await p.evaluate(() => { S.ui.enhed = 'app'; tegn(true); const e = main.querySelector('.telefoner .sted'); e.scrollTop = 90; tegn(); return main.querySelector('.telefoner .sted').scrollTop === 90; }), 'Telefoner beholder rulning');
 const lab = await p.evaluate(() => Object.fromEntries([['mål', {}], ['kopi', { indhold: 'kopi' }], ['direkte', { integration: 'direkte' }], ['batch', { integration: 'batch' }], ['manuel', { ondemand: 'manuel' }], ['adskilt', { plan: 'adskilt' }]].map(([n, v]) => [n, koerAften({ ...MAAL, ...v })]))); console.table(lab);
 krav(lab['mål'].forkerte === 0 && lab['mål'].tabt === 0 && lab['mål'].guide === 0, 'Målarkitekturen har ingen fejl'); krav(lab.kopi.forkerte > 0 && lab.kopi.arbejde > lab['mål'].arbejde, 'Kopier giver fejl og mere arbejde'); krav(lab.adskilt.guide > 0, 'Adskilte planer giver forkert guide'); krav(lab.manuel.ondemand > lab['mål'].ondemand && lab.manuel.klip < lab['mål'].klip, 'Manuel on demand er langsommere og giver færre klip');
 

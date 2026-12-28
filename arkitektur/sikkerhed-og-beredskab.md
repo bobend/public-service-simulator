@@ -36,11 +36,11 @@ sequenceDiagram
   participant A as Vagthavende
   participant B as Anden godkender
   participant S as Sirenen
-  participant M as Masten og Forsiden
+  participant M as Masten, Forsiden og Bavnen
   My->>A: Anmoder om meddelelse
   A->>S: Opretter tekst og område
   B->>S: Kontrollerer og frigiver
-  S->>M: Afbryder kanaler og viser banner
+  S->>M: Afbryder kanaler, viser banner og vækker modtagere
   Note over S,M: Mål: under 1 minut fra frigivelse
   My->>A: Faren er drevet over
   A->>S: Afblæser
@@ -48,9 +48,12 @@ sequenceDiagram
 
 Sirenen har egen strøm, egne linjer og ingen afhængighed af Rørposten. Myndigheden har ansvar for indholdet. DPS har ansvar for, at det når frem.
 
+Bliver sendefladen selv ramt, bruges en af de seks [nødsendeplaner](noedsendeplaner.md). Er strøm, mobilnet og internet væk, kan [Bavnen](beredskabsnet.md) sende korte varsler over LoRa.
+
 ## Øvelser
 
 - **Hver måned:** Gendannelse af et tilfældigt klasse A-system.
 - **Hvert kvartal:** En dag uden Rørposten.
+- **Hver måned:** Stille prøve af Bavnen og én nødsendeplan læst højt fra papir.
 - **Maj og november:** Fuld prøve af Sirenen, varslet på forhånd.
 - **Hvert femte år:** Øvelse Holger. Alle kanaler, alle regioner og ingen Rørpost.

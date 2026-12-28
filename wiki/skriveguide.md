@@ -26,10 +26,13 @@ Fast viden, som kun ændres efter aftale:
 6. Al it er bygget forfra efter 2024.
 7. Formålet er at afprøve arkitekturidéer. Verden skal give gode prøver, ikke stjæle billedet.
 8. Nutiden er den 11. marts 2027.
+9. Stormfloden på Dogger var i november 1998. Alle kom i sikkerhed.
+10. Tilgængelighed og beredskab behandles med respekt. Humoren må ramme skabet, kaffen og reglementet, aldrig brugerne.
 
 ## Hvor står hvad
 
 - Navne, tal, kanaler, programmer, systemer og hændelser står i `data/verden.mjs`.
+- Tilgængelighed, sendekæde, transkodning, Bavnen, nødsendeplaner og medieanalyse står i `data/platform.mjs`.
 - Tekst om afdelinger står i `data/afdelingstekster.mjs`.
 - Øvrige wikisider og arkitektursider skrives direkte i Markdown.
 - `node tools/build.mjs` opdaterer oversigter og simulator og kontrollerer links og summer.

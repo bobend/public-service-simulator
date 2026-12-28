@@ -59,6 +59,9 @@ Klassen for hvert system står i [systemkataloget](systemkatalog.md).
 | Hjemmel | Tavlen bruger sidste kendte svar og viser en advarsel. |
 | Masten A | Masten B overtager. Hvis begge fejler, vises Pausekartoflen fra senderne. |
 | Internettet | Antenne-tv og radio fortsætter. |
+| Et leveringsnet | Afspilleren skifter til det næste. Se [sendekæden](sendekaede.md). |
+| Tolken | Færdige spor er allerede hos Masten. Live får automatisk tekst med mærkning. |
+| Begge ben i samme led | En [nødsendeplan](noedsendeplaner.md) tages i brug. |
 
 ## Drift og vagt
 

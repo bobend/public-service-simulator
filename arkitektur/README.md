@@ -2,14 +2,14 @@
 
 DPS begynder forfra. Efter [Grønmarksbeslutningen](../wiki/historie.md#grønmarksbeslutningen) i 2024 er al it bygget på bar mark, og kun arkivet, kontrakterne og kartoflen er taget med. Beskrivelsen bruges til at afprøve arkitekturidéer. Dette er målarkitekturen: hvad systemerne gør, hvem der ejer dem, og hvordan de arbejder sammen.
 
-**Status:** andet udkast. Systemnavnene er fiktive. Standarder og arkitekturmønstre er virkelige, men dimensionering, priser og valg er antagelser, der skal udfordres.
+**Status:** tredje udkast. Systemnavnene er fiktive. Standarder og arkitekturmønstre er virkelige, men dimensionering, priser og valg er antagelser, der skal udfordres.
 
 ## Arkitekturen på ét minut
 
-- **24 systemer i otte domæner.** Hvert system har én ejer i forretningen og ét produktteam.
+- **26 systemer i otte domæner.** Hvert system har én ejer i forretningen og ét produktteam.
 - **Én fælles rygrad.** Systemer taler sammen gennem hændelser og API'er på Rørposten, aldrig direkte i hinandens databaser.
 - **Indhold oprettes én gang.** En historie eller et program har ét id fra idé til arkiv og udgives til alle flader.
-- **Sendefladen kan stå alene.** Masten og Sirenen virker, selv om resten af it-miljøet er nede.
+- **Sendefladen kan stå alene.** Masten, Sirenen og Bavnen virker, selv om resten af it-miljøet er nede.
 - **Standard først.** DPS bygger kun selv der, hvor public service-opgaven er særlig: vejr, anbefalinger og beredskab.
 
 ## Domænerne
@@ -19,10 +19,10 @@ flowchart TB
   subgraph skabe[Skabe]
     red[Redaktion<br/>Kilden, Pulten, Vejrhanen]
     plan[Planlægning og rettigheder<br/>Kurven, Hjemmel, Tavlen]
-    medie[Medieproduktion<br/>Magasinet, Værkstedet,<br/>Pladetasken, Nøgleskabet]
+    medie[Medieproduktion<br/>Magasinet, Værkstedet,<br/>Tolken, Pladetasken, Nøgleskabet]
   end
   subgraph naa[Nå ud]
-    send[Udsendelse<br/>Masten, Strømmen, Sirenen]
+    send[Udsendelse<br/>Masten, Strømmen,<br/>Sirenen, Bavnen]
     publ[Publikum<br/>Forsiden, Opslaget, Nøglen,<br/>Nikket, Postkassen]
   end
   subgraph styre[Forstå og styre]
@@ -56,6 +56,12 @@ I simulatoren findes kortet i en klikbar udgave under **Systemkort**.
 | [Indholdsmodel](indholdsmodel.md) | Hvordan bruges én historie i radio, tv, web og på sociale medier? |
 | [Planlægning](planlaegning.md) | Hvordan planlægges flow og on demand sammen? |
 | [Live og events](live-og-events.md) | Hvordan blandes live og forproduceret, og hvordan planlægges events? |
+| [Tilgængelighed](tilgaengelighed.md) | Hvordan virker undertekster, synstolkning, tegnsprog og oplæsning? |
+| [Sendekæde og CDN](sendekaede.md) | Hvordan virker live-afvikling, continuity og medie-CDN? |
+| [Transkoderplatformen](transkodning.md) | Hvordan bliver én fil til mange udgaver? |
+| [Medieanalyse](medieanalyse.md) | Hvordan bruges transkription og multimodal analyse? |
+| [Nødsendeplaner](noedsendeplaner.md) | Hvad sender vi, når det normale ikke virker? |
+| [Beredskabsnet på LoRa](beredskabsnet.md) | Hvordan kan et net til korte varsler bygges? |
 | [Arkitekturvalg](arkitekturvalg.md) | Hvilke valg kan prøves mod hinanden? |
 | [Data og AI](data-og-ai.md) | Hvordan bruger DPS data og AI ansvarligt? |
 | [Platform og drift](platform-og-drift.md) | Hvor kører det, og hvad sker der ved nedbrud? |

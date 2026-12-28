@@ -1,7 +1,7 @@
 <!-- Denne fil er genereret af tools/build.mjs. Ret i data/ i stedet. -->
 # Systemkatalog
 
-DPS har 24 systemer i 8 domæner. 20 af dem kan prøves i simulatoren.
+DPS har 26 systemer i 8 domæner. 23 af dem kan prøves i simulatoren.
 
 | System | Hvad er det? | Domæne | Ejer | Tilgang | Klasse |
 |---|---|---|---|---|---|
@@ -14,17 +14,19 @@ DPS har 24 systemer i 8 domæner. 20 af dem kan prøves i simulatoren.
 | [Nøgleskabet](#noegleskabet) | Events og ressourcer | Medieproduktion | DPS Produktion | Saml | B |
 | [Magasinet](#magasinet) | Mediebibliotek og arkiv | Medieproduktion | DPS Teknologi | Køb | A |
 | [Værkstedet](#vaerkstedet) | Medieforarbejdning | Medieproduktion | DPS Teknologi | Saml | B |
+| [Tolken](#tolken) | Tilgængelighedstjenester | Medieproduktion | DPS Publikum og Flader | Saml | A |
 | [Pladetasken](#pladetasken) | Musikstyring | Medieproduktion | DPS Lyd og Musik | Køb | B |
 | [Masten](#masten) | Playout og distribution | Udsendelse | DPS Produktion | Saml | A |
 | [Strømmen](#stroemmen) | Streamingplatform | Udsendelse | DPS Teknologi | Saml | A |
 | [Sirenen](#sirenen) | Beredskabsmeddelelser | Udsendelse | DPS Drift og Økonomi | Byg | A |
+| [Bavnen](#bavnen) | LoRa-net til beredskab | Udsendelse | DPS Drift og Økonomi | Byg | A |
 | [Forsiden](#forsiden) | Udgivelse til web og apps | Publikum | DPS Publikum og Flader | Saml | A |
 | [Opslaget](#opslaget) | Udgivelse til sociale medier | Publikum | DPS Publikum og Flader | Køb | C |
 | [Nøglen](#noeglen) | Publikumslogin og samtykke | Publikum | DPS Publikum og Flader | Køb | B |
 | [Nikket](#nikket) | Anbefalinger | Publikum | DPS Publikum og Flader | Byg | C |
 | [Postkassen](#postkassen) | Publikumshenvendelser og klager | Publikum | DPS Publikum og Flader | Køb | C |
 | [Måleren](#maaleren) | Dataplatform og publikumsindsigt | Data og AI | DPS Teknologi | Saml | C |
-| [Bisidderen](#bisidderen) | AI-assistance | Data og AI | DPS Teknologi | Saml | C |
+| [Bisidderen](#bisidderen) | Medieanalyse og AI-assistance | Data og AI | DPS Teknologi | Saml | C |
 | [Husholdningen](#husholdningen) | Økonomi, HR og løn | Virksomhed | DPS Drift og Økonomi | Køb | B |
 | [Rørposten](#roerposten) | Hændelser og integration | Fundament | DPS Teknologi | Saml | A |
 | [Portvagten](#portvagten) | Identitet og adgang | Fundament | DPS Teknologi | Køb | A |
@@ -162,15 +164,31 @@ Ejer: [DPS Teknologi](../wiki/afdelinger/teknologi.md). Tilgang: Køb. Klasse: A
 
 ### Værkstedet
 
-**Medieforarbejdning.** Automatiske arbejdsgange for omkodning, teknisk kontrol og undertekster.
+**Medieforarbejdning.** Automatiske arbejdsgange for transkodning, teknisk kontrol og undertekster.
 
-- Omkodning og pakning
+- Transkoderplatform med prioriteret kø
+- Kvalitetsstige og pakning til alle skærme
 - Teknisk kontrol af billede og lydniveau
 - Undertekster med menneskelig godkendelse
 
 Ejer: [DPS Teknologi](../wiki/afdelinger/teknologi.md). Tilgang: Saml. Klasse: B, forretningskritisk. Afhænger af: [Rørposten](#roerposten), [Portvagten](#portvagten), [Magasinet](#magasinet), [Bisidderen](#bisidderen).
 
 *Skånsk sendes altid til to undertekstere, som skal være enige.*
+
+<a id="tolken"></a>
+
+### Tolken
+
+**Tilgængelighedstjenester.** Laver undertekster, synstolkning, tegnsprog og oplæste undertekster til alle flader.
+
+- Bestilling og dækning pr. program
+- Live-tekstning med redaktør
+- Synstolkning og tegnsprog som valgfrie spor
+- Oplæsning af undertekster til fremmed tale
+
+Ejer: [DPS Publikum og Flader](../wiki/afdelinger/publikum.md). Tilgang: Saml. Klasse: A, sendekritisk. Afhænger af: [Rørposten](#roerposten), [Portvagten](#portvagten), [Magasinet](#magasinet), [Bisidderen](#bisidderen).
+
+*Regibemærkningen "trykket stilhed" kræver særskilt godkendelse.*
 
 <a id="pladetasken"></a>
 
@@ -197,6 +215,8 @@ Signalet ud til befolkningen.
 **Playout og distribution.** Afvikler alle kanaler og leverer signal til antenne, satellit, kabel og net.
 
 - Automatisk afvikling efter Tavlens plan
+- Continuity: trailere, speak, logo og overgange på sekundet
+- Sendekæde i to ben og nødsendeplaner
 - Blanding af live og færdige filer, med regler for overtræk
 - Overvågning af billede, lyd og undertekster
 - Reservesignal fra det andet datacenter
@@ -233,6 +253,20 @@ Ejer: [DPS Teknologi](../wiki/afdelinger/teknologi.md). Tilgang: Saml. Klasse: A
 Ejer: [DPS Drift og Økonomi](../wiki/afdelinger/drift.md). Tilgang: Byg. Klasse: A, sendekritisk. Afhænger af: ingen andre systemer.
 
 *Prøves to gange om året. Prøven varsles på forhånd, så ingen ringer og spørger. Det gør de alligevel.*
+
+<a id="bavnen"></a>
+
+### Bavnen
+
+**LoRa-net til beredskab.** Sender korte varsler ad et selvstændigt radionet til bokse, tavler og redaktioner.
+
+- Kodede varsler, som modtageren selv oversætter til tekst, tale og lys
+- Basestationer med batteri og flere veje hjem
+- Planlægning af sendetid, dækning og gentagelser
+
+Ejer: [DPS Drift og Økonomi](../wiki/afdelinger/drift.md). Tilgang: Byg. Klasse: A, sendekritisk. Afhænger af: ingen andre systemer.
+
+*Navnet kommer fra bavnerne, som var hurtigere end posten og dårligere til detaljer.*
 
 ## Publikum
 
@@ -330,8 +364,10 @@ Ejer: [DPS Teknologi](../wiki/afdelinger/teknologi.md). Tilgang: Saml. Klasse: C
 
 ### Bisidderen
 
-**AI-assistance.** Fælles adgang til AI-modeller for transskription, resumé, oversættelse og søgning.
+**Medieanalyse og AI-assistance.** Transskriberer og analyserer lyd, billede og tekst og foreslår, hvad materialet kan bruges til.
 
+- Tale til tekst, sceneskift, lyde og beskrivelse af billeder
+- Søgning på tværs af tale, billede og lyd i råmateriale
 - Godkendte modeller bag én grænseflade
 - Log over brug, model og kilde
 - Forslag, aldrig udgivelse

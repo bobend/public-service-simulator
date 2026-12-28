@@ -37,7 +37,10 @@ Al brug af AI-modeller går gennem Bisidderen. Det giver ét sted at vælge mode
 | Brug | Tilladt | Krav |
 |---|---|---|
 | Transskription og søgning | Ja | Redaktionen kontrollerer citater |
-| Forslag til undertekster | Ja | Menneskelig godkendelse før udsendelse |
+| Forslag til undertekster | Ja | Menneskelig godkendelse før udsendelse. Live rettes undervejs |
+| Udkast til synstolkning | Ja, som forslag | En synstolk skriver om og indtaler |
+| Beskrivelse af billeder og lyde | Ja | Ingen genkendelse af private personer |
+| Oplæsning af undertekster | Ja | Syntetisk stemme, som er oplyst for brugeren |
 | Resumé og rubrikforslag | Ja, som forslag | Markeres i Pulten |
 | Oversættelse | Ja | Kontrol af en, der taler sproget |
 | Syntetiske værter i nyheder | Nej | |
@@ -46,6 +49,8 @@ Al brug af AI-modeller går gennem Bisidderen. Det giver ét sted at vælge mode
 | Analyse af materiale med ukendte rettigheder | Nej | Rettigheder skal afklares først |
 
 Nye former for brug godkendes af Data- og AI-rådet. AI-forslag gemmes med model, tidspunkt og kilde, så de kan spores.
+
+Hvordan tale, billede, lyde og skilte analyseres samlet, står i [medieanalyse](medieanalyse.md).
 
 ## Anbefalinger
 

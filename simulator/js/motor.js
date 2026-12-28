@@ -1,6 +1,6 @@
 // Motoren: tilstand, simuleret tid, hændelser på Rørposten og regler på tværs af systemer.
 const D = window.DPS;
-const DAG = 1440, START_SENDEDAG = 360, SLUT = 1800, NOEGLE = 'dps-simulator-v2', U = D.u;
+const DAG = 1440, START_SENDEDAG = 360, SLUT = 1800, NOEGLE = 'dps-simulator-v3', U = D.u, PF = D.pf;
 const byId = l => Object.fromEntries(l.map(x => [x.id, x]));
 const SYS = byId(D.systemer), KAN = byId(D.kanaler), REG = byId(D.regioner), PROG = byId(D.programmer), ROL = byId(D.roller), DIR = byId(D.direktorater), DOM = byId(D.domaener), TYPE = Object.fromEntries(D.haendelser.map(h => [h.type, h]));
 const kopi = x => JSON.parse(JSON.stringify(x));
@@ -11,7 +11,7 @@ function nyTilstand() {
   const planer = {};
   for (const k of D.kanaler) planer[k.id] = laesPlan(D.sendeplan[k.type === 'lokal' ? 'lokal' : k.id]);
   return {
-    v: 2, t: 0, fart: 1, rolle: 'journalist', nr: 0, log: [], koe: {}, nede: {}, gjort: {}, ui: {}, taeller: {},
+    v: 3, t: 0, fart: 1, rolle: 'journalist', nr: 0, log: [], koe: {}, nede: {}, gjort: {}, ui: {}, taeller: {},
     tip: D.start.tip.slice(0, 5).map((x, i) => ({ ...x, id: 't' + i, status: 'ny', set: {}, modt: -20 * i - 5 })), tipNaeste: 5,
     historier: kopi(D.start.historier), koereplan: kopi(D.start.koereplan), koerelaast: false,
     forside: [], push: [], planer, mastPlan: kopi(planer), webPlan: kopi(planer), prog: {}, reserve: {}, reserveAuto: {}, tavleBesked: [],
@@ -22,11 +22,14 @@ function nyTilstand() {
     valg: Object.fromEntries(U.arkitekturvalg.map(a => [a.id, a.maal])), forsoeg: [], tabt: 0,
     deling: {}, model: {}, od: [], traek: {}, strategi: {}, afvig: {}, livestreams: [], blogs: [],
     events: Object.fromEntries(U.begivenheder.map(b => [b.id, { ...b.standard, res: {}, strategi: '', status: 'udkast' }])),
+    tilg: {}, seer: { tekst: true, syn: false, tegn: false, opl: false, tydelig: false, str: 'm', bag: true },
+    kaede: { fejl: {}, kryds: true }, noed: null, cdn: { seere: 180000, profil: 'std', skaerm: true, styring: 'server', fejl: {}, c: false, d: true },
+    trans: { noder: 60, hevc: true, av1: false, titel: true, koe: 'prio' }, bavn: { sf: 10, sign: 'fuld', gentag: 3, trin: 3, fejl: {} }, analyse: {}, citater: {},
     playlister: kopi(D.start.playlister), indberettet: null, spillet: 0, nikket: { drama: 5, underholdning: 8, viden: 2, musik: 4, livsstil: 6, til: true }, scenarie: null,
   };
 }
 function hent() {
-  try { const g = JSON.parse(localStorage.getItem(NOEGLE)); if (g && g.v === 2) return g; } catch { /* ingen gemt tilstand */ }
+  try { const g = JSON.parse(localStorage.getItem(NOEGLE)); if (g && g.v === 3) return g; } catch { /* ingen gemt tilstand */ }
   return null;
 }
 let gemTimer;
@@ -51,7 +54,7 @@ const lavvande = (t = S.t) => (((t + 60) % 745) + 745) % 745 < 240;
 // --- Rørposten -----------------------------------------------------------------
 const MODTAGERE = {};
 const paa = (type, system, fn) => { MODTAGERE[type + '>' + system] = fn; };
-const EGENLINJE = ['masten', 'forsiden']; // Sirenen når dem uden om Rørposten
+const EGENLINJE = ['masten', 'forsiden', 'bavnen']; // Sirenen når dem uden om Rørposten
 function udsend(type, data, tekst) {
   const def = TYPE[type];
   const h = { nr: ++S.nr, type, fra: def.fra, t: S.t, data, tekst, rolle: S.rolle, status: 'leveret' };
@@ -110,7 +113,8 @@ function paaSkaerm(kanal, t = S.t) {
   const x = plan[i], k = KAN[kanal], slut = slutTid(plan, i);
   const ud = { p: program(x.id), s: x.s, slut, naeste: plan[i + 1] ? program(plan[i + 1].id) : null, tilstand: 'normal' };
   if (S.beredskab?.aktiv && (k.type !== 'lokal' || S.beredskab.regioner.includes(k.region))) ud.tilstand = 'varsling';
-  else if (S.nede.masten !== undefined) ud.tilstand = 'reserve';
+  else if (S.nede.masten !== undefined || !kaedeOk()) ud.tilstand = 'reserve';
+  else if (S.noed && NOED[S.noed.id].samler) ud.tilstand = 'noed';
   else if (S.reserve[kanal]) ud.tilstand = 'reserve';
   else if (S.reserveAuto[kanal] === x.s) ud.tilstand = 'reserve';
   else if (k.region === 'dogger' && !lavvande(t)) ud.tilstand = 'hoejvande';
@@ -292,6 +296,26 @@ paa('begivenhed.planlagt.v1', 'forsiden', d => { if (S.events[d.event].blog) S.b
 paa('begivenhed.planlagt.v1', 'pulten', d => { const b = EVENT[d.event]; S.historier.unshift({ id: 'h' + ++S.nr, titel: b.navn, region: b.region, sektion: b.prog === 'pokalfinale' ? 'Sport' : 'Samfund', status: 'ide', forfatter: 'journalist', sek: 120, manchet: b.om, tekst: '' }); });
 const livenu = () => S.livestreams.filter(l => l.dag === 0 && S.t < 1440 && sendeminut() >= l.start && sendeminut() < l.slut + (S.traek[S.events[l.event].tv]?.[l.start] || 0));
 
+// --- Tilgængelighed, sendekæde og nødplaner -----------------------------------------------------
+const NOED = byId(PF.noedplaner), TJ = byId(PF.tjenester);
+// Med krydsforbindelser kan hvert led hente signal fra begge ben. Uden skal ét ben være helt.
+const kaedeOk = () => { const f = S.kaede.fejl, l = PF.kaede.map(k => [!f[k.id + 'a'], !f[k.id + 'b']]); return S.kaede.kryds ? l.every(x => x[0] || x[1]) : l.every(x => x[0]) || l.every(x => x[1]); };
+// klar | bestilt | mangler | ikke (tjenesten giver ikke mening for programmet)
+function tjeneste(id, t) {
+  const p = program(id), x = S.tilg[id]?.[t];
+  if (t === 'opl' && !PF.fremmedTale.includes(id)) return 'ikke';
+  if (['doegnet', 'udfyld', 'kartoffel', 'pjatsover', 'traktor'].includes(id) && t === 'syn') return 'ikke';
+  if (x) return x.status;
+  return (t === 'tekst' ? p.tekst : t === 'syn' ? PF.harSyn.includes(id) : t === 'tegn' ? PF.harTegn.includes(id) : p.tekst) ? 'klar' : 'mangler';
+}
+function daekning(t, kanaler = ['et', 'nu', 'lup']) { let a = 0, b = 0; for (const k of kanaler) S.planer[k].forEach((x, i, l) => { const s = Math.max(1020, x.s), e = Math.min(1440, slutTid(l, i)), st = tjeneste(x.id, t); if (e > s && st !== 'ikke') { b += e - s; if (st === 'klar') a += e - s; } }); return b ? a / b * 100 : 0; }
+paa('tilgaengelighed.klar.v1', 'tavlen', d => S.tavleBesked.unshift({ t: S.t, tekst: `Tolken: ${TJ[d.tjeneste].navn.toLowerCase()} til ${PROG[d.program].titel} er klar` }));
+paa('noedplan.aktiveret.v1', 'tavlen', d => S.tavleBesked.unshift({ t: S.t, tekst: `Masten: nødplan ${d.plan.toUpperCase()} er i brug` }));
+paa('noedplan.aktiveret.v1', 'vagttaarnet', d => sag(`Nødplan ${d.plan.toUpperCase()}: ${NOED[d.plan].navn}`, 'masten'));
+paa('noedplan.afsluttet.v1', 'vagttaarnet', () => S.sager.filter(x => /^Nødplan/.test(x.titel) && !x.lukket).forEach(x => { x.lukket = S.t; x.aarsag = 'Plan afsluttet'; }));
+paa('analyse.klar.v1', 'pulten', d => { if (d.historie) { const l = S.citater[d.historie] ??= []; if (!l.includes(d.tekst)) l.push(d.tekst); } });
+paa('analyse.klar.v1', 'tolken', d => { if (d.til === 'tolken') (S.tilg[d.program] ??= {}).udkast = true; });
+
 // --- Laboratoriet: samme aften, forskellige valg ---------------------------------------------------
 function koerAften(valg) {
   const gemt = S; S = frisk(); S.valg = { ...valg }; const m = {}, til = t => { while (S.t < t) minut(); }, H = 'h3';
@@ -327,6 +351,7 @@ function minut() {
   }
   if (S.t % 17 === 0 && S.tip.filter(x => x.status === 'ny').length < 6 && S.nede.kilden === undefined) { const x = D.start.tip[S.tipNaeste++ % D.start.tip.length]; S.tip.unshift({ ...kopi(x), id: 't' + ++S.nr, status: 'ny', set: {}, modt: S.t }); S.tip.length = Math.min(S.tip.length, 20); }
   if (S.t % 26 === 0 && S.nede.postkassen === undefined) nyKlage(kopi(D.start.klagepulje[S.klageNaeste++ % D.start.klagepulje.length]));
+  for (const [id, x] of Object.entries(S.tilg)) for (const [t, y] of Object.entries(x)) if (y.status === 'bestilt' && S.t >= y.klar) { y.status = 'klar'; if (t === 'tekst') saetProg(id, { tekst: true }); udsend('tilgaengelighed.klar.v1', { program: id, tjeneste: t }, `${TJ[t].navn} til ${PROG[id].titel} er klar`); }
   if (S.t % 4 === 0) S.spillet += 2;
   for (const j of Object.values(S.jobs)) if (j.koerer) { j.pct = Math.min(100, j.pct + 12); if (j.pct === 100) { j.koerer = false; j.trin = j.naeste; } }
   if (valgt('integration') === 'batch' && sendeminut() % 30 === 0 && S.koe.batch) { const k = S.koe.batch; delete S.koe.batch; k.forEach(h0 => fordel(S.log.find(x => x.nr === h0.nr) || h0)); }

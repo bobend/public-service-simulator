@@ -22,7 +22,7 @@ Tre ting følger af det: København ligger midt i landet i stedet for i kanten, 
 | 1959 | Radio og tv samles i Dansk Public Service. Hovedsædet placeres på Samsø som et kompromis: Det er lige besværligt for alle. |
 | 1974 | Vejrloven. Efter to regnfulde somre beslutter Rigsdagen, at vejret skal vedtages demokratisk. |
 | 1987 | En arkivar finder 37 bånd uden papirer på Hylde 37. Ingen kender rettighederne. |
-| 1998 | En stormflod på Dogger rammer om natten, uden at varslingen når frem. Landets beredskab revideres. |
+| 1998 | En stormflod på [Dogger](dogger.md) rammer om natten, uden at varslingen når frem. Landets beredskab revideres. |
 | 2007 | Syv regioner erstatter de gamle amter. |
 | 2014 | Licensen afløses af Fællesbidraget over skatten. |
 | 2024 | Grønmarksbeslutningen: DPS får lov at bygge al sin it forfra. |
