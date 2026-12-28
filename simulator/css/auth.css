@@ -73,7 +73,10 @@ html.auth-laast #besked {
   color: var(--ink);
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.1s ease;
 }
 
 .auth-google:hover:not(:disabled) {
