@@ -6,7 +6,7 @@ Tre ting skal beskyttes særligt: sendefladen, kilderne og borgernes tillid.
 
 | Zone | Indhold | Adgang |
 |---|---|---|
-| **Sendezone** | Masten, Sirenen, studier | Kun fra betroede arbejdspladser. Ingen direkte vej til internettet |
+| **Sendezone** | Masten, Sirenen, Bavnen, studier | Kun fra betroede arbejdspladser og med lokale brugere, som virker uden Portvagten. Ingen direkte vej til internettet |
 | **Kildezone** | Anonyme tip og følsomt materiale | Navngivne personer. Egne nøgler, som drift ikke har |
 | **Arbejdszone** | Redaktion, planlægning, økonomi | Ét login med stærk godkendelse og kendt enhed |
 | **Publikumszone** | Web, apps, login | Åben udadtil, adskilt indadtil |
@@ -41,12 +41,15 @@ sequenceDiagram
   A->>S: Opretter tekst og område
   B->>S: Kontrollerer og frigiver
   S->>M: Afbryder kanaler, viser banner og vækker modtagere
+  M-->>S: Hver vej melder, om varslet er sendt
   Note over S,M: Mål: under 1 minut fra frigivelse
   My->>A: Faren er drevet over
   A->>S: Afblæser
 ```
 
-Sirenen har egen strøm, egne linjer og ingen afhængighed af Rørposten. Myndigheden har ansvar for indholdet. DPS har ansvar for, at det når frem.
+I simulatoren opretter vagthavende varslet, og redaktionschefen er den anden godkender.
+
+Sirenen har egen strøm, egne linjer og ingen afhængighed af Rørposten eller Portvagten. Tv og radio, web og Bavnen får hver sin besked. Svigter den ene vej, fortsætter de andre, og Sirenen viser, hvad der ikke når frem. Myndigheden har ansvar for indholdet. DPS har ansvar for, at det når frem.
 
 Bliver sendefladen selv ramt, bruges en af de seks [nødsendeplaner](noedsendeplaner.md). Er strøm, mobilnet og internet væk, kan [Bavnen](beredskabsnet.md) sende korte varsler over LoRa.
 

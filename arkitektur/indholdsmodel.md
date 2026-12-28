@@ -62,7 +62,7 @@ En udgave gemmer, hvilken version af kernen den bygger på. Det er hele tricket:
 
 ## Når noget skal rettes
 
-1. Oplysningen rettes i kernen, som får et nyt versionsnummer.
+1. En journalist foreslår rettelsen, og en redaktionschef godkender den. Kernen får et nyt versionsnummer.
 2. Pulten udsender `kerne.rettet.v1`.
 3. Tekster, der henter oplysningen fra kernen, opdateres. Artiklen får en synlig rettelse.
 4. Tv, radio og korte videoer kan ikke rette sig selv. De markeres som forældede og bliver trukket fra on demand, til en ny udgave er klar.

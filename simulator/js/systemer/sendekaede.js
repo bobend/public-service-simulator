@@ -22,7 +22,7 @@ function sendekaede() {
   <div class="fbar">${dele.map(([n, ms], i) => `<i class="f${i}" style="flex:${Math.max(ms, sum * 0.03)}" title="${esc(n)}"></i>`).join('')}</div><ul class="ftekster">${dele.map(([n, ms], i) => `<li><i class="f${i}"></i>${esc(n)} <b>${tal(ms / 1000)} sek.</b></li>`).join('')}</ul><p class="note">Antagelser. Under pokalfinalen hører man naboen juble først. Beredskab må derfor aldrig bygge på streaming alene.</p></section>`;
 }
 GOER.kaedeKlik = d => {
-  if (!maa(['vagt', 'it'], 'afbryde sendekæden')) return;
+  if (!maa(['vagt', 'it'], 'afbryde sendekæden', true)) return;
   S.kaede.fejl[d.k] = !S.kaede.fejl[d.k];
   if (!kaedeOk()) {
     markér('kaedebrud');
@@ -119,7 +119,7 @@ function noedplan() {
   ${v.time ? `<h3>Den faste nødtime</h3><table><tbody>${v.time.map(x => `<tr><td><b>${x[0]}</b></td><td>${esc(x[1])}</td></tr>`).join('')}</tbody></table>` : ''}</section></div>`;
 }
 GOER.noedstart = d => {
-  if (!maa(['vagt'], 'tage en nødsendeplan i brug')) return;
+  if (!maa(['vagt'], 'tage en nødsendeplan i brug', true)) return;
   S.noed = { id: d.id, t: S.t, gjort: 0, tider: [] };
   udsend(
     'noedplan.aktiveret.v1',

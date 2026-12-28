@@ -44,7 +44,7 @@ Alle hændelser står i [hændelseskataloget](haendelseskatalog.md).
 
 ## Når Rørposten er nede
 
-Afsendere gemmer hændelser i en lokal udbakke og sender dem, når forbindelsen er tilbage. Modtagere, der er nede, får deres hændelser fra køen i den oprindelige rækkefølge. Sirenen har egne direkte forbindelser til Masten og Forsiden og er derfor uafhængig.
+Afsendere gemmer hændelser i en lokal udbakke og sender dem, når forbindelsen er tilbage. Modtagere, der er nede, får deres hændelser fra køen i den oprindelige rækkefølge. Sirenen har egne direkte forbindelser til Masten, Forsiden og Bavnen og er derfor uafhængig.
 
 Det kan prøves i simulatoren: Slå Rørposten fra i Vagttårnet, udgiv noget, og slå den til igen.
 

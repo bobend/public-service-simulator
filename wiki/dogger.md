@@ -1,6 +1,6 @@
 # Dogger
 
-Dogger er Danmarks syvende region, en lav ø i Nordsøen med 41.000 indbyggere og et ustabilt forhold til havoverfladen. Øen er helt tør ved lavvande, cirka to gange i døgnet.
+Dogger er Danmarks syvende region, en lav ø i Nordsøen med 41.000 indbyggere og et ustabilt forhold til havoverfladen. Øen er helt tør ved lavvande, cirka to gange i døgnet, og under vand omtrent lige så længe.
 
 ## Et døgn på øen
 

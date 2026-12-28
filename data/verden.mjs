@@ -1567,6 +1567,9 @@ const KLANG_HVERDAG =
   '06:00 klangfarver|11:00 koncert|13:00 klangfarver|19:30 koncert|21:30 klangfarver|24:00 natradio';
 const LOKAL_HVERDAG = '06:00 godmorgenher|10:00 middagher|15:00 hjemturen|18:00 faelles';
 
+// Tidevand på Dogger i minutter. start: første gang studiet er tørt, regnet fra simulatorens start.
+export const tidevand = { periode: 745, start: 350, toert: 372 };
+
 export const ugeplan = {
   man: {
     et: '06:00 morgenvagten|10:00 traktor|12:00 nytkort|12:30 thistlewood|13:30 hammeren|14:15 faerge|15:00 haveskuret|16:00 mosen|17:00 verdenrundt|18:00 syvpaastribe|18:45 kvart|19:20 fodboldmag|20:05 toldboden|21:05 grundlag|22:05 nytkort|22:35 fjeldpolitiet|23:35 verdenrundt|24:30 kartoffel',
@@ -1582,7 +1585,7 @@ export const ugeplan = {
   tir: {
     et: '06:00 morgenvagten|10:00 traktor|12:00 nytkort|12:30 toldboden|13:30 haveskuret|14:30 hammeren|15:15 verdenrundt|16:00 mosen|17:00 faerge|18:00 syvpaastribe|18:45 kvart|19:20 faerge|20:05 verdenrundt|21:00 thistlewood|22:00 nytkort|22:30 slusen|23:30 mosen|24:30 kartoffel',
     nu: '06:00 morgenvagten|10:00 doegnet|12:00 nytkort|13:00 doegnet|16:00 verdenrundt|17:00 grundlag|18:00 doegnet|18:45 kvart|19:20 doegnet|21:00 grundlag|22:00 nytkort|23:00 doegnet',
-    lup: '06:00 traktor|10:00 vaadvinter|11:00 mosen|12:00 koncert|14:00 hylde37|15:00 forliget|16:00 mosen|17:00 verdenrundt|18:00 forliget|19:00 vaadvinter|20:00 verdenrundt|21:00 mosen|22:00 hylde37|23:00 koncert|25:00 kartoffel',
+    lup: '06:00 traktor|10:00 vaadvinter|11:00 mosen|12:00 koncert|14:00 hylde37|15:00 forliget|16:00 mosen|17:00 verdenrundt|18:00 forliget|19:00 vaadvinter|20:00 mosen|21:00 verdenrundt|22:00 hylde37|23:00 koncert|25:00 kartoffel',
     pjat: PJAT_HVERDAG,
     ord: ORD_HVERDAG,
     stroem: STROEM_HVERDAG,
@@ -1636,7 +1639,7 @@ export const ugeplan = {
     lokal: '06:00 godmorgenher|10:00 middagher|14:00 sportradio|18:00 faelles',
   },
   soen: {
-    et: '06:00 morgenvagten|09:30 traktor|12:00 nytkort|12:30 mosen|13:30 ringridning|14:30 tidevandskrocket|16:00 soendagssport|17:45 syvpaastribe|18:45 kvart|19:20 verdenrundt|20:10 slusen|21:10 thistlewood|22:10 nytkort|22:40 koncert|24:30 kartoffel',
+    et: '06:00 morgenvagten|09:30 traktor|12:00 nytkort|12:30 mosen|13:30 ringridning|14:30 tidevandskrocket|16:00 soendagssport|17:45 syvpaastribe|18:45 kvart|19:20 verdenrundt|20:10 thistlewood|21:10 slusen|22:10 nytkort|22:40 koncert|24:30 kartoffel',
     nu: '06:00 morgenvagten|10:00 doegnet|12:00 nytkort|13:00 verdenrundt|14:30 soendagssport|16:30 doegnet|18:45 kvart|19:20 grundlag|20:30 doegnet|22:00 nytkort|23:00 doegnet',
     lup: '06:00 traktor|10:00 koncert|12:00 vaadvinter|13:00 forliget|14:00 mosen|15:00 hylde37|16:00 ringridning|17:00 verdenrundt|18:00 koncert|20:00 vaadvinter|21:00 forliget|22:00 hylde37|23:00 mosen|24:30 kartoffel',
     pjat: PJAT_WEEKEND,

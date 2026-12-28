@@ -30,13 +30,15 @@ Radio Dogger sender kun, når studiet er over vandet. Ved højvande er der sende
 
 Siden [Vejrloven](vejrloven.md) i 1974 har Rigsdagen vedtaget den kommende uges vejr hver torsdag. Vejrforliget kræver flertal, altså mindst 90 af 179 mandater. Meteorologerne har ret til at afgive en mindretalsudtalelse, som indeholder det vejr, der faktisk kommer.
 
+<!-- GENERERET:partier-kort -->
 | Parti | Mandater | Mærkesag |
 |---|---|---|
-| Solskinspartiet | 48 | Sol til alle, året rundt |
+| Solskinspartiet | 48 | Sol til alle, frie færger og vækst |
 | Det Overskyede Midte | 44 | Et jævnt, ansvarligt skydække |
 | Landbrugets Regnlaug | 39 | Regn, men ikke under høsten |
-| Vindmøllelisten | 31 | Blæst som vedvarende velfærd |
+| Vindmøllelisten | 31 | Mindst 6 m/s blæst og vedvarende velfærd |
 | Rimfrostpartiet | 17 | Hvid jul, om nødvendigt i marts |
+<!-- /GENERERET -->
 
 Forliget har ingen dokumenteret virkning på vejret. Til gengæld har det en stor virkning på seertallet. Læs mere om partierne og politikerne i [Partier, politikere og Rigsdagen](politik.md) og om udlandet i [Verden udenfor og verdensnyheder](verden.md).
 

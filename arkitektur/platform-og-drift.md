@@ -54,6 +54,7 @@ Klassen for hvert system står i [systemkataloget](systemkatalog.md).
 | Det her fejler | Så sker der dette |
 |---|---|
 | Rørposten | Hændelser lægges i kø. Masten fortsætter efter den seneste plan. |
+| Portvagten | Arbejdszonen er låst. Sendezonen fortsætter med egne brugere. |
 | Tavlen | Masten har altid de næste 24 timer lokalt. |
 | Magasinet | Kommende programmer er allerede kopieret til Masten. |
 | Hjemmel | Tavlen bruger sidste kendte svar og viser en advarsel. |

@@ -324,9 +324,9 @@ export const ressourcer = [
   },
   {
     id: 'galleri',
-    navn: 'Kontrolrum 2, Ballen',
+    navn: 'Kontrolrum 2, Aarhus',
     type: 'kontrol',
-    kan: 'Fjernproduktion fra Samsø',
+    kan: 'Fjernproduktion fra Aarhus',
     pris: 24000,
   },
   {

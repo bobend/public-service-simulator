@@ -93,6 +93,12 @@
 .kerne .note {
   color: #ffd9e0;
 }
+.kerne .note.obs {
+  color: #6b4e00;
+}
+.kerne .note.obs .knap:not(.primaer) {
+  color: var(--fyld);
+}
 .kerne .vinkel {
   font-size: 18px;
   line-height: 1.4;

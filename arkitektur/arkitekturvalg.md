@@ -45,19 +45,29 @@ Er der én plan eller to?
 
 Laboratoriet kører den samme aften igennem to gange: én gang med dine valg og én gang med målarkitekturen. Aftenen indeholder de samme problemer hver gang:
 
-1. En historie laves i syv udgaver, og en oplysning rettes bagefter.
+1. En historie laves i syv udgaver, og en oplysning rettes bagefter. Det, der er forkert eller trukket tilbage, laves om.
 2. Forsiden er nede i 20 minutter, mens der sker ændringer.
-3. Vejrforliget trækker ud i 15 minutter.
-4. Kvart i Syv og resten af aftenens programmer skal blive til on demand.
+3. Kvart i Syv og resten af aftenens programmer skal blive til on demand. Ét mærke i udsendelsen sidder forkert.
+4. Vejrforliget trækker ud i 15 minutter.
+5. Rørposten er nede i 30 minutter, og imens skifter DPS Nu et program.
+6. En rettelse er selv en tastefejl.
+7. Tavlen går ned.
+
+De første fire problemer rammer mest alternativerne. De sidste tre og det forkerte mærke rammer målarkitekturen. Et valg uden ulemper er som regel et valg, der ikke er målt på.
 
 | Måling | Hvorfor |
 |---|---|
-| Arbejdsminutter for syv udgaver | Prisen for at være på alle flader |
+| Arbejdsminutter for syv udgaver | Prisen for at være på alle flader, også når noget skal laves om |
 | Udgivne udgaver med forkert oplysning | Troværdighed |
+| Udgaver trukket tilbage efter rettelsen | Prisen for ikke at vise noget forkert |
+| Udgaver ramt af én tastefejl | Hvor langt en fejl i det fælles når ud |
 | Tabte hændelser | Robusthed |
 | Minutter, til Kvart i Syv kan ses on demand | Værdien af flow på digitale flader |
+| Minutter, til Masten kender en sen ændring | Følsomhed over for Rørposten |
 | Klip fra Kvart i Syv | Hvor meget af udsendelsen der lever videre som selvstændige klip |
+| Forkert klippede indslag | Prisen for at lade maskinen klippe |
 | Forkerte tider i guiden | Om publikum kan stole på planen |
+| Planer, der ikke kan ændres | Hvor meget der hænger på Tavlen |
 
 ## Hvad målingen ikke siger
 
@@ -67,7 +77,7 @@ Tid, hændelser og fejl kommer fra simulatorens motor. Arbejdsminutter er antage
 
 1. Beskriv valget og mulighederne under `arkitekturvalg` i `data/udgivelse.mjs`.
 2. Lad motoren i `simulator/js/motor.js` læse valget med `valgt('dit-id')`.
-3. Tilføj en måling i `koerAften`, hvis de seks ikke viser forskellen.
-4. Skriv resultatet ind i [beslutningerne](beslutninger.md).
+3. Tilføj en måling i `koerAften`, hvis de nuværende ikke viser forskellen. Find også en måling, hvor dit valg klarer sig dårligst.
+4. Skriv resultatet ind i [beslutningerne](beslutninger.md#målinger-fra-laboratoriet). Enhedstesten kontrollerer, at tallene stadig passer.
 
 Oplagte næste valg er fælles eller lokal afvikling i regionerne, eget eller fælles leveringsnetværk og personalisering med eller uden login.

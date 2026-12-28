@@ -3,7 +3,7 @@ const D = window.DPS;
 const DAG = 1440,
   START_SENDEDAG = 360,
   SLUT = 1800,
-  NOEGLE = 'dps-simulator-v5',
+  NOEGLE = 'dps-simulator-v6',
   U = D.u,
   PF = D.pf,
   DE = D.de,
@@ -67,8 +67,17 @@ const kortDato = iso => {
   const [y, m, d] = iso.split('-');
   return `${+d}.${+m}.${y}`;
 };
-// Tidevand på Dogger: lavvande fire timer ad gangen, cirka hver 12. time og 25. minut
-const lavvande = (t = S.t) => (((t + 60) % 745) + 745) % 745 < 240;
+// Antal sendedage siden simulatorens start. Dag 0 er den første torsdag.
+const dagNr = (t = S.t) =>
+  Math.floor((BASIS.getHours() * 60 + BASIS.getMinutes() + t - START_SENDEDAG) / DAG);
+// Tidevand på Dogger: tørt cirka halvdelen af tiden, forskudt cirka 50 minutter pr. døgn
+const lavvande = (t = S.t) => {
+  const { periode, start, toert } = D.tidevand;
+  return (((t - start) % periode) + periode) % periode < toert;
+};
+
+// Det punkt i en plan, der gælder på et givet sendeminut
+const nuPaa = (plan, m) => plan.findLast(x => x.s <= m) || plan[0];
 
 let S;
 function nyTilstand() {
@@ -82,7 +91,7 @@ function nyTilstand() {
     webUge = kopi(ugePlan),
     idag = sendedag(0);
   return {
-    v: 5,
+    v: 6,
     t: 0,
     fart: 1,
     rolle: 'journalist',
@@ -116,7 +125,9 @@ function nyTilstand() {
     klageNaeste: 0,
     vejr: { pakke: Object.fromEntries(D.regioner.map(r => [r.id, 'regn'])), vedtaget: null },
     forsideVejr: null,
-    beredskab: null,
+    beredskab: null, // Sirenens egen sag
+    mastVarsel: null, // det, Masten har fået besked på at sende
+    bavnVarsel: null, // det, Bavnen har fået besked på at sende
     forsideBanner: null,
     niveau: 1,
     sager: [],
@@ -134,6 +145,16 @@ function nyTilstand() {
     traek: {},
     strategi: {},
     afvig: {},
+    foerLive: { mast: {}, web: {} }, // dagens plan, før live flyttede den
+    flyttet: null, // kanalen, hvis overtræk ligger på DPS Nu
+    paaLuft: Object.fromEntries(
+      D.kanaler
+        .filter(k => k.type !== 'lokal')
+        .map(k => {
+          const x = nuPaa(mastUge[idag][k.id], sendeminut(0));
+          return [k.id, { s: x.s, id: x.id, helt: true }];
+        })
+    ),
     livestreams: [],
     blogs: [],
     events: Object.fromEntries(
@@ -166,7 +187,7 @@ function nyTilstand() {
 function hent() {
   try {
     const g = JSON.parse(localStorage.getItem(NOEGLE));
-    if (g && g.v === 5) {
+    if (g && g.v === 6) {
       const dg = sendedag(g.t);
       g.ugePlan[dg] = g.planer;
       g.mastUge[dg] = g.mastPlan;
@@ -267,6 +288,10 @@ function lever(h, til) {
     h.status = 'delvist i kø';
     return;
   }
+  // Samme hændelse må kun virke én gang hos hver modtager
+  h.modt ??= [];
+  if (h.modt.includes(til)) return;
+  h.modt.push(til);
   S.taeller[til] = (S.taeller[til] || 0) + 1;
   MODTAGERE[h.type + '>' + til]?.(h.data, h);
 }
@@ -334,6 +359,9 @@ function tjek(id, s, len, kanal) {
   if (!p.flex && len > p.min + 10) a(`${len - p.min} min. uden program`);
   return ud;
 }
+// Fejl, som får Masten til at stoppe et program: jura, teknik og aldersgrænser
+const stopgrund = (id, s, len, kanal) =>
+  tjek(id, s, len, kanal).find(y => y.fejl && /Rettighed|visninger|kontrol|Aldersgrænse/.test(y.t));
 const konflikter = (dag = sendedag()) =>
   D.kanaler
     .filter(k => k.type !== 'lokal')
@@ -347,6 +375,14 @@ const konflikter = (dag = sendedag()) =>
       }))
     )
     .filter(x => x.tjek.length);
+// Hvad der fortrænger sendeplanen på en kanal lige nu. Uden signal når heller ikke et varsel ud.
+function fortraengt(k) {
+  if (S.nede.masten !== undefined || !kaedeOk()) return 'reserve';
+  if (S.mastVarsel && (k.type !== 'lokal' || S.mastVarsel.regioner.includes(k.region)))
+    return 'varsling';
+  if (S.noed && NOED[S.noed.id].samler) return 'noed';
+  return S.reserve[k.id] ? 'reserve' : '';
+}
 function paaSkaerm(kanal, t = S.t) {
   const plan = S.mastUge[sendedag(t)][kanal],
     m = sendeminut(t);
@@ -362,11 +398,8 @@ function paaSkaerm(kanal, t = S.t) {
     naeste: plan[i + 1] ? program(plan[i + 1].id) : null,
     tilstand: 'normal',
   };
-  if (S.beredskab?.aktiv && (k.type !== 'lokal' || S.beredskab.regioner.includes(k.region)))
-    ud.tilstand = 'varsling';
-  else if (S.nede.masten !== undefined || !kaedeOk()) ud.tilstand = 'reserve';
-  else if (S.noed && NOED[S.noed.id].samler) ud.tilstand = 'noed';
-  else if (S.reserve[kanal]) ud.tilstand = 'reserve';
+  const f = fortraengt(k);
+  if (f) ud.tilstand = f;
   else if (S.reserveAuto[kanal] === x.s) ud.tilstand = 'reserve';
   else if (k.region === 'dogger' && !lavvande(t)) ud.tilstand = 'hoejvande';
   return ud;
@@ -511,10 +544,11 @@ paa('medie.klar.v1', 'tavlen', d =>
     tekst: `Værkstedet: ${PROG[d.program].titel} er klar til planlægning`,
   })
 );
-paa('plan.aendret.v1', 'masten', d => {
-  const dg = d.dag || sendedag();
+paa('plan.aendret.v1', 'masten', (d, h) => {
+  const dg = d.dag || sendedag(h.t);
   S.mastUge[dg][d.kanal] = kopi(d.plan);
   if (dg === sendedag()) {
+    delete S.foerLive.mast[d.kanal];
     S.mastPlan[d.kanal] = S.mastUge[dg][d.kanal];
     delete S.reserveAuto[d.kanal];
     delete S.afvig[d.kanal];
@@ -544,11 +578,18 @@ paa('musik.indberettet.v1', 'husholdningen', d =>
     status: 'ny',
   })
 );
+// Masten og Bavnen får hver sin besked. Den ene må ikke vente på den anden.
 paa('beredskab.aktiveret.v1', 'masten', d => {
-  S.beredskab && (S.beredskab.aktiv = true);
+  S.mastVarsel = d;
 });
 paa('beredskab.afblaest.v1', 'masten', () => {
-  S.beredskab = null;
+  S.mastVarsel = null;
+});
+paa('beredskab.aktiveret.v1', 'bavnen', d => {
+  S.bavnVarsel = d;
+});
+paa('beredskab.afblaest.v1', 'bavnen', () => {
+  S.bavnVarsel = null;
 });
 paa('beredskab.aktiveret.v1', 'forsiden', d => {
   S.forsideBanner = d;
@@ -669,9 +710,10 @@ function udgivUdgave(hid, type) {
   if (m && !harRet(m, type))
     return `"${m.navn}" må ikke bruges på denne flade. Vælg andet materiale.`;
   if (type === 'tv') {
+    const med = S.koereplan.some(x => x.h === hid);
+    if (S.koerelaast && !med) return 'Køreplanen er låst. Lås den op i Pulten først.';
     u.status = 'planlagt';
-    if (!S.koereplan.some(x => x.h === hid))
-      S.koereplan.splice(-2, 0, { h: hid, sek: h.sek, form: 'fil' });
+    if (!med) S.koereplan.splice(-2, 0, { h: hid, sek: h.sek, form: 'fil' });
     return '';
   }
   u.status = 'udgivet';
@@ -751,7 +793,6 @@ const boernenyt = () => [
 ];
 
 // --- Flow og on demand -------------------------------------------------------------------------
-const x0 = (plan, i) => plan[i].s;
 const FLADERET = {
   thistlewood: ['tv', 'stream'],
   fjeldpolitiet: ['tv'],
@@ -801,6 +842,7 @@ function tilgaengelig(id) {
   };
 }
 paa('udsendelse.sluttet.v1', 'stroemmen', d => {
+  if (!d.helt) return; // en afbrudt udsendelse bliver ikke til on demand af sig selv
   const m = modelFor(d.program);
   if (m !== 'flow' || modelfejl(d.program, m)) return;
   const auto = valgt('ondemand') === 'afledt';
@@ -814,7 +856,7 @@ paa('udsendelse.sluttet.v1', 'stroemmen', d => {
     t: S.t,
     klar: S.t + (auto ? 10 : 240),
     status: 'behandles',
-    klip: auto ? d.indslag : [],
+    klip: auto ? d.indslag.map(k => ({ ...k, forkert: !!k.maerkefejl })) : [],
     lyd: true,
   });
   S.od.length = Math.min(S.od.length, 40);
@@ -836,14 +878,18 @@ paa('ondemand.udgivet.v1', 'tavlen', d =>
 );
 
 // --- Live, overtræk og events -------------------------------------------------------------------
-paa('plan.aendret.v1', 'forsiden', d => {
+paa('plan.aendret.v1', 'forsiden', (d, h) => {
   if (valgt('plan') !== 'faelles') return;
-  const dg = d.dag || sendedag();
+  const dg = d.dag || sendedag(h.t);
   S.webUge[dg][d.kanal] = kopi(d.plan);
-  if (dg === sendedag()) S.webPlan[d.kanal] = S.webUge[dg][d.kanal];
+  if (dg === sendedag()) {
+    delete S.foerLive.web[d.kanal];
+    S.webPlan[d.kanal] = S.webUge[dg][d.kanal];
+  }
 });
-paa('afvikling.forskudt.v1', 'forsiden', d => {
-  if (valgt('plan') === 'faelles') {
+paa('afvikling.forskudt.v1', 'forsiden', (d, h) => {
+  if (valgt('plan') === 'faelles' && dagNr(h.t) === dagNr()) {
+    S.foerLive.web[d.kanal] ??= S.webPlan[d.kanal];
     S.webPlan[d.kanal] = kopi(d.plan);
     S.webUge[sendedag()][d.kanal] = S.webPlan[d.kanal];
   }
@@ -924,30 +970,47 @@ function indsaet(plan, s, len, id) {
   ud.push({ s, id });
   return ud.sort((a, b) => a.s - b.s);
 }
-function anvendAften(kanal) {
+// De planer, Masten skal følge nu: kanalens egen og DPS Nu, hvis live er eller har været flyttet dertil
+function aftenplaner(kanal) {
   const r = beregnAften(kanal),
-    o = r.find(x => x.ekstra),
+    ud = { [kanal]: planAf(r) },
+    flytter = strategiFor(kanal) === 'flyt' && kanal !== 'nu' && r.find(x => x.ekstra);
+  if (flytter || (kanal !== 'nu' && S.flyttet === kanal)) {
+    const nu = planAf(beregnAften('nu'));
+    ud.nu = flytter ? indsaet(nu, flytter.s + flytter.len, flytter.ekstra, flytter.id) : nu;
+  }
+  return ud;
+}
+const tiderSendt = kanal =>
+  Object.entries(aftenplaner(kanal)).every(
+    ([k, plan]) => JSON.stringify(S.mastPlan[k]) === JSON.stringify(plan)
+  );
+function anvendAften(kanal) {
+  const o = beregnAften(kanal).find(x => x.ekstra),
     st = strategiFor(kanal),
-    nyPlan = planAf(r);
-  const send = (k, plan) => {
+    planer = aftenplaner(kanal),
+    paaNu = st === 'flyt' && !!o && kanal !== 'nu';
+  for (const [k, plan] of Object.entries(planer)) {
+    const x = k === kanal || paaNu ? o : null;
+    S.foerLive.mast[k] ??= S.mastPlan[k];
     S.mastPlan[k] = plan;
     S.mastUge[sendedag()][k] = plan;
-    S.afvig[k] = st;
+    if (x) S.afvig[k] = st;
+    else delete S.afvig[k];
     udsend(
       'afvikling.forskudt.v1',
       {
         kanal: k,
         plan: kopi(plan),
-        program: o ? o.id : 'udfyld',
-        minutter: o ? o.ekstra : 0,
+        program: x ? x.id : 'udfyld',
+        minutter: x ? x.ekstra : 0,
         regel: st,
       },
-      `${KAN[k].navn}: ${o ? PROG[o.id].titel + ' trækker ud ' + o.ekstra + ' min.' : 'tilbage til planen'}`
+      `${KAN[k].navn}: ${x ? PROG[x.id].titel + ' trækker ud ' + x.ekstra + ' min.' : 'tilbage til planen'}`
     );
-  };
-  send(kanal, nyPlan);
-  if (st === 'flyt' && o && kanal !== 'nu')
-    send('nu', indsaet(S.planer.nu, o.s + o.len, o.ekstra, o.id));
+  }
+  if (paaNu) S.flyttet = kanal;
+  else if (S.flyttet === kanal) S.flyttet = null;
 }
 // Tv-tider i guiden, som ikke passer med det, Masten sender resten af døgnet
 const guidefejl = () =>
@@ -970,10 +1033,22 @@ const optaget = (res, dag, undtagen) =>
   U.begivenheder.find(
     b =>
       b.id !== undtagen &&
-      b.dag === dag &&
+      S.events[b.id].dag === dag &&
       S.events[b.id].status === 'godkendt' &&
       Object.values(S.events[b.id].res).includes(res)
   )?.navn;
+// Et event, der er overstået, kommer igen. Det, der hører til en ugedag, venter to uger,
+// så tidevandet igen passer til kampen på Dogger.
+function eventdag(b) {
+  const e = S.events[b.id];
+  if (e.dag !== undefined) return e.dag;
+  const nu = dagNr(),
+    forbi = d => d < nu || (d === nu && b.start <= sendeminut());
+  if (b.type === 'Uvarslet') return nu + (sendeminut() + 10 > 1700 ? 1 : 0);
+  let d = b.dag;
+  while (forbi(d)) d += b.dag ? 14 : 1;
+  return d;
+}
 function eventtjek(b) {
   const e = S.events[b.id],
     ud = [],
@@ -982,7 +1057,7 @@ function eventtjek(b) {
   for (const k of akut ? ['billede', 'signal'] : ['billede', 'signal', 'kontrol']) {
     if (!e.res[k]) ud.push(['Produktion', `Vælg ${n[k]}`]);
     else {
-      const o = optaget(e.res[k], b.dag, b.id);
+      const o = optaget(e.res[k], eventdag(b), b.id);
       if (o) ud.push(['Produktion', `${RES[e.res[k]].navn} er optaget: ${o}`]);
     }
   }
@@ -998,12 +1073,13 @@ function eventtjek(b) {
 const eventpris = b =>
   Object.values(S.events[b.id].res).reduce((a, r) => a + (RES[r]?.pris || 0), 0);
 const eventstart = b =>
-  b.type === 'Uvarslet' && b.dag === 0 ? Math.max(b.start, sendeminut() + 10) : b.start;
+  b.type === 'Uvarslet' && eventdag(b) === dagNr() ? Math.max(b.start, sendeminut() + 10) : b.start;
 paa('begivenhed.planlagt.v1', 'tavlen', d => {
   const b = EVENT[d.event],
     e = S.events[b.id],
-    dg = dagOm(b.dag, 0);
-  if (dg !== sendedag()) {
+    dg = dagOm(d.dag, 0),
+    idag = d.dag === dagNr();
+  if (!idag) {
     S.tavleBesked.unshift({
       t: S.t,
       tekst: `Nøgleskabet: ${b.navn} er lagt i planen for ${DAG_BY_ID[dg].navn.toLowerCase()}`,
@@ -1011,7 +1087,7 @@ paa('begivenhed.planlagt.v1', 'tavlen', d => {
   }
   for (const k of [e.tv, e.radio].filter(Boolean)) {
     S.ugePlan[dg][k] = indsaet(S.ugePlan[dg][k], d.start, b.len, b.prog);
-    if (dg === sendedag()) {
+    if (idag) {
       S.planer[k] = S.ugePlan[dg][k];
       if (e.tv === k) S.strategi[k] = e.strategi;
     }
@@ -1026,11 +1102,10 @@ paa('begivenhed.planlagt.v1', 'stroemmen', d => {
   const b = EVENT[d.event],
     e = S.events[b.id];
   if (e.stream)
-    S.livestreams.push({ event: b.id, start: d.start, slut: d.start + b.len, dag: b.dag });
+    S.livestreams.push({ event: b.id, start: d.start, slut: d.start + b.len, dag: d.dag });
 });
 paa('begivenhed.planlagt.v1', 'forsiden', d => {
-  if (S.events[d.event].blog)
-    S.blogs.push({ event: d.event, start: d.start, dag: EVENT[d.event].dag });
+  if (S.events[d.event].blog) S.blogs.push({ event: d.event, start: d.start, dag: d.dag });
 });
 paa('begivenhed.planlagt.v1', 'pulten', d => {
   const b = EVENT[d.event];
@@ -1049,7 +1124,7 @@ paa('begivenhed.planlagt.v1', 'pulten', d => {
 const livenu = () =>
   S.livestreams.filter(
     l =>
-      dagOm(l.dag, 0) === sendedag() &&
+      l.dag === dagNr() &&
       sendeminut() >= l.start &&
       sendeminut() < l.slut + (S.traek[S.events[l.event].tv]?.[l.start] || 0)
   );
@@ -1129,6 +1204,11 @@ paa('analyse.klar.v1', 'tolken', d => {
 });
 
 // --- Laboratoriet: samme aften, forskellige valg ---------------------------------------------------
+// Hvilke planer kan ikke ændres lige nu?
+const laastePlaner = () =>
+  ['tavlen', valgt('plan') === 'faelles' ? 'tavlen' : 'stroemmen'].filter(
+    s => S.nede[s] !== undefined
+  ).length;
 function koerAften(valg) {
   const gemt = S;
   S = frisk();
@@ -1137,13 +1217,17 @@ function koerAften(valg) {
     til = t => {
       while (S.t < t) minut();
     },
-    H = 'h3';
+    H = 'h3',
+    udg = () => Object.entries(S.deling[H].udg),
+    forkert = ([k, u]) => ['udgivet', 'planlagt'].includes(u.status) && foraeldet(H, k),
+    lav = id => {
+      lavUdgave(H, id, materialer(H, id).find(x => harRet(x, id))?.id);
+      udgivUdgave(H, id);
+    };
   try {
-    for (const u of U.udgavetyper) {
-      lavUdgave(H, u.id, materialer(H, u.id).find(x => harRet(x, u.id))?.id);
-      udgivUdgave(H, u.id);
-    }
-    m.arbejde = Object.values(S.deling[H].udg).reduce((a, u) => a + u.min, 0);
+    for (const u of U.udgavetyper) lav(u.id);
+    // Et indslag får et forkert mærke, som sætter klippet et forkert sted
+    S.koereplan.find(x => !x.fast).maerkefejl = true;
     til(5);
     saetDrift('forsiden', true);
     til(8);
@@ -1154,19 +1238,48 @@ function koerAften(valg) {
     til(25);
     saetDrift('forsiden', false);
     til(68);
-    m.forkerte = Object.entries(S.deling[H].udg).filter(
-      ([k, u]) => u.status === 'udgivet' && foraeldet(H, k)
-    ).length;
+    m.forkerte = udg().filter(forkert).length;
+    m.mangler = udg().filter(([, u]) => u.status === 'trukket').length;
+    // Alt, der er forkert eller trukket tilbage, laves om. Det koster også arbejde.
+    for (const x of udg()) if (forkert(x) || x[1].status === 'trukket') lav(x[0]);
+    m.arbejde = udg().reduce((a, [, u]) => a + u.min, 0);
     til(100);
     S.traek.et = { 1160: 15 };
     S.strategi.et = 'skub';
     anvendAften('et');
     til(105);
     m.guide = guidefejl();
+    // Rørposten er nede i en halv time, og imens skifter DPS Nu et program
+    til(140);
+    saetDrift('roerposten', true);
+    til(145);
+    const sent = S.planer.nu.find(x => x.s > sendeminut());
+    sent.id = 'verdenrundt';
+    udsend('plan.aendret.v1', { kanal: 'nu', plan: kopi(S.planer.nu) }, 'Sen ændring på DPS Nu');
+    m.forsinket = null;
+    for (let t = 145; t <= 200; t++) {
+      if (t === 170) saetDrift('roerposten', false);
+      til(t);
+      if (m.forsinket === null && S.mastPlan.nu.some(x => x.s === sent.s && x.id === sent.id))
+        m.forsinket = t - 145;
+    }
+    // En tastefejl i en rettelse: Hvor mange udgivne udgaver rammer den?
+    const [felt] = U.kerner[H].rettelse,
+      ude = udg().filter(([, u]) => u.status !== 'trukket').length;
+    retKerne(H, felt, 'tastefejl');
+    til(240);
+    m.ramt =
+      udg().filter(([, u]) => u.status !== 'trukket' && u.fakta[felt] === 'tastefejl').length +
+      ude -
+      udg().filter(([, u]) => u.status !== 'trukket').length;
+    saetDrift('tavlen', true);
+    m.laast = laastePlaner();
+    saetDrift('tavlen', false);
     til(365);
     const o = S.od.find(x => x.prog === 'kvart' && x.kanal === 'et');
     m.ondemand = o?.web ? o.web - 85 : null;
     m.klip = o?.web ? o.klip.length : 0;
+    m.klipfejl = o?.web ? o.klip.filter(k => k.forkert).length : 0;
     m.tabt = S.tabt;
   } finally {
     S = gemt;
@@ -1175,71 +1288,96 @@ function koerAften(valg) {
 }
 
 // --- Ét simuleret minut ------------------------------------------------------------
+const indslagI = id =>
+  id === 'kvart'
+    ? S.koereplan
+        .filter(y => !y.fast)
+        .map(y => ({
+          historie: y.h,
+          titel: y.h ? S.historier.find(h => h.id === y.h)?.titel : y.navn,
+          sek: y.sek,
+          ...(y.maerkefejl ? { maerkefejl: true } : {}),
+        }))
+    : id === 'kvartoverseks'
+      ? boernenyt()
+          .slice(0, 3)
+          .map(n => ({ historie: '', titel: n.titel, sek: 110 }))
+      : [];
+// Følger, hvad der faktisk er på en kanal. Kun det, der har været i luften, tæller som sendt.
+function afvikl(k, m) {
+  const l = S.paaLuft[k.id],
+    afbryd = () => l && Object.assign(l, { helt: false, afbrudt: l.afbrudt ?? m });
+  if (S.nede.masten !== undefined) return void afbryd();
+  const plan = S.mastPlan[k.id],
+    x = nuPaa(plan, m),
+    slut = slutTid(plan, plan.indexOf(x));
+  if (S.reserveAuto[k.id] !== undefined && S.reserveAuto[k.id] !== x.s) delete S.reserveAuto[k.id];
+  if (l && (l.s !== x.s || l.id !== x.id)) {
+    const helt = l.helt && !(m < l.til);
+    delete S.paaLuft[k.id];
+    udsend(
+      'udsendelse.sluttet.v1',
+      {
+        kanal: k.id,
+        program: l.id,
+        start: l.s,
+        slut: l.afbrudt ?? m,
+        helt,
+        indslag: indslagI(l.id),
+      },
+      `${PROG[l.id].titel} er slut på ${k.navn}${helt ? '' : ', men blev ikke sendt helt'}`
+    );
+  } else if (l) {
+    if (fortraengt(k)) return void afbryd();
+    l.til = slut;
+    delete l.afbrudt;
+    return;
+  }
+  if (fortraengt(k)) return;
+  if (S.reserveAuto[k.id] !== undefined) return;
+  const p = program(x.id),
+    stop = stopgrund(x.id, x.s, slut - x.s, k.id);
+  if (stop) {
+    S.reserveAuto[k.id] = x.s;
+    udsend(
+      'udsendelse.afbrudt.v1',
+      { kanal: k.id, program: x.id, grund: stop.t },
+      `${k.navn} viser Pausekartoflen. ${stop.t}`
+    );
+    return;
+  }
+  S.paaLuft[k.id] = { s: x.s, til: slut, id: x.id, helt: x.s === m };
+  udsend(
+    'udsendelse.startet.v1',
+    { kanal: k.id, program: x.id },
+    `${p.titel} er gået i luften på ${k.navn}${x.s === m ? '' : ', senere end planlagt'}`
+  );
+}
+function nySendedag() {
+  const foer = sendedag(S.t - 1),
+    dg = sendedag();
+  // Live flyttede kun tiderne den ene dag. Ugeplanen skal være som før.
+  for (const [k, plan] of Object.entries(S.foerLive.mast)) S.mastUge[foer][k] = plan;
+  for (const [k, plan] of Object.entries(S.foerLive.web)) S.webUge[foer][k] = plan;
+  Object.assign(S, {
+    planer: S.ugePlan[dg],
+    mastPlan: S.mastUge[dg],
+    webPlan: S.webUge[dg],
+    foerLive: { mast: {}, web: {} },
+    traek: {},
+    afvig: {},
+    flyttet: null,
+    reserveAuto: {},
+    paaLuft: {},
+  });
+  for (const e of Object.values(S.events))
+    if (e.status === 'godkendt' && e.dag === dagNr() && e.tv) S.strategi[e.tv] = e.strategi;
+}
 function minut() {
   S.t++;
   const m = sendeminut();
-  if (m === START_SENDEDAG) {
-    const dg = sendedag();
-    S.planer = S.ugePlan[dg];
-    S.mastPlan = S.mastUge[dg];
-    S.webPlan = S.webUge[dg];
-    S.traek = {};
-    S.afvig = {};
-    S.reserveAuto = {};
-  }
-  if (S.nede.masten === undefined)
-    for (const k of D.kanaler) {
-      const plan = S.mastPlan[k.id],
-        i = plan.findIndex(x => x.s === m);
-      if (i < 0) continue;
-      if (i > 0 && k.type !== 'lokal' && S.reserveAuto[k.id] === undefined && !S.reserve[k.id]) {
-        const f = plan[i - 1];
-        udsend(
-          'udsendelse.sluttet.v1',
-          {
-            kanal: k.id,
-            program: f.id,
-            start: f.s,
-            slut: x0(plan, i),
-            indslag:
-              f.id === 'kvart'
-                ? S.koereplan
-                    .filter(y => !y.fast)
-                    .map(y => ({
-                      historie: y.h,
-                      titel: y.h ? S.historier.find(h => h.id === y.h)?.titel : y.navn,
-                      sek: y.sek,
-                    }))
-                : f.id === 'kvartoverseks'
-                  ? boernenyt()
-                      .slice(0, 3)
-                      .map(n => ({ historie: '', titel: n.titel, sek: 110 }))
-                  : [],
-          },
-          `${PROG[f.id].titel} er slut på ${k.navn}`
-        );
-      }
-      delete S.reserveAuto[k.id];
-      if (k.type === 'lokal') continue;
-      const x = plan[i],
-        p = program(x.id),
-        stop = tjek(x.id, x.s, slutTid(plan, i) - x.s, k.id).find(y =>
-          /Rettighed|visninger|kontrol/.test(y.t)
-        );
-      if (stop) {
-        S.reserveAuto[k.id] = x.s;
-        udsend(
-          'udsendelse.afbrudt.v1',
-          { kanal: k.id, program: x.id, grund: stop.t },
-          `${k.navn} viser Pausekartoflen. ${stop.t}`
-        );
-      } else
-        udsend(
-          'udsendelse.startet.v1',
-          { kanal: k.id, program: x.id },
-          `${p.titel} er gået i luften på ${k.navn}`
-        );
-    }
+  if (m === START_SENDEDAG) nySendedag();
+  for (const k of D.kanaler) if (k.type !== 'lokal') afvikl(k, m);
   if (
     S.t % 17 === 0 &&
     S.tip.filter(x => x.status === 'ny').length < 6 &&
