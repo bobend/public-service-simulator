@@ -1,0 +1,21 @@
+{
+  "name": "public-service-simulator",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Opdigtet model og klikbar simulator af en dansk public service-broadcaster (DPS).",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node tools/build.mjs --check",
+    "test": "node --test tools/test.mjs",
+    "test:e2e": "node tools/roegtest.mjs",
+    "format": "prettier --write \"simulator/js/**/*.js\" \"simulator/css/*.css\" \"data/*.mjs\" \"tools/*.mjs\"",
+    "format:check": "prettier --check \"simulator/js/**/*.js\" \"simulator/css/*.css\" \"data/*.mjs\" \"tools/*.mjs\""
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0",
+    "prettier": "^3.5.0"
+  }
+}

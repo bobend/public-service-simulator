@@ -1,0 +1,352 @@
+// Enhedstests for DPS-simulatoren. Kører direkte i Node uden eksterne afhængigheder.
+// Brug: node --test tools/test.mjs
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
+
+const rod = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const indexHtml = readFileSync(resolve(rod, 'simulator/index.html'), 'utf8');
+const alleScripts = [...indexHtml.matchAll(/<script src="([^"]+)">/g)].map(
+  m => 'simulator/' + m[1]
+);
+
+function lavElement(id = '', tagName = 'DIV') {
+  const attrs = new Map();
+  const data = {};
+  return {
+    id,
+    tagName,
+    _html: '',
+    _writes: 0,
+    hidden: false,
+    className: '',
+    value: '',
+    scrollLeft: 0,
+    scrollTop: 0,
+    clientHeight: 900,
+    scrollHeight: 900,
+    clientWidth: 1000,
+    scrollWidth: 1000,
+    dataset: data,
+    get attributes() {
+      return [...attrs.entries()].map(([name, value]) => ({ name, value }));
+    },
+    setAttribute(k, v) {
+      attrs.set(k, String(v));
+      if (k.startsWith('data-')) data[k.slice(5)] = String(v);
+    },
+    getAttribute(k) {
+      return attrs.has(k) ? attrs.get(k) : null;
+    },
+    hasAttribute(k) {
+      return attrs.has(k);
+    },
+    set innerHTML(v) {
+      this._html = v;
+      this._writes++;
+    },
+    get innerHTML() {
+      return this._html;
+    },
+    contains() {
+      return false;
+    },
+    querySelector() {
+      return null;
+    },
+    querySelectorAll() {
+      return [];
+    },
+    getBoundingClientRect() {
+      return { top: 0, left: 0 };
+    },
+    addEventListener() {},
+    focus() {},
+    classList: {
+      toggle() {},
+      remove() {},
+      contains() {
+        return false;
+      },
+    },
+    matches() {
+      return false;
+    },
+  };
+}
+
+function indlaesSimulator({ omvendtSystemer = false } = {}) {
+  const els = Object.fromEntries(
+    ['top', 'ur', 'fart', 'rolle', 'menu', 'side', 'scen', 'labnote', 'main', 'besked'].map(id => [
+      id,
+      lavElement(id),
+    ])
+  );
+  const logoEl = lavElement('logo');
+  const storage = new Map();
+  const sandbox = {
+    console,
+    assert,
+    CSS: { escape: s => String(s).replace(/["\\]/g, '\\$&') },
+    localStorage: {
+      getItem: k => (storage.has(k) ? storage.get(k) : null),
+      setItem: (k, v) => storage.set(k, String(v)),
+      removeItem: k => storage.delete(k),
+    },
+    location: { hash: '#overblik' },
+    document: {
+      activeElement: null,
+      hidden: false,
+      title: '',
+      body: lavElement('body', 'BODY'),
+      head: { append() {} },
+      getElementById: id => els[id] || null,
+      querySelector: sel => (sel === '#top .logo' ? logoEl : null),
+      querySelectorAll: () => [],
+      addEventListener() {},
+      createElement: tag => lavElement('', (tag || 'div').toUpperCase()),
+    },
+    addEventListener() {},
+    scrollTo() {},
+    setTimeout: () => 0,
+    clearTimeout() {},
+    setInterval: () => 0,
+  };
+  sandbox.window = sandbox;
+  vm.createContext(sandbox);
+
+  const kerne = alleScripts.filter(s => !s.includes('/systemer/') && !s.endsWith('/app.js'));
+  const systemer = alleScripts.filter(s => s.includes('/systemer/'));
+  const app = alleScripts.filter(s => s.endsWith('/app.js'));
+  const rækkefølge = [...kerne, ...(omvendtSystemer ? [...systemer].reverse() : systemer), ...app];
+
+  for (const s of rækkefølge) {
+    vm.runInContext(readFileSync(resolve(rod, s), 'utf8'), sandbox, { filename: s });
+  }
+  return {
+    els,
+    logoEl,
+    kør: kode => vm.runInContext(kode, sandbox),
+  };
+}
+
+describe('Modulgrænser og opstart', () => {
+  it('indlæser systemer i normal rækkefølge og opretter alle views', () => {
+    const { kør, logoEl } = indlaesSimulator();
+    kør(`
+      assert.equal(NOEGLE, 'dps-simulator-v4');
+      assert.equal(S.v, 4);
+      for (const s of D.systemer.filter(x => x.sim)) {
+        assert.equal(typeof VIEW[s.id], 'function', 'Mangler VIEW for ' + s.id);
+      }
+      for (const p of ['forside', 'nyheder', 'artikel', 'se', 'program', 'guide', 'lyt', 'blog', 'pjat', 'halvstor']) {
+        assert.equal(typeof SIDE[p], 'function', 'Mangler SIDE for ' + p);
+      }
+      assert(SCENER.pjatoe && SCENER.boernenyt, 'Børnescener skal være registreret');
+    `);
+    assert(logoEl.innerHTML.includes('logosvg'), 'Top-logoet skal monteres af app.js');
+  });
+
+  it('tåler omvendt indlæsningsrækkefølge af systemer/*.js uden fejl', () => {
+    const { kør } = indlaesSimulator({ omvendtSystemer: true });
+    kør(`
+      assert.equal(typeof VIEW.vaerkstedet, 'function');
+      assert.equal(typeof SIDE.pjat, 'function');
+      assert.equal(typeof SIDE.forside, 'function');
+      assert(VIEW.vaerkstedet().includes('Klargøring'));
+      S.ui.vaerk = 'trans';
+      assert(VIEW.vaerkstedet().includes('Køen lige nu'));
+    `);
+  });
+});
+
+describe('Motor, Rørposten og beredskab', () => {
+  it('lægger hændelser i kø, når Rørposten er nede, og leverer ved genopretning', () => {
+    const { kør } = indlaesSimulator();
+    kør(`
+      S = frisk();
+      saetDrift('roerposten', true);
+      S.planer.et[0].id = 'mosen';
+      udsend('plan.aendret.v1', { kanal: 'et', plan: kopi(S.planer.et) }, 'Test');
+      assert.notEqual(JSON.stringify(S.planer.et), JSON.stringify(S.mastPlan.et));
+      assert((S.koe.roerposten || []).length > 0);
+      saetDrift('roerposten', false);
+      assert.equal(JSON.stringify(S.planer.et), JSON.stringify(S.mastPlan.et));
+      assert.equal(S.koe.roerposten, undefined);
+    `);
+  });
+
+  it('leverer beredskabsvarsler ad egen linje, selv om Rørposten er nede', () => {
+    const { kør } = indlaesSimulator();
+    kør(`
+      S = frisk();
+      saetDrift('roerposten', true);
+      GOER.opretVarsel();
+      S.rolle = 'vagt';
+      GOER.frigiv();
+      assert(D.kanaler.every(k => paaSkaerm(k.id).tilstand === 'varsling'));
+      assert(!!S.forsideBanner);
+      GOER.afblaes();
+      assert.equal(S.beredskab, null);
+      assert.equal(S.forsideBanner, null);
+    `);
+  });
+
+  it('håndterer linjeskift i manchet for børneudgaver uden crash', () => {
+    const { kør } = indlaesSimulator();
+    kør(`
+      S = frisk();
+      const h = historie('h2');
+      h.manchet = 'Første linje\\nAnden linje';
+      h.status = 'godkendt';
+      lavUdgave('h2', 'boern');
+      udgivUdgave('h2', 'boern');
+      const b = boerneudgave('h2');
+      assert.equal(b.hvad, 'Første linje\\nAnden linje');
+      assert(b.hvorfor.includes('Hovedstaden'));
+      assert(boernenyt().some(x => x.historie === 'h2'));
+    `);
+  });
+
+  it('kører tre simulerede døgn uden fejl og holder tilstanden kompakt', () => {
+    const { kør } = indlaesSimulator();
+    kør(`
+      S = frisk();
+      for (let i = 0; i < 4320; i++) minut();
+      assert.equal(S.t, 4320);
+      assert(JSON.stringify(S).length < 500000);
+    `);
+  });
+});
+
+describe('Regnemodeller: sendekæde, continuity, CDN, transkodning, Bavnen og Laboratoriet', () => {
+  it('beregner sendekæde med og uden krydsforbindelser korrekt', () => {
+    const { kør } = indlaesSimulator();
+    kør(`
+      S = frisk();
+      S.kaede.fejl = { conta: true, kodb: true };
+      S.kaede.kryds = true;
+      assert.equal(kaedeOk(), true);
+      S.kaede.kryds = false;
+      assert.equal(kaedeOk(), false);
+      S.kaede.kryds = true;
+      S.kaede.fejl.contb = true;
+      assert.equal(kaedeOk(), false);
+      assert.equal(paaSkaerm('et').tilstand, 'reserve');
+    `);
+  });
+
+  it('fylder continuity-hullet på sekundet og melder forsinkelse ved negativt hul', () => {
+    const { kør } = indlaesSimulator();
+    kør(`
+      for (const o of [-60, 0, 30, 55, 90, 140, 150]) {
+        const h = 150 - o, r = overgang(h);
+        assert.equal(r.ud.reduce((a, x) => a + x[1], 0), h);
+      }
+      assert.equal(overgang(-20).sent, 20);
+    `);
+  });
+
+  it('beregner LoRa-lufttid, CDN og prioriteret transkoderkø', () => {
+    const { kør } = indlaesSimulator();
+    kør(`
+      assert(Math.abs(lufttid(12, 37) - 1.974) < 0.01);
+      assert(Math.abs(lufttid(10, 57) - 0.657) < 0.01);
+
+      S = frisk();
+      S.cdn.seere = 1400000;
+      const a = cdnRegn();
+      S.cdn.fejl.a = true;
+      const b = cdnRegn();
+      S.cdn.skaerm = false;
+      const c = cdnRegn();
+      assert(b.kap < a.kap && b.mbit <= a.mbit && c.op > b.op * 30);
+
+      const p = transRegn();
+      S.trans.koe = 'faelles';
+      const f = transRegn();
+      assert(p.jobs.filter(j => j.ok).length > f.jobs.filter(j => j.ok).length);
+    `);
+  });
+
+  it('viser forskelle i Laboratoriet på tværs af arkitekturvalg', () => {
+    const { kør } = indlaesSimulator();
+    kør(`
+      const m = koerAften(MAAL);
+      const kopiM = koerAften({ ...MAAL, indhold: 'kopi' });
+      const dirM = koerAften({ ...MAAL, integration: 'direkte' });
+      const adskM = koerAften({ ...MAAL, plan: 'adskilt' });
+      const manM = koerAften({ ...MAAL, ondemand: 'manuel' });
+
+      assert.equal(m.forkerte, 0);
+      assert.equal(m.tabt, 0);
+      assert.equal(m.guide, 0);
+      assert(kopiM.forkerte > 0 && kopiM.arbejde > m.arbejde);
+      assert(dirM.tabt > 0);
+      assert(adskM.guide > 0);
+      assert(manM.ondemand > m.ondemand && manM.klip < m.klip);
+    `);
+  });
+});
+
+describe('UI, tilgængelighed og Markdown-parser', () => {
+  it('skjuler kanalmærke på Pausekartoflen og viser varsling på Øen Pjat', () => {
+    const { kør } = indlaesSimulator();
+    kør(`
+      S = frisk();
+      S.reserve.et = true;
+      assert(!flise(KAN.et).includes('kmark bug'));
+      delete S.reserve.et;
+      assert(flise(KAN.et).includes('kmark bug'));
+
+      S.forsideBanner = { titel: 'Stormflod', tekst: 'Søg væk fra kysten.' };
+      assert(SIDE.pjat().includes('class="banner"'));
+      S.ui.pjfig = 'knold';
+      assert(SIDE.pjat().includes('class="banner"'));
+      S.ui.pjfig = '';
+      S.ui.pjnat = true;
+      assert(SIDE.pjat().includes('class="banner"'));
+    `);
+  });
+
+  it('viser korrekte scenarieknapper og cacher uændret menu/banner', () => {
+    const { kør, els } = indlaesSimulator();
+    kør(`
+      S = frisk();
+      GOER.scenarie({ id: 'boern' });
+      location.hash = '#pulten';
+      markér('udgave');
+      markér('udgivet:boern');
+      tegnTop();
+      assert(document.getElementById('scen').innerHTML.includes('Gå til Web og apps'));
+
+      GOER.scenarie({ id: 'air' });
+      location.hash = '#overblik';
+      tegnTop();
+      assert(document.getElementById('scen').innerHTML.includes('Gå til Designmanual'));
+    `);
+    const mFoer = els.menu._writes;
+    const sFoer = els.scen._writes;
+    kør('minut(); tegn();');
+    assert.equal(els.menu._writes, mFoer);
+    assert.equal(els.scen._writes, sFoer);
+  });
+
+  it('renderer alle 57 Markdown-dokumenter fejlfrit og sikrer mod uafsluttede kodeblokke', () => {
+    const { kør } = indlaesSimulator();
+    kør(`
+      for (const [f, t] of Object.entries(D.docs)) {
+        const out = md(t, f);
+        assert(!/undefined|NaN|\\[object/.test(out), f + ' gav brudt output');
+      }
+      const uafsluttet = md('\`\`\`js\\nconst x = 1;', 'wiki/README.md');
+      assert(uafsluttet.includes('<pre><code>const x = 1;</code></pre>'));
+      const link = md('[Test](https://example.com/?a=1&b=2)', 'wiki/README.md');
+      assert(link.includes('href="https://example.com/?a=1&amp;b=2"'));
+      assert(!link.includes('&amp;amp;'));
+    `);
+  });
+});

@@ -38,6 +38,7 @@ Kør derefter:
 ```sh
 node tools/build.mjs           # opdaterer oversigter og simulator, og kontrollerer links og summer
 node tools/build.mjs --check   # kontrollerer uden at skrive
+node --test tools/test.mjs     # kører enhedstests af motor, regler og brugerflade (uden afhængigheder)
 node tools/roegtest.mjs        # åbner alle sider og gennemfører alle forløb (kræver Playwright)
 ```
 
