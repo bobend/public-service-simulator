@@ -16,6 +16,8 @@ Alt indhold er opdigtet. Projektet bygger ikke på interne oplysninger fra nogen
 
 Hent projektet, og åbn `simulator/index.html` i en browser. Der er ingen installation og ingen server. Wiki og arkitektur kan også læses inde i simulatoren. Diagrammerne i arkitekturen henter ét bibliotek fra nettet. Alt andet virker uden net.
 
+Vil du hoste simulatoren på Firebase Hosting med Google-login (fx på `dps.bobend.dk`), så se [gcp-setup-guide.md](gcp-setup-guide.md).
+
 Den simulerede tid begynder torsdag den 11. marts 2027 kl. 17.55. Ét sekund svarer til ét minut. Tilstanden gemmes i din egen browser, og "Begynd forfra" nederst i menuen nulstiller den.
 
 **Begynd her:** Vælg et af de 16 forløb på forsiden, for eksempel "Én historie, fire flader". Vil du prøve en arkitekturidé, så åbn **Laboratoriet**, hvor fire valg kan skiftes og måles mod hinanden.

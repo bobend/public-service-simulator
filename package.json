@@ -8,6 +8,8 @@
   },
   "scripts": {
     "build": "node tools/build.mjs",
+    "build:hosting": "node tools/build-hosting.mjs",
+    "deploy": "node tools/deploy.mjs",
     "check": "node tools/build.mjs --check",
     "test": "node --test tools/test.mjs",
     "test:e2e": "node tools/roegtest.mjs",

@@ -90,6 +90,8 @@ function indlaesSimulator({ omvendtSystemer = false } = {}) {
   const sandbox = {
     console,
     assert,
+    crypto: globalThis.crypto,
+    TextEncoder: globalThis.TextEncoder,
     CSS: { escape: s => String(s).replace(/["\\]/g, '\\$&') },
     localStorage: {
       getItem: k => (storage.has(k) ? storage.get(k) : null),
@@ -692,5 +694,49 @@ describe('Logoer og bevægelser', () => {
       for (const k of D.kanaler.filter(x => x.type !== 'lokal'))
         for (const e of DE.elementer) assert(!/undefined/.test(airbillede(k, e.id)), k.id + e.id);
     `);
+  });
+});
+
+describe('Hosting og Google-login', () => {
+  it('bygger hashet adgangsliste uden rå e-mails og validerer adgang', async () => {
+    const { bygAuthConfig, sha256Hex } = await import('./build-hosting.mjs');
+    const cfg = bygAuthConfig({
+      FIREBASE_API_KEY: 'test-key',
+      FIREBASE_AUTH_DOMAIN: 'dps-test.firebaseapp.com',
+      FIREBASE_PROJECT_ID: 'dps-test',
+      FIREBASE_APP_ID: '1:123:web:abc',
+      FIREBASE_ALLOWED_EMAILS: 'Bo@Bobend.dk, @example.org',
+    });
+
+    assert.equal(cfg.allowAnyGoogleAccount, false);
+    assert.deepEqual(cfg.allowedEmailHashes, [sha256Hex('bo@bobend.dk')]);
+    assert.deepEqual(cfg.allowedDomainHashes, [sha256Hex('@example.org')]);
+    assert(!JSON.stringify(cfg).includes('bobend.dk'));
+
+    const { kør } = indlaesSimulator();
+    const okEmail = await kør(`DPS_AUTH.erTilladtBruger('BO@bobend.dk', ${JSON.stringify(cfg)})`);
+    const okDomaene = await kør(
+      `DPS_AUTH.erTilladtBruger('bruger@example.org', ${JSON.stringify(cfg)})`
+    );
+    const afvist = await kør(
+      `DPS_AUTH.erTilladtBruger('fremmed@andre.dk', ${JSON.stringify(cfg)})`
+    );
+    assert.equal(okEmail, true);
+    assert.equal(okDomaene, true);
+    assert.equal(afvist, false);
+  });
+
+  it('afviser ugyldige adgangslister og understøtter wildcard *', async () => {
+    const { bygAuthConfig } = await import('./build-hosting.mjs');
+    const base = {
+      FIREBASE_API_KEY: 'k',
+      FIREBASE_AUTH_DOMAIN: 'a.firebaseapp.com',
+      FIREBASE_PROJECT_ID: 'a',
+      FIREBASE_APP_ID: '1:1:web:1',
+    };
+    assert.throws(() => bygAuthConfig({ ...base, FIREBASE_ALLOWED_EMAILS: '' }));
+    assert.throws(() => bygAuthConfig({ ...base, FIREBASE_ALLOWED_EMAILS: 'ikke-en-email' }));
+    const alle = bygAuthConfig({ ...base, FIREBASE_ALLOWED_EMAILS: '*' });
+    assert.equal(alle.allowAnyGoogleAccount, true);
   });
 });

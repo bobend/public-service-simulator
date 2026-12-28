@@ -1,0 +1,135 @@
+/* Login-skærm og log-ud-knap til hosted udgave (Firebase Auth) */
+html.auth-laast #top,
+html.auth-laast #menu,
+html.auth-laast #side,
+html.auth-laast #besked {
+  display: none !important;
+}
+
+#auth-port {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background: var(--flade);
+  color: var(--ink);
+}
+
+.auth-kort {
+  width: 100%;
+  max-width: 440px;
+  padding: 36px 32px;
+  border-radius: 16px;
+  background: var(--bg);
+  border: 1px solid var(--linje);
+  box-shadow: 0 18px 48px rgba(42, 13, 20, 0.12);
+  text-align: center;
+}
+
+.auth-maerke {
+  display: inline-flex;
+  margin-bottom: 16px;
+}
+
+.auth-kort h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+.auth-tekst,
+.auth-status {
+  color: var(--mat);
+  margin: 0 auto 24px;
+  max-width: 36ch;
+}
+
+.auth-fejl {
+  background: var(--daarligb);
+  color: var(--daarlig);
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  margin: 0 auto 20px;
+  text-align: left;
+}
+
+.auth-handlinger {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.auth-google {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--linje);
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.auth-google:hover:not(:disabled) {
+  background: var(--flade);
+  border-color: var(--roed);
+}
+
+.auth-google:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.auth-google:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.auth-sek {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--linje);
+  background: transparent;
+  color: var(--mat);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.auth-sek:hover {
+  background: var(--flade);
+  color: var(--ink);
+}
+
+.auth-logud {
+  border: 0;
+  background: #6f0c24;
+  color: #fff;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.auth-logud:hover {
+  background: #57081c;
+}
+
+@media (max-width: 600px) {
+  .auth-kort {
+    padding: 28px 20px;
+  }
+  .auth-logud {
+    height: 40px;
+    padding: 0 12px;
+  }
+}

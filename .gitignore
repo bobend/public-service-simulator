@@ -1,4 +1,10 @@
 node_modules/
+dist/
+.env
+.env.local
+.firebase/
+firebase-debug.log
+firebase-sa-key.json
 .DS_Store
 Thumbs.db
 *.log

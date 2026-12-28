@@ -673,7 +673,8 @@ S = hent();
 if (!S) nulstil();
 tegn();
 setInterval(() => {
-  if (!S.fart || document.hidden) return;
+  const laast = document.documentElement?.classList?.contains('auth-laast');
+  if (!S.fart || document.hidden || laast) return;
   for (let i = 0; i < S.fart; i++) minut();
   const a = document.activeElement;
   if (holdt || (a?.tagName === 'SELECT' && a.id !== 'rolle') || a?.type === 'range') tegnTop();
