@@ -159,7 +159,7 @@ export const direktorater = [
       ['Undersøgende redaktion', 'Lange historier, aktindsigter og dataanalyser.'],
       ['Verificering og data', 'Kontrollerer kilder, billeder og påstande, før de udgives.'],
       ['Udland', 'Korrespondenter i ni byer og en i Doggerhavn ved lavvande.'],
-      ['Sport', 'Fodbold, håndbold og ringridning på nationalt niveau.'],
+      ['Sport', 'Fodbold, håndbold, ringridning og tidevandskrocket på nationalt niveau.'],
       ['Vejrredaktionen', 'Formidler både det vedtagne og det faktiske vejr.'],
     ],
   },
@@ -1444,6 +1444,94 @@ export const programmer = [
     { flex: true }
   ),
   p(
+    'verdenrundt',
+    'Verden rundt',
+    'egen',
+    'Nyheder',
+    45,
+    'globus',
+    5,
+    "Udlandsmagasin fra DPS' ni korrespondenter. Og Dogger ved lavvande.",
+    { flex: true }
+  ),
+  p(
+    'rigsdagen',
+    'Rigsdagen direkte',
+    'egen',
+    'Aktualitet',
+    60,
+    'debat',
+    5,
+    'Spørgetime, lovforslag og udvalgsmøder fra Christiansborg.',
+    { flex: true }
+  ),
+  p(
+    'tidevandskrocket',
+    'Flodligaen: Tidevandskrocket',
+    'egen',
+    'Sport',
+    75,
+    'krocket',
+    3,
+    'Direkte fra sandbanken. Kampen slutter, når højvandet dækker bue 9.',
+    { flex: true }
+  ),
+  p(
+    'soendagssport',
+    'Søndagssporten',
+    'egen',
+    'Sport',
+    90,
+    'sport',
+    3,
+    'Fodbold, håndbold, ringridning og tidevandskrocket samlet én gang om ugen.',
+    { flex: true }
+  ),
+  p(
+    'haandbold',
+    'Håndboldlørdag',
+    'egen',
+    'Sport',
+    90,
+    'sport',
+    2,
+    'Direkte ligahåndbold med studie, analyse og risiko for forlænget spilletid.',
+    { flex: true }
+  ),
+  p(
+    'fodboldmag',
+    'Fodboldmagasinet',
+    'egen',
+    'Sport',
+    45,
+    'sport',
+    2,
+    'Weekendens kampe, tabeller og stille uenighed om offside.',
+    { flex: true }
+  ),
+  p(
+    'ringridning',
+    'Ringridning i fokus',
+    'regional',
+    'Sport',
+    45,
+    'sport',
+    3,
+    'Højdepunkter fra den nationale ringriderliga i Syddanmark og Skåneland.',
+    { flex: true }
+  ),
+  p(
+    'sportradio',
+    'Sportsrunden',
+    'egen',
+    'Radio',
+    180,
+    'mik',
+    3,
+    'Direkte resultater fra fodbold, håndbold og landets sandbanker.',
+    { flex: true }
+  ),
+  p(
     'faelles',
     'Fællessending fra DPS Strøm',
     'egen',
@@ -1456,48 +1544,157 @@ export const programmer = [
   ),
 ];
 
-export const sendeplan = {
-  et: '06:00 morgenvagten|10:00 traktor|12:00 nytkort|12:30 thistlewood|13:30 kartoffeldysten|14:30 toldboden|15:30 haveskuret|16:30 faerge|17:15 hammeren|18:00 syvpaastribe|18:45 kvart|19:20 vejrforliget|20:00 kartoffeldysten|21:00 slusen|22:00 nytkort|22:30 fjeldpolitiet|23:30 toldboden|24:30 kartoffel',
-  nu: '06:00 morgenvagten|10:00 doegnet|12:00 nytkort|13:00 doegnet|17:00 grundlag|18:00 doegnet|18:45 kvart|19:20 doegnet|21:00 grundlag|22:00 nytkort|23:00 doegnet',
-  lup: '06:00 traktor|10:00 mosen|11:00 vaadvinter|12:00 koncert|14:00 forliget|15:00 mosen|16:00 hylde37|17:00 vaadvinter|18:00 mosen|19:00 forliget|20:00 vaadvinter|21:00 gartenhaus|22:00 hylde37|23:00 koncert|25:00 kartoffel',
-  pjat: '06:00 taelmed|06:30 kutter|07:00 bent|07:30 monsterskole|08:00 taelmed|08:30 kutter|09:00 bent|09:30 monsterskole|10:00 kutter|10:30 taelmed|11:00 bent|11:30 kutter|12:00 monsterskole|12:30 taelmed|13:00 bent|13:30 kutter|14:00 taelmed|14:30 monsterskole|15:00 bent|15:30 kutter|16:00 taelmed|16:30 bent|17:00 monsterskole|17:30 kutter|18:00 pjatoe|18:15 kvartoverseks|18:30 taelmed|19:00 kutter|19:30 bent|20:00 pjatsover',
-  ord: '06:00 ordetsmorgen|09:00 spoerg|11:45 fiskeri|12:00 ordetsmorgen|15:00 spoerg|17:45 fiskeri|18:00 ordetsmorgen|21:00 spoerg|23:45 fiskeri|24:00 natradio',
-  stroem: '06:00 stroemmorgen|10:00 ingenting|14:00 stroemmorgen|18:00 ingenting|22:00 natradio',
-  puls: '06:00 pulszonen|12:00 pulszonen|16:00 pulszonen|22:00 natradio',
-  klang:
-    '06:00 klangfarver|11:00 koncert|13:00 klangfarver|19:30 koncert|21:30 klangfarver|24:00 natradio',
-  lokal: '06:00 godmorgenher|10:00 middagher|15:00 hjemturen|18:00 faelles',
+export const ugedage = [
+  { id: 'man', navn: 'Mandag', kort: 'Man', nr: 1 },
+  { id: 'tir', navn: 'Tirsdag', kort: 'Tir', nr: 2 },
+  { id: 'ons', navn: 'Onsdag', kort: 'Ons', nr: 3 },
+  { id: 'tor', navn: 'Torsdag', kort: 'Tor', nr: 4 },
+  { id: 'fre', navn: 'Fredag', kort: 'Fre', nr: 5 },
+  { id: 'loer', navn: 'Lørdag', kort: 'Lør', nr: 6 },
+  { id: 'soen', navn: 'Søndag', kort: 'Søn', nr: 0 },
+];
+
+const PJAT_HVERDAG =
+  '06:00 taelmed|06:30 kutter|07:00 bent|07:30 monsterskole|08:00 taelmed|08:30 kutter|09:00 bent|09:30 monsterskole|10:00 kutter|10:30 taelmed|11:00 bent|11:30 kutter|12:00 monsterskole|12:30 taelmed|13:00 bent|13:30 kutter|14:00 taelmed|14:30 monsterskole|15:00 bent|15:30 kutter|16:00 taelmed|16:30 bent|17:00 monsterskole|17:30 kutter|18:00 pjatoe|18:15 kvartoverseks|18:30 taelmed|19:00 kutter|19:30 bent|20:00 pjatsover';
+const PJAT_WEEKEND =
+  '06:00 taelmed|06:30 kutter|07:00 bent|07:30 monsterskole|08:00 pjatoe|08:30 kutter|09:00 bent|09:30 monsterskole|10:00 taelmed|10:30 pjatoe|11:00 bent|11:30 kutter|12:00 monsterskole|12:30 taelmed|13:00 bent|13:30 kutter|14:00 pjatoe|14:30 monsterskole|15:00 bent|15:30 kutter|16:00 taelmed|16:30 bent|17:00 monsterskole|17:30 kutter|18:00 pjatoe|18:15 kvartoverseks|18:30 monsterskole|19:00 kutter|19:30 bent|20:00 pjatsover';
+const ORD_HVERDAG =
+  '06:00 ordetsmorgen|09:00 spoerg|11:45 fiskeri|12:00 ordetsmorgen|15:00 spoerg|17:45 fiskeri|18:00 ordetsmorgen|21:00 spoerg|23:45 fiskeri|24:00 natradio';
+const STROEM_HVERDAG =
+  '06:00 stroemmorgen|10:00 ingenting|14:00 stroemmorgen|18:00 ingenting|22:00 natradio';
+const PULS_HVERDAG = '06:00 pulszonen|12:00 pulszonen|16:00 pulszonen|22:00 natradio';
+const KLANG_HVERDAG =
+  '06:00 klangfarver|11:00 koncert|13:00 klangfarver|19:30 koncert|21:30 klangfarver|24:00 natradio';
+const LOKAL_HVERDAG = '06:00 godmorgenher|10:00 middagher|15:00 hjemturen|18:00 faelles';
+
+export const ugeplan = {
+  man: {
+    et: '06:00 morgenvagten|10:00 traktor|12:00 nytkort|12:30 thistlewood|13:30 hammeren|14:15 faerge|15:00 haveskuret|16:00 mosen|17:00 verdenrundt|18:00 syvpaastribe|18:45 kvart|19:20 fodboldmag|20:05 toldboden|21:05 grundlag|22:05 nytkort|22:35 fjeldpolitiet|23:35 verdenrundt|24:30 kartoffel',
+    nu: '06:00 morgenvagten|10:00 doegnet|12:00 nytkort|13:00 verdenrundt|14:00 doegnet|17:00 grundlag|18:00 doegnet|18:45 kvart|19:20 verdenrundt|20:15 doegnet|21:00 fodboldmag|22:00 nytkort|23:00 doegnet',
+    lup: '06:00 traktor|10:00 mosen|11:00 vaadvinter|12:00 forliget|13:00 hylde37|14:00 koncert|16:00 mosen|17:00 verdenrundt|18:00 vaadvinter|19:00 mosen|20:00 forliget|21:00 hylde37|22:00 verdenrundt|23:00 koncert|25:00 kartoffel',
+    pjat: PJAT_HVERDAG,
+    ord: ORD_HVERDAG,
+    stroem: STROEM_HVERDAG,
+    puls: PULS_HVERDAG,
+    klang: KLANG_HVERDAG,
+    lokal: LOKAL_HVERDAG,
+  },
+  tir: {
+    et: '06:00 morgenvagten|10:00 traktor|12:00 nytkort|12:30 toldboden|13:30 haveskuret|14:30 hammeren|15:15 verdenrundt|16:00 mosen|17:00 faerge|18:00 syvpaastribe|18:45 kvart|19:20 faerge|20:05 verdenrundt|21:00 thistlewood|22:00 nytkort|22:30 slusen|23:30 mosen|24:30 kartoffel',
+    nu: '06:00 morgenvagten|10:00 doegnet|12:00 nytkort|13:00 doegnet|16:00 verdenrundt|17:00 grundlag|18:00 doegnet|18:45 kvart|19:20 doegnet|21:00 grundlag|22:00 nytkort|23:00 doegnet',
+    lup: '06:00 traktor|10:00 vaadvinter|11:00 mosen|12:00 koncert|14:00 hylde37|15:00 forliget|16:00 mosen|17:00 verdenrundt|18:00 forliget|19:00 vaadvinter|20:00 verdenrundt|21:00 mosen|22:00 hylde37|23:00 koncert|25:00 kartoffel',
+    pjat: PJAT_HVERDAG,
+    ord: ORD_HVERDAG,
+    stroem: STROEM_HVERDAG,
+    puls: PULS_HVERDAG,
+    klang: KLANG_HVERDAG,
+    lokal: LOKAL_HVERDAG,
+  },
+  ons: {
+    et: '06:00 morgenvagten|10:00 rigsdagen|12:00 nytkort|12:30 hammeren|13:15 ringridning|14:00 toldboden|15:00 haveskuret|16:00 rigsdagen|17:15 faerge|18:00 syvpaastribe|18:45 kvart|19:20 hammeren|20:05 forliget|21:05 slusen|22:05 nytkort|22:35 rigsdagen|23:35 verdenrundt|24:30 kartoffel',
+    nu: '06:00 morgenvagten|10:00 rigsdagen|12:00 nytkort|13:00 rigsdagen|15:00 doegnet|17:00 grundlag|18:00 doegnet|18:45 kvart|19:20 rigsdagen|21:00 grundlag|22:00 nytkort|23:00 doegnet',
+    lup: '06:00 traktor|10:00 forliget|11:00 hylde37|12:00 koncert|14:00 mosen|15:00 vaadvinter|16:00 ringridning|17:00 verdenrundt|18:00 hylde37|19:00 mosen|20:00 vaadvinter|21:00 forliget|22:00 koncert|24:00 kartoffel',
+    pjat: PJAT_HVERDAG,
+    ord: ORD_HVERDAG,
+    stroem: STROEM_HVERDAG,
+    puls: PULS_HVERDAG,
+    klang: KLANG_HVERDAG,
+    lokal: LOKAL_HVERDAG,
+  },
+  tor: {
+    et: '06:00 morgenvagten|10:00 traktor|12:00 nytkort|12:30 thistlewood|13:30 kartoffeldysten|14:30 toldboden|15:30 haveskuret|16:30 faerge|17:15 hammeren|18:00 syvpaastribe|18:45 kvart|19:20 vejrforliget|20:00 kartoffeldysten|21:00 slusen|22:00 nytkort|22:30 fjeldpolitiet|23:30 toldboden|24:30 kartoffel',
+    nu: '06:00 morgenvagten|10:00 doegnet|12:00 nytkort|13:00 doegnet|17:00 grundlag|18:00 doegnet|18:45 kvart|19:20 doegnet|21:00 grundlag|22:00 nytkort|23:00 doegnet',
+    lup: '06:00 traktor|10:00 mosen|11:00 vaadvinter|12:00 koncert|14:00 forliget|15:00 mosen|16:00 hylde37|17:00 vaadvinter|18:00 mosen|19:00 forliget|20:00 vaadvinter|21:00 gartenhaus|22:00 hylde37|23:00 koncert|25:00 kartoffel',
+    pjat: PJAT_HVERDAG,
+    ord: ORD_HVERDAG,
+    stroem: STROEM_HVERDAG,
+    puls: PULS_HVERDAG,
+    klang: KLANG_HVERDAG,
+    lokal: LOKAL_HVERDAG,
+  },
+  fre: {
+    et: '06:00 morgenvagten|10:00 traktor|12:00 nytkort|12:30 haveskuret|13:30 hammeren|14:15 faerge|15:00 toldboden|16:00 verdenrundt|17:00 mosen|18:00 syvpaastribe|18:45 kvart|19:20 faerge|20:05 kartoffeldysten|21:05 thistlewood|22:05 nytkort|22:35 fjeldpolitiet|23:35 koncert|25:05 kartoffel',
+    nu: '06:00 morgenvagten|10:00 doegnet|12:00 nytkort|13:00 doegnet|16:00 verdenrundt|17:00 grundlag|18:00 doegnet|18:45 kvart|19:20 doegnet|21:00 verdenrundt|22:00 nytkort|23:00 doegnet',
+    lup: '06:00 traktor|10:00 mosen|11:00 forliget|12:00 koncert|14:00 vaadvinter|15:00 hylde37|16:00 mosen|17:00 ringridning|18:00 forliget|19:00 hylde37|20:00 koncert|22:00 vaadvinter|23:00 mosen|24:30 kartoffel',
+    pjat: PJAT_HVERDAG,
+    ord: ORD_HVERDAG,
+    stroem: STROEM_HVERDAG,
+    puls: PULS_HVERDAG,
+    klang: KLANG_HVERDAG,
+    lokal: LOKAL_HVERDAG,
+  },
+  loer: {
+    et: '06:00 morgenvagten|09:30 traktor|12:00 nytkort|12:30 haveskuret|13:30 hammeren|14:30 tidevandskrocket|16:00 haandbold|17:45 syvpaastribe|18:45 kvart|19:20 faerge|20:05 kartoffeldysten|21:05 toldboden|22:05 nytkort|22:35 slusen|23:35 koncert|25:05 kartoffel',
+    nu: '06:00 morgenvagten|10:00 doegnet|12:00 nytkort|13:00 verdenrundt|14:30 tidevandskrocket|16:00 doegnet|18:45 kvart|19:20 doegnet|21:00 verdenrundt|22:00 nytkort|23:00 doegnet',
+    lup: '06:00 traktor|10:00 mosen|11:00 vaadvinter|12:00 koncert|14:00 ringridning|15:00 hylde37|16:00 forliget|17:00 mosen|18:00 vaadvinter|19:30 koncert|21:30 forliget|22:30 hylde37|23:30 mosen|24:30 kartoffel',
+    pjat: PJAT_WEEKEND,
+    ord: '06:00 ordetsmorgen|09:00 spoerg|11:45 fiskeri|12:00 spoerg|14:00 sportradio|17:45 fiskeri|18:00 spoerg|21:00 ordetsmorgen|23:45 fiskeri|24:00 natradio',
+    stroem: '06:00 stroemmorgen|10:00 ingenting|14:00 sportradio|18:00 ingenting|22:00 natradio',
+    puls: PULS_HVERDAG,
+    klang:
+      '06:00 klangfarver|10:00 koncert|12:00 klangfarver|19:30 koncert|21:30 klangfarver|24:00 natradio',
+    lokal: '06:00 godmorgenher|10:00 middagher|14:00 sportradio|18:00 faelles',
+  },
+  soen: {
+    et: '06:00 morgenvagten|09:30 traktor|12:00 nytkort|12:30 mosen|13:30 ringridning|14:30 tidevandskrocket|16:00 soendagssport|17:45 syvpaastribe|18:45 kvart|19:20 verdenrundt|20:10 slusen|21:10 thistlewood|22:10 nytkort|22:40 koncert|24:30 kartoffel',
+    nu: '06:00 morgenvagten|10:00 doegnet|12:00 nytkort|13:00 verdenrundt|14:30 soendagssport|16:30 doegnet|18:45 kvart|19:20 grundlag|20:30 doegnet|22:00 nytkort|23:00 doegnet',
+    lup: '06:00 traktor|10:00 koncert|12:00 vaadvinter|13:00 forliget|14:00 mosen|15:00 hylde37|16:00 ringridning|17:00 verdenrundt|18:00 koncert|20:00 vaadvinter|21:00 forliget|22:00 hylde37|23:00 mosen|24:30 kartoffel',
+    pjat: PJAT_WEEKEND,
+    ord: '06:00 ordetsmorgen|09:00 spoerg|11:45 fiskeri|12:00 spoerg|14:00 sportradio|17:45 fiskeri|18:00 ordetsmorgen|21:00 spoerg|23:45 fiskeri|24:00 natradio',
+    stroem: '06:00 stroemmorgen|10:00 ingenting|14:00 sportradio|18:00 ingenting|22:00 natradio',
+    puls: PULS_HVERDAG,
+    klang:
+      '06:00 klangfarver|11:00 koncert|14:00 klangfarver|19:30 koncert|21:30 klangfarver|24:00 natradio',
+    lokal: '06:00 godmorgenher|10:00 middagher|14:00 sportradio|18:00 faelles',
+  },
 };
+
+export const sendeplan = ugeplan.tor;
 
 export const partier = [
   {
     id: 'sol',
     navn: 'Solskinspartiet',
     mandater: 48,
+    leder: 'Henrik Bjerre-Møller',
+    rolle: 'Opposition',
+    maerkesag: 'Sol til alle, frie færger og vækst',
     vil: { sol: 2, let: 1, sky: -1, regn: -2, blaest: -1, sne: -1, taage: -1 },
   },
   {
     id: 'regn',
     navn: 'Landbrugets Regnlaug',
     mandater: 39,
+    leder: 'Søren Vesterbæk',
+    rolle: 'Regering (Vejrministeriet)',
+    maerkesag: 'Regn, men ikke under høsten',
     vil: { sol: -1, let: 0, sky: 0, regn: 2, blaest: -1, sne: 0, taage: 0 },
   },
   {
     id: 'vind',
     navn: 'Vindmøllelisten',
     mandater: 31,
+    leder: 'Amina Lindqvist-Holm',
+    rolle: 'Støtte- og oppositionsparti',
+    maerkesag: 'Mindst 6 m/s blæst og vedvarende velfærd',
     vil: { sol: 0, let: 0, sky: 0, regn: 0, blaest: 2, sne: -1, taage: -2 },
   },
   {
     id: 'midte',
     navn: 'Det Overskyede Midte',
     mandater: 44,
+    leder: 'Kirsten Haldrup',
+    rolle: 'Regering (Statsministeriet)',
+    maerkesag: 'Et jævnt, ansvarligt skydække',
     vil: { sol: -1, let: 1, sky: 2, regn: 0, blaest: -1, sne: -1, taage: 1 },
   },
   {
     id: 'rim',
     navn: 'Rimfrostpartiet',
     mandater: 17,
+    leder: 'Gorm Koldby',
+    rolle: 'Opposition',
+    maerkesag: 'Hvid jul, om nødvendigt i marts',
     vil: { sol: 0, let: -1, sky: -1, regn: -1, blaest: 0, sne: 2, taage: 1 },
   },
 ];

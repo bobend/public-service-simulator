@@ -6,13 +6,13 @@
 |---|---|---|
 | Januar | Nytårskoncert. Året begynder med et triangelslag. | Rettigheder til musik i syv lande |
 | Februar | Uge 7, hvor flest bruger deres årlige klageret | Postkassen får syv gange så mange henvendelser |
-| Marts | Pokalfinale i håndbold og regionsvalg hvert fjerde år | Overtræk, ekstra streams og liveblog |
+| Marts | Pokalfinale i håndbold, sæsonstart i [Tidevandskrocket](sport.md) og regionsvalg hvert fjerde år | Overtræk, ekstra streams og liveblog |
 | April | Prisen på færgebilletten justeres | Én historie til alle flader |
 | Maj | Fuld prøve af Sirenen, første onsdag | Alle kanaler afbrydes efter aftale |
 | Juni | Folkemøde på Samsø. Hele landet slår græs. | Tolv timers live uden pause |
 | Juli | Ferieuger med de højeste tal for Vejrforliget | 1,4 mio. samtidige streamere |
 | August | Kartoffelhøst. Pausekartoflen vælges for det kommende år. | Ingen, men møderne er lange |
-| September | Ny sæson af drama og børneprogrammer | Transkodning i alle formater |
+| September | Ny sæson af drama og børneprogrammer. Finale i Flodligaen. | Transkodning i alle formater og OB-kutter på Dogger |
 | Oktober | Budgetforhandlinger | Husholdningen er langsom sidst på måneden |
 | November | Mindedag for stormfloden på Dogger. Anden prøve af Sirenen. | Øvelse i nødsendeplaner |
 | December | Julekalender. Risengrød i Studie 5. | Ingen ændringer i klasse A-systemer fra den 20. |

@@ -14,14 +14,22 @@ VIEW.tavlen = () => {
   );
 };
 function sendeplan() {
-  const kf = konflikter(),
+  const idag = sendedag(),
+    dag = S.ugePlan[ui('tdag')] ? ui('tdag') : idag,
+    erIdag = dag === idag,
+    uge = S.ugePlan[dag],
+    mast = S.mastUge[dag],
+    kf = konflikter(dag),
     nu = sendeminut(),
     px = 3.2,
     vk = ui('tk') || kf[0]?.kanal || 'et',
-    plan = S.planer[vk];
+    plan = uge[vk];
   let vi = +ui('ti', -1);
   if (vi < 0 || !plan[vi])
-    vi = kf.find(x => x.kanal === vk)?.i ?? plan.findIndex((x, i) => slutTid(plan, i) > nu);
+    vi =
+      kf.find(x => x.kanal === vk)?.i ??
+      (erIdag ? plan.findIndex((x, i) => slutTid(plan, i) > nu) : plan.findIndex(x => x.s >= 1080));
+  if (vi < 0) vi = 0;
   const x = plan[vi],
     len = slutTid(plan, vi) - x.s,
     p = program(x.id),
@@ -35,10 +43,16 @@ function sendeplan() {
     })
     .sort((a, b) => a.r - b.r || a.q.titel.localeCompare(b.q.titel, 'da'));
   const forskel = PLANKAN.filter(
-    k => !S.afvig[k.id] && JSON.stringify(S.planer[k.id]) !== JSON.stringify(S.mastPlan[k.id])
+    k => !(erIdag && S.afvig[k.id]) && JSON.stringify(uge[k.id]) !== JSON.stringify(mast[k.id])
   );
-  return `${forskel.length ? `<p class="note obs">Masten kører stadig efter den gamle plan for ${esc(forskel.map(k => k.navn).join(', '))}. Ændringen er ikke nået frem.</p>` : ''}${
-    Object.keys(S.afvig).length
+  const dage = `<div class="valgpiller" role="group" aria-label="Ugedag">${D.ugedage
+    .map(d => {
+      const dk = konflikter(d.id).length;
+      return `<button type="button" data-do="vaelgDag" data-dag="${d.id}" aria-pressed="${d.id === dag}"><b>${esc(d.navn)}${d.id === idag ? ' (i dag)' : ''}</b>${dk ? `<span>${dk} obs</span>` : ''}</button>`;
+    })
+    .join('')}</div>`;
+  return `${dage}${forskel.length ? `<p class="note obs">Masten kører stadig efter den gamle plan for ${esc(forskel.map(k => k.navn).join(', '))}. Ændringen er ikke nået frem.</p>` : ''}${
+    erIdag && Object.keys(S.afvig).length
       ? `<p class="note obs">Live har flyttet tider på ${esc(
           Object.keys(S.afvig)
             .map(k => KAN[k].navn)
@@ -48,21 +62,23 @@ function sendeplan() {
   }
   <div class="tidslinje" data-rul="tavle"><div class="tl" style="width:${1440 * px + 110}px"><div class="tl-raekke tid"><span></span>${Array.from({ length: 24 }, (_, i) => `<em style="left:${110 + i * 60 * px}px">${klok(360 + i * 60)}</em>`).join('')}</div>${PLANKAN.map(
     k =>
-      `<div class="tl-raekke"><span>${esc(k.navn)}</span>${S.planer[k.id]
+      `<div class="tl-raekke"><span>${esc(k.navn)}</span>${uge[k.id]
         .map((b, i, a) => {
           const l = slutTid(a, i) - b.s,
             c = tjek(b.id, b.s, l, k.id);
           return `<button type="button" data-do="vaelgBlok" data-k="${k.id}" data-i="${i}" class="blok${c.some(y => y.fejl) ? ' fejl' : c.length ? ' obs' : ''}${k.id === vk && i === vi ? ' valgt' : ''}" style="left:${110 + (b.s - 360) * px}px;width:${l * px - 2}px;--kf:${k.farve}" title="${esc(PROG[b.id].titel)}"><b>${esc(PROG[b.id].titel)}</b>${l > 25 ? klok(b.s) : ''}</button>`;
         })
         .join('')}</div>`
-  ).join('')}<i class="nu" style="left:${110 + (nu - 360) * px}px"></i></div></div>
-  <div class="to"><section class="kort"><div class="over"><h2>${esc(p.titel)}</h2>${maerke(t.some(y => y.fejl) ? 'Kan ikke sendes' : t.length ? 'Se advarsel' : 'Klar', t.some(y => y.fejl) ? 'daarlig' : t.length ? 'obs' : 'god')}</div><p>${esc(KAN[vk].navn)}, kl. ${klok(x.s)}-${klok(x.s + len)}. ${esc(p.om)}</p>${t.length ? `<ul class="tjek">${t.map(y => `<li class="${y.fejl ? 'nej' : 'obs'}"><div><b>${esc(y.t)}</b></div></li>`).join('')}</ul>` : ''}
+  ).join(
+    ''
+  )}${erIdag ? `<i class="nu" style="left:${110 + (nu - 360) * px}px"></i>` : ''}</div></div>
+  <div class="to"><section class="kort"><div class="over"><h2>${esc(p.titel)}</h2>${maerke(t.some(y => y.fejl) ? 'Kan ikke sendes' : t.length ? 'Se advarsel' : 'Klar', t.some(y => y.fejl) ? 'daarlig' : t.length ? 'obs' : 'god')}</div><p>${esc(KAN[vk].navn)}, ${esc(DAG_BY_ID[dag].navn.toLowerCase())} kl. ${klok(x.s)}-${klok(x.s + len)}. ${esc(p.om)}</p>${t.length ? `<ul class="tjek">${t.map(y => `<li class="${y.fejl ? 'nej' : 'obs'}"><div><b>${esc(y.t)}</b></div></li>`).join('')}</ul>` : ''}
   <label for="t-skift">Erstat med${valg(
     't-skift',
     kand.map(({ q, c, r }) => [q.id, q.titel + (r ? ` (${c[0].t.toLowerCase()})` : '')]),
     ui('tny') || kand.find(k => k.q.id !== x.id).q.id,
     { 'data-felt': 'ui', 'data-k': 'tny' }
-  )}</label><div class="knapper">${knap('skiftProgram', 'Skift program', { k: vk, i: vi }, 'primaer')}${p.visn !== null ? `<a class="knap" href="#hjemmel" data-do="aaben" data-k="kontrakt" data-v="${p.id}">Se kontrakten</a>` : ''}${!p.qc || !p.tekst ? `<a class="knap" href="#vaerkstedet">Åbn Værkstedet</a>` : ''}</div></section>
+  )}</label><div class="knapper">${knap('skiftProgram', 'Skift program', { dag, k: vk, i: vi }, 'primaer')}${p.visn !== null ? `<a class="knap" href="#hjemmel" data-do="aaben" data-k="kontrakt" data-v="${p.id}">Se kontrakten</a>` : ''}${!p.qc || !p.tekst ? `<a class="knap" href="#vaerkstedet">Åbn Værkstedet</a>` : ''}</div></section>
   <section><h2>${kf.length ? `${kf.length} ting kræver opmærksomhed` : 'Planen er uden konflikter'}</h2><ul class="liste">${kf
     .slice(0, 8)
     .map(
@@ -78,6 +94,13 @@ function sendeplan() {
       : ''
   }</section></div>`;
 }
+GOER.vaelgDag = d => {
+  if (S.ugePlan[d.dag]) {
+    S.ui.tdag = d.dag;
+    S.ui.ti = -1;
+    S.ui.tny = null;
+  }
+};
 GOER.vaelgBlok = d => {
   S.ui.tk = d.k;
   S.ui.ti = d.i;
@@ -86,15 +109,16 @@ GOER.vaelgBlok = d => {
 GOER.skiftProgram = d => {
   const id = document.getElementById('t-skift').value;
   if (!maa(['planlaegger'], 'ændre sendeplanen')) return;
-  S.planer[d.k][d.i].id = id;
+  const dag = d.dag && S.ugePlan[d.dag] ? d.dag : sendedag();
+  S.ugePlan[dag][d.k][d.i].id = id;
   S.ui.tny = null;
   markér('plan:' + id);
   udsend(
     'plan.aendret.v1',
-    { kanal: d.k, plan: kopi(S.planer[d.k]) },
-    `${KAN[d.k].navn} kl. ${klok(S.planer[d.k][d.i].s)}: ${PROG[id].titel}`
+    { dag, kanal: d.k, plan: kopi(S.ugePlan[dag][d.k]) },
+    `${KAN[d.k].navn} (${DAG_BY_ID[dag].kort.toLowerCase()}) kl. ${klok(S.ugePlan[dag][d.k][d.i].s)}: ${PROG[id].titel}`
   );
-  besked(`${PROG[id].titel} er lagt på ${KAN[d.k].navn}.`);
+  besked(`${PROG[id].titel} er lagt på ${KAN[d.k].navn} (${DAG_BY_ID[dag].navn.toLowerCase()}).`);
 };
 
 VIEW.hjemmel = () => {

@@ -7,9 +7,12 @@ Alle personer, tal, programmer og hændelser er opdigtede. Eventuelle sammenfald
 ## Verden
 - [Danmarks alternative historie](historie.md)
 - [Landet i dag](landet.md): styre, regioner, vejr og hverdag
+- [Partier, politikere og Rigsdagen](politik.md): de fem partier, regeringen og nøglepersoner
+- [Verden udenfor og verdensnyheder](verden.md): nabolande, 9 korrespondenter og sager i marts 2027
 - [Dogger](dogger.md): øen, der er der halvdelen af tiden
 - [Skåneland](skaaneland.md): landets folkerigeste region
 - [Vejrloven](vejrloven.md): sådan vedtages vejret
+- [Sport på DPS og Tidevandskrocket](sport.md): fodbold, håndbold, ringridning og Flodligaen
 - [Medier i Danmark](medielandskab.md): dem, DPS konkurrerer og samarbejder med
 - [Hylde 37](hylde-37.md): bånd uden papirer
 - [Beredskab](beredskab.md): varsling, Bavnen og nødudsendelser
@@ -22,6 +25,7 @@ Alle personer, tal, programmer og hændelser er opdigtede. Eventuelle sammenfald
 - [Steder](steder.md): Ballen, Mønsted, Höganäs og en færge
 - [Organisationen](organisation.md): direktorater, ledelse og størrelse
 - [Kanaler og flader](kanaler.md): tv, radio, web og apps
+- [Ugens sendeplan](ugeplan.md): hele ugens rytme fra mandag til søndag
 - [Programmer](programmer.md): egne, eksterne og indkøbte
 - [DPS Pjat](dps-pjat.md): børneuniverset på øen Pjat
 - [Figurerne på øen Pjat](boernefigurer.md): otte figurer og deres særheder

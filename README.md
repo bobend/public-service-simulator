@@ -8,7 +8,7 @@ Alt indhold er opdigtet. Projektet bygger ikke på interne oplysninger fra nogen
 
 | Del | Indhold |
 |---|---|
-| [Wiki](wiki/README.md) | Verden, historien, DPS, afdelinger, kanaler, programmer, designmanual og børneunivers |
+| [Wiki](wiki/README.md) | Verden, historien, politik, verdensnyheder, sport, ugeplan, DPS, afdelinger, kanaler, programmer, designmanual og børneunivers |
 | [Arkitektur](arkitektur/README.md) | Principper, 26 systemer, tilgængelighed, sendekæde, transkodning, medieanalyse, beredskab, deling af indhold, børn, planlægning, live events, integration, data, sikkerhed og beslutninger |
 | [Simulator](simulator/index.html) | Klikbart miljø med 23 simulerede systemer, der udveksler hændelser |
 
@@ -24,7 +24,7 @@ Den simulerede tid begynder torsdag den 11. marts 2027 kl. 17.55. Ét sekund sva
 
 | Vil du ændre | Så ret i |
 |---|---|
-| Kanaler, regioner, afdelinger, programmer, systemer og hændelser | `data/verden.mjs` |
+| Kanaler, regioner, afdelinger, programmer, ugeplan, partier, systemer og hændelser | `data/verden.mjs` |
 | Tilgængelighed, sendekæde, CDN, transkodning, LoRa-net, nødsendeplaner og medieanalyse | `data/platform.mjs` |
 | Logo, kanalmærker, farver og on air-elementer | `data/design.mjs` |
 | Børnefigurer og nyheder til børn | `data/boern.mjs` |
@@ -44,11 +44,9 @@ node tools/roegtest.mjs        # åbner alle sider og gennemfører alle forløb 
 
 Læs [skriveguiden](wiki/skriveguide.md), før du udvider verden.
 
-## Kendte begrænsninger i fjerde udkast
+## Kendte begrænsninger
 
 - Tre systemer er beskrevet, men ikke klikbare: Kurven, Nøglen og Portvagten.
-- Sendeplanen er den samme hver dag, også vejrforliget.
-- Events på andre dage end i dag kan planlægges, men lægges ikke ind i en sendeplan.
 - Tegnsprog vises som et symbol. Figuren er ikke rigtigt tegnsprog.
 - Oplæsning bruger stemmen i din browser. Den lyder forskelligt og kan mangle på dansk.
 - Dækningen på Bavnen er en enkel sandsynlighedsmodel og ikke en radioberegning.

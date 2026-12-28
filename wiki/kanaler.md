@@ -45,7 +45,12 @@ DPS sender på tv, radio, web og apps. Indhold planlægges samlet, så et progra
 | 18.15 | Kvart over Seks, nyheder til større børn | DPS Pjat |
 | 18.45 | Kvart i Syv | DPS Ét og DPS Nu |
 | Torsdag 19.20 | Vejrforliget | DPS Ét |
+| Fredag 20.05 | Kartoffeldysten | DPS Ét |
+| Lørdag 14.30 | Flodligaen: Tidevandskrocket | DPS Ét |
+| Søndag 16.00 | Søndagssporten | DPS Ét |
 | 20.00 | DPS Pjat går i seng | DPS Pjat |
+
+Se hele ugens rytme under [Ugens sendeplan](ugeplan.md).
 
 ## Pausekartoflen
 

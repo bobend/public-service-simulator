@@ -204,6 +204,7 @@ const SMAG = {
 const SMAGFOR = {
   Drama: 'drama',
   Underholdning: 'underholdning',
+  Sport: 'underholdning',
   Dokumentar: 'viden',
   Natur: 'viden',
   Debat: 'viden',

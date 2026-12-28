@@ -30,7 +30,7 @@ flowchart LR
 | **Undersøgende redaktion** | Lange historier, aktindsigter og dataanalyser. |
 | **Verificering og data** | Kontrollerer kilder, billeder og påstande, før de udgives. |
 | **Udland** | Korrespondenter i ni byer og en i Doggerhavn ved lavvande. |
-| **Sport** | Fodbold, håndbold og ringridning på nationalt niveau. |
+| **Sport** | Fodbold, håndbold, ringridning og tidevandskrocket på nationalt niveau. |
 | **Vejrredaktionen** | Formidler både det vedtagne og det faktiske vejr. |
 
 ## Hverdagen

@@ -137,8 +137,8 @@ describe('Modulgrænser og opstart', () => {
   it('indlæser systemer i normal rækkefølge og opretter alle views', () => {
     const { kør, logoEl } = indlaesSimulator();
     kør(`
-      assert.equal(NOEGLE, 'dps-simulator-v4');
-      assert.equal(S.v, 4);
+      assert.equal(NOEGLE, 'dps-simulator-v5');
+      assert.equal(S.v, 5);
       for (const s of D.systemer.filter(x => x.sim)) {
         assert.equal(typeof VIEW[s.id], 'function', 'Mangler VIEW for ' + s.id);
       }
@@ -146,6 +146,7 @@ describe('Modulgrænser og opstart', () => {
         assert.equal(typeof SIDE[p], 'function', 'Mangler SIDE for ' + p);
       }
       assert(SCENER.pjatoe && SCENER.boernenyt, 'Børnescener skal være registreret');
+      assert(SCENER.krocket && SCENER.globus, 'Sports- og udlandsscener skal være registreret');
     `);
     assert(logoEl.innerHTML.includes('logosvg'), 'Top-logoet skal monteres af app.js');
   });
@@ -335,9 +336,10 @@ describe('UI, tilgængelighed og Markdown-parser', () => {
     assert.equal(els.scen._writes, sFoer);
   });
 
-  it('renderer alle 57 Markdown-dokumenter fejlfrit og sikrer mod uafsluttede kodeblokke', () => {
+  it('renderer alle Markdown-dokumenter fejlfrit og sikrer mod uafsluttede kodeblokke', () => {
     const { kør } = indlaesSimulator();
     kør(`
+      assert(Object.keys(D.docs).length >= 61);
       for (const [f, t] of Object.entries(D.docs)) {
         const out = md(t, f);
         assert(!/undefined|NaN|\\[object/.test(out), f + ' gav brudt output');
@@ -347,6 +349,83 @@ describe('UI, tilgængelighed og Markdown-parser', () => {
       const link = md('[Test](https://example.com/?a=1&b=2)', 'wiki/README.md');
       assert(link.includes('href="https://example.com/?a=1&amp;b=2"'));
       assert(!link.includes('&amp;amp;'));
+    `);
+  });
+});
+
+describe('Ugeplan, sport og tidevandskrocket', () => {
+  it('indeholder alle syv ugedage med varierede programmer og sport', () => {
+    const { kør } = indlaesSimulator();
+    kør(`
+      S = frisk();
+      assert.equal(D.ugedage.length, 7);
+      for (const d of D.ugedage) {
+        assert(S.ugePlan[d.id] && S.mastUge[d.id] && S.webUge[d.id], 'Mangler ugeplan for ' + d.id);
+      }
+      assert.equal(sendedag(0), 'tor');
+      assert(S.ugePlan.man.et.some(x => x.id === 'fodboldmag'));
+      assert(S.ugePlan.ons.nu.some(x => x.id === 'rigsdagen'));
+      assert(S.ugePlan.tor.et.some(x => x.id === 'vejrforliget'));
+      assert(S.ugePlan.loer.et.some(x => x.id === 'tidevandskrocket'));
+      assert(S.ugePlan.loer.et.some(x => x.id === 'haandbold'));
+      assert(S.ugePlan.soen.et.some(x => x.id === 'soendagssport'));
+    `);
+  });
+
+  it('skifter automatisk sendeplan ved sendedagsskift kl. 06.00', () => {
+    const { kør } = indlaesSimulator();
+    kør(`
+      S = frisk();
+      assert.equal(sendedag(), 'tor');
+      assert.strictEqual(S.planer, S.ugePlan.tor);
+      // Torsdag 17:55 -> fredag 06:00 er 725 minutter
+      for (let i = 0; i < 725; i++) minut();
+      assert.equal(sendedag(), 'fre');
+      assert.strictEqual(S.planer, S.ugePlan.fre);
+      assert.strictEqual(S.mastPlan, S.mastUge.fre);
+      assert.strictEqual(S.webPlan, S.webUge.fre);
+      // Frem til lørdag kl. 14:40 (+1440 min til lørdag 06:00 + 520 min til 14:40)
+      for (let i = 0; i < 1960; i++) minut();
+      assert.equal(sendedag(), 'loer');
+      assert.equal(paaSkaerm('et').p.id, 'tidevandskrocket');
+    `);
+  });
+
+  it('lægger fremtidige sports-events ind i den rigtige ugedags plan', () => {
+    const { kør } = indlaesSimulator();
+    kør(`
+      S = frisk();
+      S.rolle = 'planlaegger';
+      const e = S.events.krocket;
+      e.res = { billede: 'ob2', signal: 'sat', kontrol: 'paastedet' };
+      e.strategi = 'anker';
+      assert.equal(eventtjek(EVENT.krocket).length, 0);
+      GOER.godkendEvent({ id: 'krocket' });
+      assert.equal(S.events.krocket.status, 'godkendt');
+      assert(S.ugePlan.soen.et.some(x => x.id === 'tidevandskrocket' && x.s === 840));
+      assert(S.mastUge.soen.et.some(x => x.id === 'tidevandskrocket' && x.s === 840));
+      assert(S.webUge.soen.et.some(x => x.id === 'tidevandskrocket' && x.s === 840));
+      assert.equal(S.historier[0].sektion, 'Sport');
+    `);
+  });
+
+  it('viser valgt ugedag i Tavlen og Tv-guiden samt scener for udland og krocket', () => {
+    const { kør } = indlaesSimulator();
+    kør(`
+      S = frisk();
+      GOER.vaelgDag({ dag: 'loer' });
+      const tavle = VIEW.tavlen();
+      assert(tavle.includes('Flodligaen: Tidevandskrocket'));
+      assert(tavle.includes('Håndboldlørdag'));
+
+      S.ui.gdag = 'soen';
+      const guide = SIDE.guide();
+      assert(guide.includes('Tv-guide · Søndag'));
+      assert(guide.includes('Søndagssporten'));
+
+      assert.equal(hscene(historie('h8')), 'globus');
+      assert.equal(hscene(historie('h9')), 'krocket');
+      assert.equal(SMAGFOR.Sport, 'underholdning');
     `);
   });
 });

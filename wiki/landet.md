@@ -38,8 +38,8 @@ Siden [Vejrloven](vejrloven.md) i 1974 har Rigsdagen vedtaget den kommende uges 
 | Vindmøllelisten | 31 | Blæst som vedvarende velfærd |
 | Rimfrostpartiet | 17 | Hvid jul, om nødvendigt i marts |
 
-Forliget har ingen dokumenteret virkning på vejret. Til gengæld har det en stor virkning på seertallet.
+Forliget har ingen dokumenteret virkning på vejret. Til gengæld har det en stor virkning på seertallet. Læs mere om partierne og politikerne i [Partier, politikere og Rigsdagen](politik.md) og om udlandet i [Verden udenfor og verdensnyheder](verden.md).
 
 ## Hvad der er skævt, og hvad der ikke er
 
-Kun Dogger bryder med naturens orden. Vejrforliget, hovedsædet på Samsø og resten af det absurde er menneskeskabt og som regel vedtaget i et udvalg.
+Kun Dogger bryder med naturens orden. Vejrforliget, hovedsædet på Samsø, [Tidevandskrocket](sport.md) og resten af det absurde er menneskeskabt og som regel vedtaget i et udvalg.

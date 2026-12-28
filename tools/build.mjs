@@ -73,17 +73,20 @@ V.systemer.forEach(s => {
 V.haendelser.forEach(h =>
   [h.fra, ...h.til].forEach(s => krav(sys[s], `${h.type}: ukendt system ${s}`))
 );
-for (const [k, plan] of Object.entries(V.sendeplan)) {
-  let før = -1;
-  plan.split('|').forEach((l, i) => {
-    const [tid, id] = l.split(' '),
-      [t, m] = tid.split(':').map(Number),
-      min = t * 60 + m;
-    krav(prog[id], `${k}: ukendt program ${id}`);
-    krav(min > før, `${k}: tider er ikke stigende ved ${tid}`);
-    if (!i) krav(min === 360, `${k}: planen skal begynde kl. 06:00`);
-    før = min;
-  });
+for (const d of V.ugedage) {
+  krav(V.ugeplan[d.id], `Mangler ugeplan for ${d.id}`);
+  for (const [k, plan] of Object.entries(V.ugeplan[d.id] || {})) {
+    let før = -1;
+    plan.split('|').forEach((l, i) => {
+      const [tid, id] = l.split(' '),
+        [t, m] = tid.split(':').map(Number),
+        min = t * 60 + m;
+      krav(prog[id], `${d.id}/${k}: ukendt program ${id}`);
+      krav(min > før, `${d.id}/${k}: tider er ikke stigende ved ${tid}`);
+      if (!i) krav(min === 360, `${d.id}/${k}: planen skal begynde kl. 06:00`);
+      før = min;
+    });
+  }
 }
 
 const tjekId = (l, m, t) => l.forEach(x => krav(m[x], `${t}: ukendt id ${x}`));
@@ -143,6 +146,43 @@ blok(
   tabel(
     ['Region', 'Største by for DPS', 'Indbyggere', 'Lokalradio', 'Særkende'],
     V.regioner.map(r => [r.navn, r.by, tal(r.indb), r.kaelenavn, r.saerkende])
+  )
+);
+blok(
+  'wiki/politik.md',
+  'partier',
+  tabel(
+    ['Parti', 'Mandater', 'Leder / ordfører', 'Rolle', 'Mærkesag'],
+    [
+      ...[...V.partier]
+        .sort((a, b) => b.mandater - a.mandater)
+        .map(p => [`**${p.navn}**`, tal(p.mandater), p.leder, p.rolle, p.maerkesag]),
+      ['**I alt**', `**${tal(sum(V.partier, 'mandater'))}**`, '', '', ''],
+    ]
+  )
+);
+const aftenTekst = (dag, kanal, fra = 1140, til = 1320) =>
+  V.ugeplan[dag][kanal]
+    .split('|')
+    .map(l => {
+      const [tid, id] = l.split(' '),
+        [t, m] = tid.split(':').map(Number);
+      return { tid, min: t * 60 + m, id };
+    })
+    .filter(x => x.min >= fra && x.min < til)
+    .map(x => `${x.tid.replace(':', '.')} ${prog[x.id].titel}`)
+    .join(', ');
+blok(
+  'wiki/ugeplan.md',
+  'ugeplan',
+  tabel(
+    ['Dag', 'DPS Ét (eftermiddag/aften)', 'DPS Nu (aften)', 'DPS Lup (aften)'],
+    V.ugedage.map(d => [
+      `**${d.navn}**`,
+      aftenTekst(d.id, 'et', d.id === 'loer' || d.id === 'soen' ? 840 : 1140, 1320),
+      aftenTekst(d.id, 'nu', 1140, 1320),
+      aftenTekst(d.id, 'lup', 1140, 1320),
+    ])
   )
 );
 blok(

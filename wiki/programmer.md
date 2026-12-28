@@ -60,5 +60,13 @@ Indkøbte programmer skal igennem kontrakt, levering, teknisk kontrol og tekstni
 | **Godmorgen herfra** | Radio | Regional | Lokale nyheder, trafik og fødselsdage. |
 | **Midt på dagen** | Radio | Regional | Lokale historier i øjenhøjde. |
 | **Hjemturen** | Radio | Regional | Musik og trafik. På Dogger: bådtrafik. |
+| **Verden rundt** | Nyheder | Egen | Udlandsmagasin fra DPS' ni korrespondenter. Og Dogger ved lavvande. |
+| **Rigsdagen direkte** | Aktualitet | Egen | Spørgetime, lovforslag og udvalgsmøder fra Christiansborg. |
+| **Flodligaen: Tidevandskrocket** | Sport | Egen | Direkte fra sandbanken. Kampen slutter, når højvandet dækker bue 9. |
+| **Søndagssporten** | Sport | Egen | Fodbold, håndbold, ringridning og tidevandskrocket samlet én gang om ugen. |
+| **Håndboldlørdag** | Sport | Egen | Direkte ligahåndbold med studie, analyse og risiko for forlænget spilletid. |
+| **Fodboldmagasinet** | Sport | Egen | Weekendens kampe, tabeller og stille uenighed om offside. |
+| **Ringridning i fokus** | Sport | Regional | Højdepunkter fra den nationale ringriderliga i Syddanmark og Skåneland. |
+| **Sportsrunden** | Radio | Egen | Direkte resultater fra fodbold, håndbold og landets sandbanker. |
 | **Fællessending fra DPS Strøm** | Radio | Egen | Regionerne holder fri og sender DPS Strøm. |
 <!-- /GENERERET -->

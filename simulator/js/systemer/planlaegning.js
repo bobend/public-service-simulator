@@ -24,7 +24,8 @@ function udgivelsesplan() {
     p =>
       U.programmodel[p.id] &&
       !['udfyld', 'kartoffel', 'doegnet', 'traktor'].includes(p.id) &&
-      (!p.event || Object.values(S.planer).some(q => q.some(x => x.id === p.id)))
+      (!p.event ||
+        Object.values(S.ugePlan).some(u => Object.values(u).some(q => q.some(x => x.id === p.id))))
   );
   const v = iAften.find(p => p.id === ui('uprog')) || PROG.kvart,
     m = modelFor(v.id),
@@ -257,16 +258,16 @@ function events() {
     )}</label>${e.res[typ] ? `<p class="note">${esc(RES[e.res[typ]].kan)}</p>` : ''}`;
   const fladef = (k, n) =>
       `<label class="radio"><input type="checkbox" id="e-${k}" data-felt="eflade" data-id="${b.id}" data-k="${k}"${e[k] ? ' checked' : ''}${laas ? ' disabled' : ''}>${n}</label>`,
-    bl =
-      !b.dag && e.tv
-        ? S.planer[e.tv].filter(
-            (x, i, a) => x.s < eventstart(b) + b.len && slutTid(a, i) > eventstart(b)
-          )
-        : [];
+    edag = dagOm(b.dag, 0),
+    bl = e.tv
+      ? S.ugePlan[edag][e.tv].filter(
+          (x, i, a) => x.s < eventstart(b) + b.len && slutTid(a, i) > eventstart(b)
+        )
+      : [];
   return `<div class="eventvalg">${U.begivenheder.map(x => `<button type="button" data-do="aaben" data-k="event" data-v="${x.id}" aria-pressed="${x === b}"><b>${esc(x.navn)}</b><span>${naarEvent(x)}, ${esc(x.sted)}</span>${maerke(S.events[x.id].status === 'godkendt' ? 'Godkendt' : x.type, S.events[x.id].status === 'godkendt' ? 'god' : x.type === 'Uvarslet' ? 'daarlig' : 'daempet')}</button>`).join('')}</div>
   <p>${esc(b.om)} Planlagt til ${b.len} minutter. Kan trække op til ${b.traek} minutter ud.</p>
   <div class="spor4"><section class="kort"><h2>Rettigheder</h2><dl><dt>Direkte</dt><dd>Ja, på alle flader</dd><dt>Bagefter</dt><dd>${esc(b.ret.klip)}</dd><dt>Sociale medier</dt><dd>${b.ret.some ? 'Ja' : 'Nej'}</dd></dl></section>
-  <section class="kort"><h2>Flader</h2><label for="e-tv">Tv${valg('e-tv', kan('tv', 'Ikke på tv'), e.tv, { 'data-felt': 'eflade', 'data-id': b.id, 'data-k': 'tv', disabled: laas })}</label>${bl.length && !laas ? `<p class="note">Erstatter ${bl.map(x => esc(PROG[x.id].titel)).join(' og ')} på ${esc(KAN[e.tv].navn)}.</p>` : ''}<label for="e-radio">Radio${valg('e-radio', kan('radio', 'Ikke i radio'), e.radio, { 'data-felt': 'eflade', 'data-id': b.id, 'data-k': 'radio', disabled: laas })}</label>${fladef('stream', 'Ekstra livestream i DPS Se')}${fladef('blog', 'Liveblog på web')}${fladef('some', 'Klip til sociale medier')}<label for="e-efter">On demand bagefter${valg(
+  <section class="kort"><h2>Flader</h2><label for="e-tv">Tv${valg('e-tv', kan('tv', 'Ikke på tv'), e.tv, { 'data-felt': 'eflade', 'data-id': b.id, 'data-k': 'tv', disabled: laas })}</label>${bl.length && !laas ? `<p class="note">Erstatter ${bl.map(x => esc(PROG[x.id].titel)).join(' og ')} på ${esc(KAN[e.tv].navn)} (${esc(DAG_BY_ID[edag].navn.toLowerCase())}).</p>` : ''}<label for="e-radio">Radio${valg('e-radio', kan('radio', 'Ikke i radio'), e.radio, { 'data-felt': 'eflade', 'data-id': b.id, 'data-k': 'radio', disabled: laas })}</label>${fladef('stream', 'Ekstra livestream i DPS Se')}${fladef('blog', 'Liveblog på web')}${fladef('some', 'Klip til sociale medier')}<label for="e-efter">On demand bagefter${valg(
     'e-efter',
     [
       ['helt', 'Hele eventet'],
@@ -278,7 +279,7 @@ function events() {
   )}</label></section>
   <section class="kort"><h2>Produktion</h2>${res('billede', 'Billede')}${res('signal', 'Signalvej')}${b.type === 'Uvarslet' ? '<p class="note">Uvarslede events må sendes uden kontrolrum.</p>' : res('kontrol', 'Kontrolrum')}<p><b>${kr(eventpris(b))}</b> i alt</p></section>
   <section class="kort"><h2>Plan B</h2><p>Hvis det trækker ud${e.tv ? ' på ' + esc(KAN[e.tv].navn) : ''}:</p><div class="modeller">${U.strategier.map(q => `<button type="button" data-do="estrategi" data-id="${b.id}" data-v="${q.id}" aria-pressed="${e.strategi === q.id}"${laas || (q.id === 'flyt' && e.tv === 'nu') ? ' disabled' : ''}><b>${q.navn}</b><span>${esc(q.om)}</span></button>`).join('')}</div></section></div>
-  <section class="kort efterevent">${laas ? `<h2>Planen er godkendt</h2><p>Andre systemer har fået besked.</p><div class="knapper">${e.tv && !b.dag ? '<a class="knap" href="#tavlen">Se pladsen i Tavlen</a><a class="knap" href="#masten" data-do="fane" data-navn="mast" data-v="afvikling">Se afviklingen</a>' : ''}${e.stream ? '<a class="knap" href="#stroemmen">Se streamen</a>' : ''}<a class="knap" href="#flader">Se hos publikum</a></div>` : `<h2>${t.length ? `${t.length} ting mangler` : 'Klar til godkendelse'}</h2>${t.length ? `<ul class="tjek">${t.map(x => `<li class="nej"><div><b>${x[0]}</b><span>${esc(x[1])}</span></div></li>`).join('')}</ul>` : ''}${knap('godkendEvent', 'Godkend eventplan', { id: b.id, disabled: t.length > 0 }, 'primaer')}`}</section>`;
+  <section class="kort efterevent">${laas ? `<h2>Planen er godkendt</h2><p>Andre systemer har fået besked.</p><div class="knapper">${e.tv ? `<a class="knap" href="#tavlen" data-do="vaelgDag" data-dag="${edag}">Se pladsen i Tavlen</a>${edag === sendedag() ? '<a class="knap" href="#masten" data-do="fane" data-navn="mast" data-v="afvikling">Se afviklingen</a>' : ''}` : ''}${e.stream ? '<a class="knap" href="#stroemmen">Se streamen</a>' : ''}<a class="knap" href="#flader">Se hos publikum</a></div>` : `<h2>${t.length ? `${t.length} ting mangler` : 'Klar til godkendelse'}</h2>${t.length ? `<ul class="tjek">${t.map(x => `<li class="nej"><div><b>${x[0]}</b><span>${esc(x[1])}</span></div></li>`).join('')}</ul>` : ''}${knap('godkendEvent', 'Godkend eventplan', { id: b.id, disabled: t.length > 0 }, 'primaer')}`}</section>`;
 }
 FELT.eflade = (d, v) => {
   const e = S.events[d.id];

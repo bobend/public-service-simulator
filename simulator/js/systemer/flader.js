@@ -1,6 +1,9 @@
 // Det publikum møder: dps.example, apps og sociale medier. Alt hentes fra de andre systemer.
 const hscene = h =>
-  ({ Politik: 'debat', Natur: 'mose', Erhverv: 'arkiv', Sport: 'sport' })[h.sektion] ||
+  (/krocket|flodliga/i.test(h.titel) && 'krocket') ||
+  { Politik: 'debat', Natur: 'mose', Erhverv: 'arkiv', Sport: 'sport', Udland: 'globus' }[
+    h.sektion
+  ] ||
   {
     dogger: 'boelge',
     midt: 'faerge',
@@ -49,7 +52,8 @@ const afsp = (titel, under, sc, id, farve) => {
 GOER.spil = d => {
   S.ui.spil = S.ui.spil === d.id ? '' : d.id;
 };
-const direkteEvents = () => S.blogs.filter(b => b.dag === 0).map(b => EVENT[b.event]);
+const direkteEvents = () =>
+  S.blogs.filter(b => dagOm(b.dag, 0) === sendedag()).map(b => EVENT[b.event]);
 const eventLive = b =>
   paaSkaerm(S.events[b.id].tv || 'nu').p.id === b.prog || livenu().some(l => l.event === b.id);
 
@@ -128,7 +132,7 @@ Object.assign(SIDE, {
       sam = D.programmer.filter(
         p => modelFor(p.id) === 'samtidig' && U.programmodel[p.id] && tilgaengelig(p.id).nu
       ),
-      ls = S.livestreams.filter(l => l.dag === 0);
+      ls = S.livestreams.filter(l => dagOm(l.dag, 0) === sendedag());
     const hy = (t, l) => (l.length ? `<h2>${t}</h2><div class="w-hylde">${l.join('')}</div>` : '');
     return `${banner()}<div class="w-hero">${sceneFor(x, k)}<div><span>Direkte på ${esc(k.navn)}</span><h1>${esc(titelFor(x))}</h1><p>${esc(x.tilstand === 'reserve' ? 'Vi vender tilbage. Nyd kartoflen imens.' : x.tilstand === 'varsling' ? S.beredskab.tekst : x.p.om)}</p><div class="w-frem"><i style="width:${((sendeminut() - x.s) / (x.slut - x.s)) * 100}%"></i></div></div></div>
     <div class="w-chips">${D.kanaler
@@ -195,17 +199,25 @@ Object.assign(SIDE, {
     ${o?.klip.length ? `<h2>Indslag</h2><div class="w-klip">${o.klip.map((k, i) => `<div><button type="button" data-do="spil" data-id="k:${o.id}:${i}" aria-label="Afspil ${esc(k.titel)}"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button><b>${esc(k.titel)}</b><span>${laengde(k.sek)}</span>${k.historie && S.forside.includes(k.historie) ? vis('artikel', 'Læs', { id: k.historie }) : ''}</div>`).join('')}</div>` : ''}`;
   },
   guide() {
-    const nu = sendeminut();
-    return `<h1>Tv-guide i dag</h1><div class="w-guide">${D.kanaler
+    const nu = sendeminut(),
+      idag = sendedag(),
+      dag = S.webUge[ui('gdag')] ? ui('gdag') : idag,
+      erIdag = dag === idag;
+    return `<h1>Tv-guide · ${esc(DAG_BY_ID[dag].navn)}${erIdag ? ' (i dag)' : ''}</h1><div class="w-chips">${D.ugedage
+      .map(
+        d =>
+          `<button type="button" data-do="aaben" data-k="gdag" data-v="${d.id}" aria-pressed="${d.id === dag}">${esc(d.kort)}${d.id === idag ? ' (i dag)' : ''}</button>`
+      )
+      .join('')}</div><div class="w-guide">${D.kanaler
       .filter(k => k.type === 'tv')
       .map(
         k =>
-          `<section><h2>${esc(k.navn)}</h2><ol>${S.webPlan[k.id]
-            .filter((x, i, a) => slutTid(a, i) > nu && x.id !== 'udfyld')
-            .slice(0, 8)
+          `<section><h2>${esc(k.navn)}</h2><ol>${S.webUge[dag][k.id]
+            .filter((x, i, a) => (erIdag ? slutTid(a, i) > nu : x.s >= 720) && x.id !== 'udfyld')
+            .slice(0, erIdag ? 10 : 12)
             .map(
-              (x, i) =>
-                `<li class="${x.s <= nu ? 'nu' : ''}"><time>${klok(x.s)}</time>${vis('program', esc(PROG[x.id].titel), { id: x.id })}${erLive(x.id) && x.id !== 'doegnet' ? '<span>Live</span>' : tilgaengelig(x.id).nu ? '<span>Kan ses nu</span>' : ''}${tilgMaerker(x.id)}</li>`
+              x =>
+                `<li class="${erIdag && x.s <= nu ? 'nu' : ''}"><time>${klok(x.s)}</time>${vis('program', esc(PROG[x.id].titel), { id: x.id })}${erLive(x.id) && x.id !== 'doegnet' ? '<span>Live</span>' : tilgaengelig(x.id).nu ? '<span>Kan ses nu</span>' : ''}${tilgMaerker(x.id)}</li>`
             )
             .join('')}</ol></section>`
       )
@@ -253,15 +265,24 @@ Object.assign(SIDE, {
         30,
         b.id === 'storm'
           ? 'Vandet står 1,9 meter over normalt. Digerne holder.'
-          : 'Halvleg nærmer sig. Det står lige.',
+          : b.id === 'krocket'
+            ? 'Vandet har passeret sandvolden. Dommeren måler bue 9 med tommestok.'
+            : 'Halvleg nærmer sig. Det står lige.',
       ],
       [
         55,
         b.id === 'storm'
           ? 'Beredskabet har flyttet 14 biler og en ged.'
-          : 'Dommeren har talt med begge bænke. Ingen blev klogere.',
+          : b.id === 'krocket'
+            ? 'En sæl har lagt sig ved bue 4. Spillet fortsætter omkring den.'
+            : 'Dommeren har talt med begge bænke. Ingen blev klogere.',
       ],
-      [80, 'Vi nærmer os afslutningen, men der kan blive brug for mere tid.'],
+      [
+        80,
+        b.id === 'krocket'
+          ? 'Floden nærmer sig bue 9. Begge hold haster mod pinden.'
+          : 'Vi nærmer os afslutningen, men der kan blive brug for mere tid.',
+      ],
     ]
       .filter(p => p[0] <= gaaet)
       .reverse();

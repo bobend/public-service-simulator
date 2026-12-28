@@ -87,6 +87,32 @@ export const historier = [
       'Den jævne varme fra et nærliggende datacenter får skylden for en ualmindelig rund smag.',
     tekst: 'Lageret forventer at øge produktionen med otte procent.',
   },
+  {
+    id: 'h8',
+    titel: 'EU vil have ens lyd på alle færgers tågehorn',
+    region: 'hoved',
+    sektion: 'Udland',
+    status: 'udgivet',
+    forfatter: 'journalist',
+    sek: 95,
+    manchet:
+      'Et nyt direktiv i Bruxelles vækker bekymring hos danske og svenske rederier. Samsøfærgen risikerer at miste sin dybe tone.',
+    tekst:
+      'Kommissionen peger på sikkerhed i tæt tåge. Rederierne svarer, at kaptajner i Kattegat kender hinanden på tonen.\n\nVejrministeriet afventer en høring, før Danmark melder sin holdning ud.',
+  },
+  {
+    id: 'h9',
+    titel: 'Dogger BK klar til Flodligaen trods kort lavvande',
+    region: 'dogger',
+    sektion: 'Sport',
+    status: 'udgivet',
+    forfatter: 'journalist',
+    sek: 85,
+    manchet:
+      'Månen giver kun 68 tørre minutter ved bue 9 i weekenden. Anfører Line Skovgaard-Holm lover hurtige slag og lav sandvold.',
+    tekst:
+      'Dommerformand Svend-Åge Vad har kalibreret målebægeret i Ribe før lørdagens runde i Tidevandskrocket.\n\nFalsterbo Strand melder alle fire trækøller af dansk bøg klar til opgøret.',
+  },
 ];
 // form: studie = live i studiet, direkte = live fra stedet, fil = forproduceret
 export const koereplan = [
@@ -216,6 +242,36 @@ export const tip = [
       ['Er kilden den, vedkommende siger?', 'Vagtplanen stemmer.', 1],
       ['Er der dokumentation?', 'Åbne trafikdata viser det samme.', 1],
       ['Er den omtalte part hørt?', 'Selskabet beklager og undersøger sagen.', 1],
+    ],
+  },
+  {
+    titel: 'Nordsø-kabel løber tværs gennem krocketbanke ved Dogger',
+    kanal: 'Telegram',
+    kilde: 'Korrespondent i London',
+    region: 'dogger',
+    manchet:
+      'Et nyt kort fra Nordsøkommissionen viser, at et strømkabel ligger lige under bue 4 på Nordre Banke.',
+    tjek: [
+      ['Er kilden den, vedkommende siger?', 'Bekræftet af DPS Udland i London.', 1],
+      ['Er der dokumentation?', 'Kortbilag 7B fra Nordsøkommissionen er offentligt.', 1],
+      [
+        'Er den omtalte part hørt?',
+        'Dansk Tidevandskrocket Union lover ikke at grave dybere end 8 cm.',
+        1,
+      ],
+    ],
+  },
+  {
+    titel: 'Rimfrostpartiet vil slukke varmen under finanslovsdebatten',
+    kanal: 'Mail',
+    kilde: 'Politisk redaktion',
+    region: 'hoved',
+    manchet:
+      'Formand Gorm Koldby har stillet forslag om højst 11 grader i salen, så forhandlingerne bliver kortere.',
+    tjek: [
+      ['Er kilden den, vedkommende siger?', 'Forslaget ligger i Rigsdagens dagsorden.', 1],
+      ['Er der en uafhængig kilde?', 'Rigsdagens formand bekræfter modtagelsen.', 1],
+      ['Er den omtalte part hørt?', 'Solskinspartiet kalder forslaget "iskoldt".', 1],
     ],
   },
 ];

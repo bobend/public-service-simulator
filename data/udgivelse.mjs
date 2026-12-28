@@ -254,6 +254,13 @@ export const programmodel = {
   udfyld: 'kunflow',
   pokalfinale: 'kunflow',
   stormflod: 'flow',
+  verdenrundt: 'flow',
+  rigsdagen: 'flow',
+  tidevandskrocket: 'flow',
+  soendagssport: 'flow',
+  haandbold: 'flow',
+  fodboldmag: 'flow',
+  ringridning: 'samtidig',
 };
 
 // Hvordan er et program produceret? Alt andet er en færdig fil.
@@ -269,6 +276,11 @@ export const live = [
   'pokalfinale',
   'stormflod',
   'koncert',
+  'rigsdagen',
+  'tidevandskrocket',
+  'soendagssport',
+  'haandbold',
+  'fodboldmag',
 ];
 export const ankre = ['kvart', 'syvpaastribe', 'slusen', 'nytkort', 'saltvand'];
 
@@ -377,6 +389,21 @@ export const begivenheder = [
     om: 'DPS Symfonikerne og Koret. Ekstranummer er sandsynligt.',
     standard: { tv: 'lup', radio: 'klang', stream: true, blog: false, some: false, efter: 'helt' },
     ret: { helt: true, klip: 'Hele koncerten i 30 dage', some: false },
+  },
+  {
+    id: 'krocket',
+    navn: 'Landspokalen i tidevandskrocket',
+    sted: 'Doggerhavn',
+    region: 'dogger',
+    dag: 3,
+    start: 840,
+    len: 75,
+    prog: 'tidevandskrocket',
+    traek: 30,
+    type: 'Planlagt event',
+    om: 'Dogger BK mod Falsterbo Strand. Spilles ved lavvande og slutter, når vandet dækker bue 9.',
+    standard: { tv: 'et', radio: 'l-dogger', stream: true, blog: true, some: true, efter: 'helt' },
+    ret: { helt: true, klip: 'Hele finalen i 30 dage', some: true },
   },
   {
     id: 'valg',
