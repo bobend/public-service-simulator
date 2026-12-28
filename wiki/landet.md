@@ -18,17 +18,17 @@ Danmark har 7,9 millioner indbyggere, et parlament der hedder Rigsdagen, krone s
 
 ## Skåneland
 
-Skåneland er landets folkerigeste region og har været dansk uden afbrydelse. Skånsk er en dansk dialekt og undervises på linje med de andre. DPS tekster skånsk i tv, hvilket skåningerne finder unødvendigt, og de har bedt om, at sjællandsk tekstes til gengæld. Sagen har ligget hos Lytternes Ombud siden 1983.
+Skåneland er landets folkerigeste region og har været dansk uden afbrydelse. Skånsk er en dansk dialekt og undervises på linje med de andre. DPS tekster skånsk i tv, hvilket skåningerne finder unødvendigt, og de har bedt om, at sjællandsk tekstes til gengæld. Sagen har ligget hos Lytternes Ombud siden 1983. Læs mere om [Skåneland](skaaneland.md).
 
 ## Dogger
 
 Dogger er en lav ø i Nordsøen, som kun er helt tør ved lavvande, cirka to gange i døgnet. De 41.000 indbyggere bor i huse, der kan hæves. Øen lever af fiskeri, vindmøller og turister, der har læst tidevandstabellen forkert.
 
-Radio Dogger sender kun, når studiet er over vandet. Ved højvande er der sendepause, og P-pladsen er forbeholdt sæler.
+Radio Dogger sender kun, når studiet er over vandet. Ved højvande er der sendepause, og P-pladsen er forbeholdt sæler. Læs mere om [Dogger](dogger.md).
 
 ## Vejret
 
-Siden Vejrloven i 1974 har Rigsdagen vedtaget den kommende uges vejr hver torsdag. Vejrforliget kræver flertal, altså mindst 90 af 179 mandater. Meteorologerne har ret til at afgive en mindretalsudtalelse, som indeholder det vejr, der faktisk kommer.
+Siden [Vejrloven](vejrloven.md) i 1974 har Rigsdagen vedtaget den kommende uges vejr hver torsdag. Vejrforliget kræver flertal, altså mindst 90 af 179 mandater. Meteorologerne har ret til at afgive en mindretalsudtalelse, som indeholder det vejr, der faktisk kommer.
 
 | Parti | Mandater | Mærkesag |
 |---|---|---|
@@ -40,8 +40,6 @@ Siden Vejrloven i 1974 har Rigsdagen vedtaget den kommende uges vejr hver torsda
 
 Forliget har ingen dokumenteret virkning på vejret. Til gengæld har det en stor virkning på seertallet.
 
-## Hvad der er magisk, og hvad der ikke er
+## Hvad der er skævt, og hvad der ikke er
 
-Kun fem ting i universet bryder med virkeligheden: [nisserne](nisserne.md), [Fremtidsarkivet](fremtidsarkivet.md), [Holger Danske](holger-danske.md), havfolkene ved Dogger og øen Dogger selv. Alt andet absurd er menneskeskabt og som regel vedtaget i et udvalg.
-
-Havfolkene er få, høflige og svære at citere, fordi deres breve opløses. De er skattepligtige, men kun ved højvande.
+Kun Dogger bryder med naturens orden. Vejrforliget, hovedsædet på Samsø og resten af det absurde er menneskeskabt og som regel vedtaget i et udvalg.

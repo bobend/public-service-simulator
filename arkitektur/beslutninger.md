@@ -44,15 +44,67 @@ Beslutningerne er korte og kan ændres. En ny beslutning erstatter en gammel, me
 **Fravalgt:** En hensigtserklæring på intranettet.
 **Konsekvens:** Enkelte klik færre. Fordøjelsen er god.
 
-## B-08: Risengrød er en valuta
+## B-08: Én kerne, mange udgaver
 
-**Valgt:** Husholdningen håndterer grød som valuta med kursen 1 GRØD = 1 liter.
-**Fravalgt:** Et selvstændigt nissesystem.
-**Konsekvens:** Standardsystemet kan bruges uden tilpasning. Revisionen har bedt om en forklaring og fået en skål.
+**Valgt:** En historie har én fælles kerne med fakta, kilder, materiale og rettigheder. Tv, radio, web og sociale medier får hver sin udgave, som peger på kernen.
+**Fravalgt:** At kopiere historien til hver redaktion og at udgive præcis det samme overalt.
+**Konsekvens:** En rettelse kan følges til alle flader. Redaktionerne skal være enige om, hvem der ejer kernen. Se [indholdsmodellen](indholdsmodel.md).
+
+## B-09: On demand planlægges sammen med flow
+
+**Valgt:** Hvert program har en udgivelsesmodel: digital først, samtidig, afledt af flow, altid tilgængelig eller kun flow. Strømmen udleder automatisk on demand af udsendelser, hvor modellen siger det.
+**Fravalgt:** Manuel eksport efter udsendelsen og en særskilt digital plan.
+**Konsekvens:** Kvart i Syv kan ses få minutter efter udsendelsen. Mærkningen af start, slut og indslag skal være korrekt i udsendelsesøjeblikket. Se [planlægning](planlaegning.md).
+
+## B-10: Live kan altid trække ud
+
+**Valgt:** Enhver liveudsendelse har en regel for overtræk, før den går i luften. Masten beregner følgerne for resten af aftenen og sender nye tider til alle flader.
+**Fravalgt:** At vagthavende retter sendeplanen i hånden på hver flade.
+**Konsekvens:** Guide, on demand og optagelser følger med. Planlæggere skal vælge ankerpunkter på forhånd. Se [live og events](live-og-events.md).
+
+## B-11: Tilgængelighed er spor på programmet
+
+**Valgt:** Undertekster, synstolkning, tegnsprog og oplæsning er spor med samme program-id. Tavlen viser, hvad der mangler.
+**Fravalgt:** Særskilte tilgængelige udgaver som egne programmer på web og i apps. På antenne-tv kan tegnsprog stadig være en særskilt udgave.
+**Konsekvens:** Sporene følger med ved genudsendelse og on demand. Afspillere på alle enheder skal kunne vælge spor. Se [tilgængelighed](tilgaengelighed.md).
+
+## B-12: To ben med krydsforbindelser
+
+**Valgt:** Hele sendekæden kører dobbelt, og hvert led kan vælge signal fra begge ben.
+**Fravalgt:** Ét ben med reserve, der skal startes, og to ben uden forbindelse.
+**Konsekvens:** Flere samtidige fejl kan tåles. Skiftene skal overvåges, så en skjult fejl ikke får lov at blive liggende. Se [sendekæden](sendekaede.md).
+
+## B-13: Flere leveringsnet styret fra afspilleren
+
+**Valgt:** To indkøbte net og egne servere hos bredbåndsselskaberne. Afspilleren får rækkefølgen fra DPS.
+**Fravalgt:** Ét net og skift via navneopslag.
+**Konsekvens:** Seere kan flyttes midt i en udsendelse. Egne servere kræver drift hos andre.
+
+## B-14: Fælles transkoderplatform
+
+**Valgt:** Én platform med prioriteret kø. Live har egne noder. Nye formater laves kun, hvor seertallet kan bære det.
+**Fravalgt:** En transkoder i hvert system og alle formater til alt.
+**Konsekvens:** Én kø at overvåge. Reglerne for prioritet skal være aftalt på forhånd. Se [transkoderplatformen](transkodning.md).
+
+## B-15: Bavnen vækker, radioen forklarer
+
+**Valgt:** Et LoRa-net til korte, signerede koder som supplement til andre varsler. Udbygningen begynder på Dogger.
+**Fravalgt:** Fri tekst over LoRa og en fælles nøgle som eneste beskyttelse.
+**Konsekvens:** En signatur fylder mere end beskeden og kræver længere sendetid. Varsling i DAB+ skal prøves som alternativ før trin 2. Se [beredskabsnettet](beredskabsnet.md).
+
+## B-16: Analyse er et lag, ikke en afgørelse
+
+**Valgt:** Tale, billede, lyde og skilte analyseres til en fælles tidslinje, som mennesker retter i.
+**Fravalgt:** Automatisk navngivning af personer og automatisk udgivelse.
+**Konsekvens:** Hver arbejdsgang har et trin, hvor et menneske godkender. Det koster tid og er meningen. Se [medieanalyse](medieanalyse.md).
 
 ## Åbne beslutninger
 
+- Skal Bavnen eller varsling i DAB+ have førsteprioritet?
+- Hvor meget må live forsinkes for at få bedre undertekster?
+- Skal tegnsprog sendes på sin egen kanal, når antenne-tv ikke kan vælge spor?
 - Skal de regionale redaktioner have fuldt lokalt playout eller kun en nødløsning?
+- Hvor meget må en udgave til sociale medier afvige fra kernen, før den er en ny historie?
 - Skal Strømmen bygges af DPS selv eller deles med andre public service-medier?
 - Hvor længe skal afspilningsdata gemmes?
 - Skal FM bevares som beredskab efter 2030?

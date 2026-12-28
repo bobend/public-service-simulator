@@ -11,6 +11,15 @@ DPS Lyd og Musik driver fire landsdækkende radiokanaler, podcast, DPS Symfonike
 
 ## Enheder
 
+```mermaid
+flowchart LR
+  d["DPS Lyd og Musik<br/>410 ansatte"]
+  d --> e0["Radioredaktionerne"]
+  d --> e1["Podcast"]
+  d --> e2["Musikredaktionen"]
+  d --> e3["DPS Symfonikerne og Koret"]
+```
+
 | Enhed | Funktion |
 |---|---|
 | **Radioredaktionerne** | DPS Ord, Strøm, Puls og Klang. |

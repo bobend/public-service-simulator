@@ -2,9 +2,9 @@
 
 Reglerne holder wiki, arkitektur og simulator sammen, når vi bygger videre.
 
-## 80/20-reglen
+## 90/10-reglen
 
-Fire ud af fem oplysninger skal kunne passe i en virkelig medievirksomhed. Den femte må være skæv. Brug den der, hvor den gør noget tydeligere: Fremtidsarkivet er sjovt, men det er også en rigtig prøve på metadata, rettigheder og adgang.
+Ni ud af ti oplysninger skal kunne passe i en virkelig medievirksomhed. Den tiende må være skæv. Brug den der, hvor den gør noget tydeligere: Hylde 37 er lidt sjov, men den er også en rigtig prøve på ukendte rettigheder.
 
 ## Tone
 
@@ -20,15 +20,19 @@ Fast viden, som kun ændres efter aftale:
 
 1. Historien skiftede spor i vinteren 1658. Skåneland er dansk.
 2. Der er syv regioner. Dogger er den syvende og er under vand cirka halvdelen af tiden.
-3. Der er kun fem overnaturlige ting: nisserne, Fremtidsarkivet, Holger Danske, havfolkene og Dogger.
+3. Der er ingen magi, der virker. Dogger er en umulig ø, og nissen i Studie 5 er et rygte. Begge behandles som almindelige forhold.
 4. DPS blev grundlagt i 1959 og har hovedsæde på Samsø.
 5. Vejret vedtages om torsdagen.
 6. Al it er bygget forfra efter 2024.
-7. Nutiden er den 11. marts 2027.
+7. Formålet er at afprøve arkitekturidéer. Verden skal give gode prøver, ikke stjæle billedet.
+8. Nutiden er den 11. marts 2027.
+9. Stormfloden på Dogger var i november 1998. Alle kom i sikkerhed.
+10. Tilgængelighed og beredskab behandles med respekt. Humoren må ramme skabet, kaffen og reglementet, aldrig brugerne.
 
 ## Hvor står hvad
 
 - Navne, tal, kanaler, programmer, systemer og hændelser står i `data/verden.mjs`.
+- Tilgængelighed, sendekæde, transkodning, Bavnen, nødsendeplaner og medieanalyse står i `data/platform.mjs`.
 - Tekst om afdelinger står i `data/afdelingstekster.mjs`.
 - Øvrige wikisider og arkitektursider skrives direkte i Markdown.
 - `node tools/build.mjs` opdaterer oversigter og simulator og kontrollerer links og summer.

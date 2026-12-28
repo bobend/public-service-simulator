@@ -10,7 +10,7 @@ Tre ting skal beskyttes særligt: sendefladen, kilderne og borgernes tillid.
 | **Kildezone** | Anonyme tip og følsomt materiale | Navngivne personer. Egne nøgler, som drift ikke har |
 | **Arbejdszone** | Redaktion, planlægning, økonomi | Ét login med stærk godkendelse og kendt enhed |
 | **Publikumszone** | Web, apps, login | Åben udadtil, adskilt indadtil |
-| **Hylde 37** | Fremtidsarkivet | Ingen |
+| **Spærret arkiv** | Materiale med ukendte rettigheder | Arkivarer. Ingen afspilning eller deling |
 
 Adgang afhænger af person, rolle, enhed og situation, ikke af hvilket netværk man sidder på. Adgang med udvidede rettigheder er tidsbegrænset og logges.
 
@@ -27,7 +27,6 @@ Arkitekturen er tegnet efter kravene i NIS2 og GDPR og efter ISO 27001 som ledel
 | Falsk indhold i DPS' navn | Oprindelsesmærkning og offentlig verificering |
 | Kompromitteret leverandør | Mindst mulig adgang, overvågning og exitplan |
 | Overbelastning ved store nyheder | Automatisk skalering og en let nødforside |
-| Nisse med adgang til alt | Accepteret risiko. Se Nisseforliget, § 4 |
 
 ## Varsling med Sirenen
 
@@ -37,11 +36,11 @@ sequenceDiagram
   participant A as Vagthavende
   participant B as Anden godkender
   participant S as Sirenen
-  participant M as Masten og Forsiden
+  participant M as Masten, Forsiden og Bavnen
   My->>A: Anmoder om meddelelse
   A->>S: Opretter tekst og område
   B->>S: Kontrollerer og frigiver
-  S->>M: Afbryder kanaler og viser banner
+  S->>M: Afbryder kanaler, viser banner og vækker modtagere
   Note over S,M: Mål: under 1 minut fra frigivelse
   My->>A: Faren er drevet over
   A->>S: Afblæser
@@ -49,9 +48,12 @@ sequenceDiagram
 
 Sirenen har egen strøm, egne linjer og ingen afhængighed af Rørposten. Myndigheden har ansvar for indholdet. DPS har ansvar for, at det når frem.
 
+Bliver sendefladen selv ramt, bruges en af de seks [nødsendeplaner](noedsendeplaner.md). Er strøm, mobilnet og internet væk, kan [Bavnen](beredskabsnet.md) sende korte varsler over LoRa.
+
 ## Øvelser
 
 - **Hver måned:** Gendannelse af et tilfældigt klasse A-system.
 - **Hvert kvartal:** En dag uden Rørposten.
+- **Hver måned:** Stille prøve af Bavnen og én nødsendeplan læst højt fra papir.
 - **Maj og november:** Fuld prøve af Sirenen, varslet på forhånd.
-- **Hvert femte år:** Øvelse Holger. Deltagerne må ikke bruge ordet "vækkeur".
+- **Hvert femte år:** Øvelse Holger. Alle kanaler, alle regioner og ingen Rørpost.

@@ -11,6 +11,16 @@ DPS Indhold bestiller, producerer og køber programmer, der ikke er nyheder. Omk
 
 ## Enheder
 
+```mermaid
+flowchart LR
+  d["DPS Indhold<br/>430 ansatte"]
+  d --> e0["Drama"]
+  d --> e1["Underholdning"]
+  d --> e2["Børn og unge"]
+  d --> e3["Fakta og kultur"]
+  d --> e4["Indkøb og koproduktion"]
+```
+
 | Enhed | Funktion |
 |---|---|
 | **Drama** | Udvikler egne serier. Mindst én scene pr. sæson skal foregå i dagslys. |

@@ -11,18 +11,29 @@ DPS Drift og Økonomi sørger for penge, mennesker, aftaler, bygninger og bereds
 
 ## Enheder
 
+```mermaid
+flowchart LR
+  d["DPS Drift og Økonomi<br/>235 ansatte"]
+  d --> e0["Økonomi"]
+  d --> e1["HR og overenskomster"]
+  d --> e2["Jura og rettigheder"]
+  d --> e3["Indkøb"]
+  d --> e4["Ejendomme og færge"]
+  d --> e5["Beredskab"]
+```
+
 | Enhed | Funktion |
 |---|---|
 | **Økonomi** | Budget, regnskab og fakturaer. |
-| **HR og overenskomster** | Løn og ansættelse, herunder Nisseforliget. |
-| **Jura og rettigheder** | Kontrakter, ophavsret, persondata og fremtidsret. |
-| **Indkøb** | Udbud, leverandører og risengrød. |
+| **HR og overenskomster** | Løn og ansættelse, overenskomster og vagtregler. |
+| **Jura og rettigheder** | Kontrakter, ophavsret, persondata og værker uden kendt ophav. |
+| **Indkøb** | Udbud, leverandører og rammeaftaler. |
 | **Ejendomme og færge** | Bygninger, vagt, kantine og personalefærgen M/F Sendefladen. |
-| **Beredskab** | Planer, øvelser og Sirenen. |
+| **Beredskab** | Planer, øvelser, Sirenen og Bavnen. |
 
 ## Hverdagen
 
-Fakturaer betales hver fredag. Løn udbetales sidste bankdag i måneden. Risengrød udbetales den 24. december og derudover efter lokal aftale.
+Fakturaer betales hver fredag. Løn udbetales sidste bankdag i måneden.
 
 ## Samspil
 
@@ -34,6 +45,7 @@ Fakturaer betales hver fredag. Løn udbetales sidste bankdag i måneden. Risengr
 
 - [Hjemmel](../../arkitektur/systemkatalog.md#hjemmel): rettigheder og kontrakter
 - [Sirenen](../../arkitektur/systemkatalog.md#sirenen): beredskabsmeddelelser
+- [Bavnen](../../arkitektur/systemkatalog.md#bavnen): lora-net til beredskab
 - [Husholdningen](../../arkitektur/systemkatalog.md#husholdningen): økonomi, hr og løn
 
 ## Kendt for

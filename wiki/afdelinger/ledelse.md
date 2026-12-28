@@ -11,12 +11,21 @@ Generaldirektøren har det redaktionelle og økonomiske ansvar over for bestyrel
 
 ## Enheder
 
+```mermaid
+flowchart LR
+  d["Generaldirektør og sekretariat<br/>60 ansatte"]
+  d --> e0["Direktionssekretariatet"]
+  d --> e1["Kommunikation og presse"]
+  d --> e2["Lytternes Ombud"]
+  d --> e3["Intern revision"]
+```
+
 | Enhed | Funktion |
 |---|---|
 | **Direktionssekretariatet** | Forbereder beslutninger og finder ud af, hvem der troede, de var truffet. |
 | **Kommunikation og presse** | Svarer på spørgsmål om DPS, også dem fra DPS Nyheder. |
 | **Lytternes Ombud** | Uafhængig klageinstans. Behandler også klager over vejret. |
-| **Intern revision** | Fører tilsyn med økonomi, processer og grødregnskab. |
+| **Intern revision** | Fører tilsyn med økonomi, processer og kontraktkrav. |
 
 ## Hverdagen
 

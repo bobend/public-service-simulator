@@ -59,9 +59,12 @@ Klassen for hvert system står i [systemkataloget](systemkatalog.md).
 | Hjemmel | Tavlen bruger sidste kendte svar og viser en advarsel. |
 | Masten A | Masten B overtager. Hvis begge fejler, vises Pausekartoflen fra senderne. |
 | Internettet | Antenne-tv og radio fortsætter. |
+| Et leveringsnet | Afspilleren skifter til det næste. Se [sendekæden](sendekaede.md). |
+| Tolken | Færdige spor er allerede hos Masten. Live får automatisk tekst med mærkning. |
+| Begge ben i samme led | En [nødsendeplan](noedsendeplaner.md) tages i brug. |
 
 ## Drift og vagt
 
 Vagttårnet samler målinger, logs og spor med OpenTelemetry. Teams har egne mål for driftskvalitet. Ændringer til klasse A-systemer må ikke ske mellem kl. 18.30 og 19.30, under vejrforlig eller juleaften.
 
-Fejl uden kendt årsag følger denne rækkefølge: seneste ændring, kapacitet, netværk, leverandør, grød.
+Fejl uden kendt årsag følger denne rækkefølge: seneste ændring, kapacitet, netværk, leverandør, døren til ostelageret.

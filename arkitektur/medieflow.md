@@ -44,6 +44,8 @@ Radio er live som udgangspunkt. Pladetasken leverer playlister, studiet styrer u
 
 ## Tekniske valg
 
+Transformationen fra fil til udgaver er beskrevet i [transkoderplatformen](transkodning.md), vejen til seerne i [sendekæden](sendekaede.md) og sporene til tilgængelighed i [tilgængelighed](tilgaengelighed.md).
+
 | Område | Valg | Hvorfor |
 |---|---|---|
 | Studier | IP-baseret produktion efter SMPTE ST 2110, styret med AMWA NMOS | Fælles netværk for lyd, billede og data |
@@ -56,4 +58,4 @@ Radio er live som udgangspunkt. Pladetasken leverer playlister, studiet styrer u
 | Oprindelse | C2PA-mærkning af billeder og video | Publikum kan se, hvor materiale kommer fra |
 | Radio | DAB+, FM som beredskab, og streaming | Dækning, også når mobilnettet er nede |
 
-Fremtidsarkivet er en undtagelse: Materialet registreres og bevares, men må ikke afspilles, analyseres eller transskriberes. Heller ikke af en maskine.
+Materialet på [Hylde 37](../wiki/hylde-37.md) er en undtagelse: Det bevares, men må ikke afspilles, deles eller analyseres, før rettighederne er afklaret.

@@ -6,7 +6,7 @@ DPS er en selvstændig offentlig virksomhed, der skal oplyse, underholde og saml
 |---|---|
 | Grundlagt | 1959 |
 | Hovedsæde | Ballen, Samsø |
-| Ansatte | 3.100 fuldtidsstillinger og 43 nisser |
+| Ansatte | 3.100 fuldtidsstillinger |
 | Budget 2027 | 3.960 mio. kr. |
 | Tv-kanaler | 4 landsdækkende |
 | Radiokanaler | 4 landsdækkende og 7 regionale |
@@ -18,6 +18,8 @@ DPS er en selvstændig offentlig virksomhed, der skal oplyse, underholde og saml
 
 *Lov om Dansk Public Service, § 1*
 
+Vejen hertil er beskrevet i [DPS gennem tiden](dps-historie.md).
+
 ## Kontrakten med staten
 
 Kontrakten gælder fire år ad gangen. De vigtigste krav i 2026-2029:
@@ -26,6 +28,7 @@ Kontrakten gælder fire år ad gangen. De vigtigste krav i 2026-2029:
 - Mindst 65 % dansk eller koproduceret indhold på DPS Ét mellem kl. 17 og 23
 - Mindst 40 % dansk musik på DPS Strøm og 30 % på DPS Puls
 - Undertekster på alle forproducerede programmer
+- Mål for undertekster, synstolkning, tegnsprog og oplæste undertekster i den bedste sendetid, se [Alle skal kunne være med](tilgaengelighed.md)
 - Børneindhold uden reklamer, login og uendelig scroll
 - Rugbrødsreglen: Hver tredje automatiske anbefaling skal have høj public service-værdi
 - Varsling af befolkningen inden for ét minut efter frigivelse

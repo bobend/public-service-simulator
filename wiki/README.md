@@ -1,21 +1,30 @@
 # Wiki om DPS og den verden, DPS sender i
 
-Dansk Public Service (DPS) er en opdigtet dansk public service-virksomhed med tv, radio, web og apps. Den ligger i en opdigtet udgave af Danmark, hvor historien tog en anden drejning i vinteren 1658. Cirka 80 % af verden er realistisk. Resten er humor, absurditeter og lidt magi, som alle i universet behandler med fuldkommen administrativ alvor.
+Dansk Public Service (DPS) er en opdigtet dansk public service-virksomhed med tv, radio, web og apps. Den ligger i en opdigtet udgave af Danmark, hvor historien tog en anden drejning i vinteren 1658. Cirka 90 % af verden er realistisk. Resten er humor og absurditeter, som alle i universet behandler med fuldkommen administrativ alvor. Formålet er at have et sammenhængende sted at afprøve arkitekturidéer.
 
 Alle personer, tal, programmer og hændelser er opdigtede. Eventuelle sammenfald med virkelige personer eller organisationer er tilfældige.
 
 ## Verden
 - [Danmarks alternative historie](historie.md)
 - [Landet i dag](landet.md): styre, regioner, vejr og hverdag
-- [Nisserne](nisserne.md): Danmarks ældste overenskomst
-- [Fremtidsarkivet](fremtidsarkivet.md): de 37 bånd på Hylde 37
-- [Holger Danske og beredskabet](holger-danske.md)
+- [Dogger](dogger.md): øen, der er der halvdelen af tiden
+- [Skåneland](skaaneland.md): landets folkerigeste region
+- [Vejrloven](vejrloven.md): sådan vedtages vejret
+- [Medier i Danmark](medielandskab.md): dem, DPS konkurrerer og samarbejder med
+- [Hylde 37](hylde-37.md): bånd uden papirer
+- [Beredskab](beredskab.md): varsling, Bavnen og nødudsendelser
+- [Traditioner på DPS](traditioner.md)
 
 ## Virksomheden
 - [Om DPS](dps.md): formål, kontrakt, finansiering og historie
+- [DPS gennem tiden](dps-historie.md): fra 1924 til 2027
+- [Mennesker på DPS](personer.md): dem, man møder i simulatoren
+- [Steder](steder.md): Ballen, Mønsted, Höganäs og en færge
 - [Organisationen](organisation.md): direktorater, ledelse og størrelse
 - [Kanaler og flader](kanaler.md): tv, radio, web og apps
 - [Programmer](programmer.md): egne, eksterne og indkøbte
+- [Alle skal kunne være med](tilgaengelighed.md): undertekster, synstolkning og tegnsprog
+- [Året på DPS](aarets-gang.md)
 - [Et døgn på DPS](et-doegn.md): sådan hænger det hele sammen
 
 ## Afdelinger
@@ -30,5 +39,6 @@ Alle personer, tal, programmer og hændelser er opdigtede. Eventuelle sammenfald
 - [DPS Drift og Økonomi](afdelinger/drift.md)
 
 ## For os, der skriver
-- [Skriveguide til universet](skriveguide.md): 80/20-reglen, kanon og tone
+- [Ordbog](ordbog.md): fagord og husord
+- [Skriveguide til universet](skriveguide.md): 90/10-reglen, kanon og tone
 - [It-arkitekturen](../arkitektur/README.md)

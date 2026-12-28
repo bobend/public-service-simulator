@@ -1,6 +1,6 @@
 # Public Service Simulator
 
-En opdigtet model af en dansk public service-broadcaster, **DPS (Dansk Public Service)**, i et Danmark med en anden historie. It'en er bygget forfra på bar mark. Verden er cirka 80 % realistisk og 20 % humor, absurditet og lidt magi.
+En opdigtet model af en dansk public service-broadcaster, **DPS (Dansk Public Service)**, i et Danmark med en anden historie. It'en er bygget forfra på bar mark. Verden er cirka 90 % realistisk og 10 % humor og absurditet.
 
 Alt indhold er opdigtet. Projektet bygger ikke på interne oplysninger fra nogen virkelig medievirksomhed.
 
@@ -9,8 +9,8 @@ Alt indhold er opdigtet. Projektet bygger ikke på interne oplysninger fra nogen
 | Del | Indhold |
 |---|---|
 | [Wiki](wiki/README.md) | Verden, historien, DPS, afdelinger, kanaler og programmer |
-| [Arkitektur](arkitektur/README.md) | Principper, 23 systemer, integration, medieflow, data, sikkerhed og beslutninger |
-| [Simulator](simulator/index.html) | Klikbart miljø med 17 simulerede systemer, der udveksler hændelser |
+| [Arkitektur](arkitektur/README.md) | Principper, 26 systemer, tilgængelighed, sendekæde, transkodning, medieanalyse, beredskab, deling af indhold, planlægning, live events, integration, data, sikkerhed og beslutninger |
+| [Simulator](simulator/index.html) | Klikbart miljø med 23 simulerede systemer, der udveksler hændelser |
 
 ## Kør simulatoren
 
@@ -18,14 +18,16 @@ Hent projektet, og åbn `simulator/index.html` i en browser. Der er ingen instal
 
 Den simulerede tid begynder torsdag den 11. marts 2027 kl. 17.55. Ét sekund svarer til ét minut. Tilstanden gemmes i din egen browser, og "Begynd forfra" nederst i menuen nulstiller den.
 
-**Begynd her:** Vælg et af de seks forløb på forsiden. De viser blandt andet en historie fra tip til forside, et nedbrud på integrationen og en varsling til hele landet.
+**Begynd her:** Vælg et af de 14 forløb på forsiden, for eksempel "Én historie, fire flader". Vil du prøve en arkitekturidé, så åbn **Laboratoriet**, hvor fire valg kan skiftes og måles mod hinanden.
 
 ## Ret i universet
 
 | Vil du ændre | Så ret i |
 |---|---|
 | Kanaler, regioner, afdelinger, programmer, systemer og hændelser | `data/verden.mjs` |
+| Tilgængelighed, sendekæde, CDN, transkodning, LoRa-net, nødsendeplaner og medieanalyse | `data/platform.mjs` |
 | Tekst om afdelinger | `data/afdelingstekster.mjs` |
+| Udgaver, udgivelsesmodeller, events og arkitekturvalg | `data/udgivelse.mjs` |
 | Historier, tip, klager og musik ved start | `data/startindhold.mjs` |
 | Øvrige wiki- og arkitektursider | Markdown-filerne direkte |
 
@@ -39,10 +41,14 @@ node tools/roegtest.mjs        # åbner alle sider og gennemfører alle forløb 
 
 Læs [skriveguiden](wiki/skriveguide.md), før du udvider verden.
 
-## Kendte begrænsninger i første udkast
+## Kendte begrænsninger i tredje udkast
 
-- Seks systemer er beskrevet, men ikke klikbare: Kurven, Nøgleskabet, Strømmen, Nøglen, Bisidderen og Portvagten.
+- Tre systemer er beskrevet, men ikke klikbare: Kurven, Nøglen og Portvagten.
 - Sendeplanen er den samme hver dag, også vejrforliget.
+- Events på andre dage end i dag kan planlægges, men lægges ikke ind i en sendeplan.
+- Tegnsprog vises som et symbol. Figuren er ikke rigtigt tegnsprog.
+- Oplæsning bruger stemmen i din browser. Den lyder forskelligt og kan mangle på dansk.
+- Dækningen på Bavnen er en enkel sandsynlighedsmodel og ikke en radioberegning.
 - Rolleskift er en del af simulationen. Der er intet rigtigt login.
 - AI-forslag er faste eksempler. Simulatoren kalder ingen AI-tjeneste.
 

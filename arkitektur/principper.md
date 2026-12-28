@@ -13,7 +13,7 @@ Ti principper styrer alle valg. Undtagelser er tilladt, men skal godkendes i Ark
 | **7. Forklarligt for borgerne** | DPS kan forklare, hvorfor nogen fik en anbefaling, og hvilke data den bygger på. |
 | **8. Alle kan være med** | Digitale flader følger WCAG 2.2 AA. Tilgængelighed er et krav for at gå i luften. |
 | **9. Teams ejer det, de bygger** | Samme team udvikler, driver og har vagten. Platformen gør den rigtige løsning til den nemme. |
-| **10. Hils på nissen** | Uforklarlige fejl undersøges fagligt først. Derefter kontrolleres grødregnskabet. Det skal stå i den rækkefølge. |
+| **10. Beslutninger kan prøves** | Vigtige valg afprøves i simulatoren mod mindst ét alternativ, før de vedtages. Målingen gemmes sammen med beslutningen. |
 
 ## Hvornår bygger DPS selv?
 
@@ -23,4 +23,4 @@ Et system bygges kun internt, hvis svaret er ja til mindst to af spørgsmålene:
 2. Findes der ingen standardløsning, som dækker mindst 80 % af behovet?
 3. Vil afhængighed af en leverandør true redaktionel uafhængighed eller beredskab?
 
-Derfor er kun Vejrhanen, Nikket og Sirenen markeret som "Byg" i [systemkataloget](systemkatalog.md).
+Derfor er kun Vejrhanen, Nikket, Sirenen og Bavnen markeret som "Byg" i [systemkataloget](systemkatalog.md).
