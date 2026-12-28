@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DPS-simulator</title>
+<meta name="claude:search" content="Interaktiv simulator af DPS, en opdigtet dansk public service-broadcaster med tv, radio, web og apps. Klik rundt i 17 simulerede it-systemer, følg hændelser mellem dem, prøv forløb som nedbrud og varsling, og læs universets wiki og it-arkitektur. Rødgrødsrødt kontrolrum med en væg af tegnede kanaler.">
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+<header id="top">
+  <button type="button" class="menuknap" data-do="menu" aria-label="Vis eller skjul menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4"/></svg></button>
+  <a class="logo" href="#overblik" aria-label="DPS, til overblik">DPS</a>
+  <div id="ur"></div>
+  <div id="fart" role="group" aria-label="Simuleret tid"><button type="button" data-do="fart" data-v="0">Pause</button><button type="button" data-do="fart" data-v="1" title="Ét minut pr. sekund">1×</button><button type="button" data-do="fart" data-v="10" title="Ti minutter pr. sekund">10×</button></div>
+  <label class="rolle" for="rolle"><span>Du er</span><select id="rolle"></select></label>
+</header>
+<nav id="menu" aria-label="Systemer"></nav>
+<div id="side"><div id="scen" hidden></div><main id="main" tabindex="-1"></main></div>
+<div id="besked" class="besked" role="status" aria-live="polite"></div>
+<script src="js/data.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/systemer/redaktion.js"></script>
+<script src="js/systemer/plan-og-medier.js"></script>
+<script src="js/systemer/udsendelse-og-publikum.js"></script>
+<script src="js/systemer/drift-og-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

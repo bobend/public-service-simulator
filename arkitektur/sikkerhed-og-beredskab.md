@@ -1,0 +1,57 @@
+# Sikkerhed og beredskab
+
+Tre ting skal beskyttes særligt: sendefladen, kilderne og borgernes tillid.
+
+## Zoner
+
+| Zone | Indhold | Adgang |
+|---|---|---|
+| **Sendezone** | Masten, Sirenen, studier | Kun fra betroede arbejdspladser. Ingen direkte vej til internettet |
+| **Kildezone** | Anonyme tip og følsomt materiale | Navngivne personer. Egne nøgler, som drift ikke har |
+| **Arbejdszone** | Redaktion, planlægning, økonomi | Ét login med stærk godkendelse og kendt enhed |
+| **Publikumszone** | Web, apps, login | Åben udadtil, adskilt indadtil |
+| **Hylde 37** | Fremtidsarkivet | Ingen |
+
+Adgang afhænger af person, rolle, enhed og situation, ikke af hvilket netværk man sidder på. Adgang med udvidede rettigheder er tidsbegrænset og logges.
+
+## Rammer
+
+Arkitekturen er tegnet efter kravene i NIS2 og GDPR og efter ISO 27001 som ledelsessystem. Om DPS formelt er omfattet af alle krav, er en juridisk vurdering, som ikke er foretaget i universet.
+
+## Trusler, vi tegner efter
+
+| Trussel | Svar |
+|---|---|
+| Overtagelse af sendefladen | Adskilt sendezone, to-personers frigivelse, signerede ændringer |
+| Løsepengevirus | Kopier, der ikke kan ændres, og øvet genopretning |
+| Falsk indhold i DPS' navn | Oprindelsesmærkning og offentlig verificering |
+| Kompromitteret leverandør | Mindst mulig adgang, overvågning og exitplan |
+| Overbelastning ved store nyheder | Automatisk skalering og en let nødforside |
+| Nisse med adgang til alt | Accepteret risiko. Se Nisseforliget, § 4 |
+
+## Varsling med Sirenen
+
+```mermaid
+sequenceDiagram
+  participant My as Myndighed
+  participant A as Vagthavende
+  participant B as Anden godkender
+  participant S as Sirenen
+  participant M as Masten og Forsiden
+  My->>A: Anmoder om meddelelse
+  A->>S: Opretter tekst og område
+  B->>S: Kontrollerer og frigiver
+  S->>M: Afbryder kanaler og viser banner
+  Note over S,M: Mål: under 1 minut fra frigivelse
+  My->>A: Faren er drevet over
+  A->>S: Afblæser
+```
+
+Sirenen har egen strøm, egne linjer og ingen afhængighed af Rørposten. Myndigheden har ansvar for indholdet. DPS har ansvar for, at det når frem.
+
+## Øvelser
+
+- **Hver måned:** Gendannelse af et tilfældigt klasse A-system.
+- **Hvert kvartal:** En dag uden Rørposten.
+- **Maj og november:** Fuld prøve af Sirenen, varslet på forhånd.
+- **Hvert femte år:** Øvelse Holger. Deltagerne må ikke bruge ordet "vækkeur".
