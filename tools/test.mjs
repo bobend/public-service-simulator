@@ -656,3 +656,41 @@ describe('Ugeplan, sport og tidevandskrocket', () => {
     `);
   });
 });
+
+describe('Logoer og bevægelser', () => {
+  it('ender i hvile inden for to sekunder og har CSS til hver del', async () => {
+    const DE = await import('../data/design.mjs');
+    const { varighed, svgfil } = await import('./bevaegelse.mjs');
+    const css = readFileSync(resolve(rod, 'simulator/css/bevaegelse.css'), 'utf8');
+    const alle = [
+      ...Object.entries(DE.maerker),
+      ...Object.entries(DE.apps).map(([id, m]) => ['app-' + id, m]),
+    ];
+    for (const [id, m] of alle) {
+      assert(varighed(m.dele) <= 2000, id);
+      m.dele.forEach((x, i) => {
+        assert(css.includes(`.spil .b-${id}-${i}{`), `${id} ${i} mangler CSS`);
+        assert(
+          x.k.every(([p]) => p < 100),
+          `${id} ${i} slutter ikke i hvile`
+        );
+      });
+    }
+    const x = { navn: 'app-se', dele: DE.apps.se.dele, titel: 'DPS Se' };
+    assert(!svgfil(x).includes('<style>'));
+    assert(svgfil({ ...x, levende: true }).includes('prefers-reduced-motion'));
+  });
+
+  it('viser samme mærke stille som i den samlede form', () => {
+    const { kør } = indlaesSimulator();
+    kør(`
+      for (const [id, m] of Object.entries(DE.maerker)) {
+        const d = [...kmark(id).matchAll(/ d="([^"]+)"/g)].map(x => x[1]).join('');
+        assert(d === m.form, id);
+      }
+      for (const id of Object.keys(APPS)) assert(applogo(id).includes(DE.apps[id].bund), id);
+      for (const k of D.kanaler.filter(x => x.type !== 'lokal'))
+        for (const e of DE.elementer) assert(!/undefined/.test(airbillede(k, e.id)), k.id + e.id);
+    `);
+  });
+});

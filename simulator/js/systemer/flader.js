@@ -444,10 +444,21 @@ VIEW.flader = () => {
                     : 'pjat'
                   : 'lyt',
           p = S.push[0];
-        return `<figure><div class="tlf"><div class="sted${a === 'se' ? ' moerk' : ''}">${`<div class="w-top"><b>${navn}</b></div>${a === 'nyt' && p && S.t - p.t < 60 ? `<div class="pushb"><b>DPS Nyt</b>${esc(p.titel)}</div>` : ''}<div class="w-krop">${SIDE[s]()}</div>`}</div>${t.length ? `<div class="apptab">${t.map(([x, n]) => `<button type="button" data-do="vis" data-side="${x}"${x === s ? ' aria-current="page"' : ''}>${n}</button>`).join('')}</div>` : ''}</div><figcaption>${navn}</figcaption></figure>`;
+        return `<figure><div class="tlf"><div class="sted${a === 'se' ? ' moerk' : ''}">${`<div class="w-top">${applogo(a)}<b>${navn}</b></div>${a === 'nyt' && p && S.t - p.t < 60 ? `<div class="pushb"><b>DPS Nyt</b>${esc(p.titel)}</div>` : ''}<div class="w-krop">${SIDE[s]()}</div>`}</div>${t.length ? `<div class="apptab">${t.map(([x, n]) => `<button type="button" data-do="vis" data-side="${x}"${x === s ? ' aria-current="page"' : ''}>${n}</button>`).join('')}</div>` : ''}</div><figcaption>${applogo(a)}<span>${navn}</span>${knap('appstart', 'Åbn igen', { id: a }, 'lille')}</figcaption></figure>`;
       })
       .join('')}</div>`
   );
+};
+// Lægges direkte på skærmen, så den ikke spiller igen, når simulatoren tegner siden om
+GOER.appstart = (d, b) => {
+  const t = b.closest('figure').querySelector('.tlf');
+  t.querySelector('.appstart')?.remove();
+  t.insertAdjacentHTML(
+    'beforeend',
+    `<div class="appstart spil" style="background:${DE.apps[d.id].bund}" aria-hidden="true">${applogo(d.id)}</div>`
+  );
+  const n = t.lastElementChild;
+  setTimeout(() => n.remove(), 2400);
 };
 GOER.fuld = () => {
   document.body.classList.toggle('fuld');

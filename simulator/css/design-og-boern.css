@@ -116,6 +116,137 @@
   grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
   gap: 1.1rem;
 }
+.dlogo .knap,
+.dlogo .knap:hover {
+  color: #fff6e8;
+  background: none;
+}
+.spillere,
+.dide {
+  margin-top: 2rem;
+}
+.kmarker button {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+.kmarker small {
+  color: var(--mat);
+  font-size: 0.9rem;
+  margin-top: 0.15rem;
+}
+.kmarker small + small {
+  color: inherit;
+}
+.kmarker .kmark,
+.dlogo .logosvg {
+  overflow: visible;
+}
+.dhoved {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+.dlogo .knap {
+  margin-top: clamp(1rem, 4vw, 2.5rem);
+}
+.applogo {
+  display: block;
+  width: 3.75rem;
+  aspect-ratio: 1;
+  border-radius: 22.5%;
+}
+.applogoer .applogo {
+  width: 100%;
+  max-width: 13rem;
+  margin-bottom: 0.7rem;
+}
+.hjemskaerm {
+  background: linear-gradient(#a9dcec, #fff6e8);
+  color: #2a0d14;
+  border: 9px solid #1d1013;
+  border-radius: 36px;
+  max-width: 20rem;
+  padding: 2rem 1.2rem 5rem;
+}
+.hjemskaerm > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem 0.4rem;
+  justify-items: center;
+}
+.hjemskaerm figure {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+}
+.stoerrelser {
+  display: grid;
+  gap: 0.8rem;
+}
+.stoerrelser > div {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.stoerrelser code {
+  width: 2.2rem;
+  background: none;
+  padding: 0;
+}
+.stoerrelser .applogo {
+  width: var(--s);
+}
+/* Appen åbner: logoet fylder skærmen, spiller én gang og giver plads */
+.appstart {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  border-radius: 26px;
+  animation: appvaek 0.35s 2s both;
+}
+.appstart .applogo {
+  width: 62%;
+  border-radius: 0;
+  overflow: visible;
+}
+@keyframes appvaek {
+  to {
+    opacity: 0;
+    transform: scale(1.08);
+    visibility: hidden;
+  }
+}
+.telefoner .tlf {
+  position: relative;
+}
+.telefoner .w-top .applogo {
+  width: 1.9rem;
+  margin-right: 0.55rem;
+  border: 1px solid #fff6e855;
+}
+.telefoner figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+}
+.telefoner figcaption .applogo {
+  width: 2.4rem;
+}
 .kmarker span {
   display: grid;
   place-items: center;
@@ -161,22 +292,22 @@
     transparent 50.6%
   );
 }
-.logosvg.f1 {
+.logosvg.fejl1 {
   transform: scaleX(1.55) scaleY(0.7);
 }
-.logosvg.f2 {
+.logosvg.fejl2 {
   transform: rotate(-14deg);
 }
-.logosvg.f3 .l-d {
+.logosvg.fejl3 .l-d {
   fill: #0c8a80;
 }
-.logosvg.f3 .l-p {
+.logosvg.fejl3 .l-p {
   fill: #e0761a;
 }
-.logosvg.f3 .l-s1 {
+.logosvg.fejl3 .l-s1 {
   fill: #5a3a66;
 }
-.logosvg.f4 {
+.logosvg.fejl4 {
   filter: drop-shadow(5px 6px 3px #0007);
 }
 .dfarver {
@@ -286,54 +417,59 @@
   font-size: max(10px, 1.7cqw);
   padding: 0.1em 0.4em;
 }
+/* Kending: mærket spiller sin egen bevægelse, stort i baggrunden og lille foran */
 .lkend {
   position: absolute;
   inset: 0;
   background: var(--kf);
+  color: var(--kt);
   display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 5cqw;
+  grid-template-columns: 30cqw auto;
+  align-items: center;
+  justify-content: center;
+  gap: 6cqw;
+  overflow: hidden;
 }
-.lkend > .logosvg {
-  width: 42cqw;
-  height: auto;
+.lkbag {
+  position: absolute;
+  inset: 0;
+  color: #000;
+  opacity: 0.11;
+}
+.lkbag .kmark {
+  position: absolute;
+  width: 118cqw;
+  height: 118cqw;
+  left: -9cqw;
+  top: -31cqw;
   overflow: visible;
 }
-.lkend path {
-  animation: lind 0.75s cubic-bezier(0.2, 1.2, 0.4, 1) both;
-}
-.lkend .l-d {
-  --fx: -60px;
-}
-.lkend .l-p {
-  --fy: -90px;
-  animation-delay: 0.22s;
-}
-.lkend .l-s1 {
-  --fx: 80px;
-  animation-delay: 0.44s;
-}
-.lkend .l-s2 {
-  --fx: -80px;
-  animation-delay: 0.6s;
-}
-@keyframes lind {
-  from {
-    transform: translate(var(--fx, 0), var(--fy, 0));
-    opacity: 0;
-  }
+.lkend .lkstor {
+  width: 30cqw;
+  height: 30cqw;
+  overflow: visible;
+  position: relative;
 }
 .lkanal {
-  display: flex;
-  align-items: center;
-  gap: 1.6cqw;
-  font-size: 4.2cqw;
-  animation: lop 0.6s 1.2s both;
+  position: relative;
+  display: grid;
+  gap: 2cqw;
+  max-width: 48cqw;
 }
-.lkanal .kmark {
-  width: 5.5cqw;
-  height: 5.5cqw;
+.lkanal b {
+  font-size: 8cqw;
+  line-height: 1;
+  white-space: nowrap;
+  animation: lop 0.5s 0.9s both;
+}
+.lkanal .logosvg {
+  height: 3.6cqw;
+  width: auto;
+  justify-self: start;
+  animation: lop 0.5s 1.1s both;
+}
+.lkanal .logosvg path {
+  animation: none;
 }
 @keyframes lop {
   from {
@@ -341,6 +477,23 @@
     opacity: 0;
   }
 }
+/* Udgangen: farven samler sig i en halvcirkel og forsvinder ud ad kanten */
+.ud .lkend {
+  animation: lkud 0.9s 0.15s cubic-bezier(0.6, 0, 0.3, 1) both;
+}
+.ud .lkend * {
+  animation: none;
+}
+@keyframes lkud {
+  from {
+    clip-path: circle(150% at 0 50%);
+  }
+  to {
+    clip-path: circle(0% at 0 50%);
+  }
+}
+
+/* Overgang: tre flader skyller hen over billedet. Midt på vejen er alt dækket, og der skiftes. */
 .ltil {
   animation: lskift 1ms 0.75s both;
 }
@@ -352,36 +505,146 @@
     visibility: visible;
   }
 }
-.lfloede {
+.lskyl i {
   position: absolute;
-  top: -25%;
-  height: 150%;
-  width: 190%;
-  left: -45%;
   background: #fff6e8;
-  border-radius: 50% / 50%;
-  animation: lfl 1.5s cubic-bezier(0.6, 0, 0.4, 1) both;
+  visibility: hidden;
+  animation: lvej 1.3s 0.1s both;
 }
-@keyframes lfl {
-  from {
-    transform: translateX(-125%);
+.lskyl i:first-child {
+  background: var(--kf);
+  animation-delay: 0s;
+}
+@keyframes lvej {
+  0% {
+    transform: var(--fra);
+    visibility: visible;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
   }
-  to {
-    transform: translateX(125%);
+  46%,
+  54% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.7, 0, 0.5, 1);
+  }
+  100% {
+    transform: var(--til);
+    visibility: visible;
   }
 }
+/* Ét: et tæppe, der går op */
+.k-et .lskyl i {
+  inset: -40% -30%;
+  border-radius: 50%;
+  --fra: translateY(105%);
+  --til: translateY(-105%);
+}
+/* Nu: hurtigt fremad med rund front */
+.k-nu .lskyl i {
+  inset: -5% -45% -5% -5%;
+  border-radius: 0 50cqw 50cqw 0;
+  --fra: translateX(-110%);
+  --til: translateX(110%);
+}
+/* Lup: to sider mødes og går fra hinanden igen */
+.k-lup .lskyl i {
+  inset: -30% 50% -30% -30%;
+  border-radius: 80cqw 0 0 80cqw;
+  animation-delay: 0.1s;
+  --fra: translateX(-105%);
+  --til: translateX(-105%);
+}
+.k-lup .lskyl i:nth-child(2) {
+  inset: -30% -30% -30% 49.9%;
+  border-radius: 0 80cqw 80cqw 0;
+  --fra: translateX(105%);
+  --til: translateX(105%);
+}
+/* Pjat: et stort grin falder ned gennem billedet */
+.k-pjat .lskyl i {
+  inset: -5% -20% -70%;
+  border-radius: 0 0 70cqw 70cqw;
+  --fra: translateY(-110%);
+  --til: translateY(110%);
+}
+/* Ord: en taleboble vokser fra hjørnet og siger af i det modsatte */
+.k-ord .lskyl i {
+  inset: -160% -130% -3% 0;
+  border-radius: 50% 50% 50% 0;
+  transform-origin: 0 100%;
+  --fra: scale(0);
+  --til: translate(75%, -75%) scale(0.2);
+}
+/* Strøm: to bølger i hver sin retning */
+.k-stroem .lskyl i {
+  inset: -2% -35% 49.8%;
+  border-radius: 30cqw;
+  animation-delay: 0.1s;
+  --fra: translateX(-105%);
+  --til: translateX(105%);
+}
+.k-stroem .lskyl i:nth-child(2) {
+  inset: 49.8% -35% -2%;
+  --fra: translateX(105%);
+  --til: translateX(-105%);
+}
+/* Puls: tre søjler slår op og ned i takt */
+.k-puls .lskyl i {
+  inset: -45% 66.5% -45% -1%;
+  border-radius: 20cqw;
+  animation-delay: 0.06s;
+  --fra: translateY(105%);
+  --til: translateY(105%);
+}
+.k-puls .lskyl i:nth-child(2) {
+  inset: -45% 33% -45% 33%;
+  animation-delay: 0.1s;
+  --fra: translateY(-105%);
+  --til: translateY(-105%);
+}
+.k-puls .lskyl i:nth-child(3) {
+  inset: -45% -1% -45% 66.5%;
+  background: var(--kf);
+  animation-delay: 0.14s;
+}
+/* Klang: et anslag breder sig fra scenens kant */
+.k-klang .lskyl i {
+  left: -20%;
+  width: 140%;
+  aspect-ratio: 1;
+  top: -50cqw;
+  border-radius: 50%;
+  transform-origin: 50% 76%;
+  --fra: scale(0);
+  --til: translateY(-68%);
+}
+.lskyl i:nth-child(3) {
+  display: none;
+}
+.k-puls .lskyl i:nth-child(3) {
+  display: block;
+}
+
+/* Skilte: halvcirklen kommer først, og teksten folder sig ud af den */
 .lnavn {
   position: absolute;
   left: 6%;
   bottom: 10%;
   display: flex;
   align-items: stretch;
-  animation: lnv 0.55s 0.25s cubic-bezier(0.2, 0.9, 0.3, 1) both;
 }
-.lnavn i {
+.lnavn i,
+.llive i {
+  position: relative;
+  z-index: 1;
   width: 4.5cqw;
   background: var(--kf);
   border-radius: 9cqw 0 0 9cqw;
+  transform-origin: 100% 50%;
+  animation: lhalv 0.4s 0.15s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+.lnavn div,
+.llive div {
+  animation: lfold 0.55s 0.4s cubic-bezier(0.2, 0.9, 0.3, 1) both;
 }
 .lnavn div {
   background: #fff6e8;
@@ -390,21 +653,233 @@
   border-radius: 0 9cqw 9cqw 0;
   line-height: 1.15;
 }
-.lnavn b {
+.lnavn b,
+.lnavn span {
   display: block;
+  animation: ltone 0.35s 0.65s both;
+}
+.lnavn b {
   font-size: 4cqw;
 }
 .lnavn span {
   font-size: 2.6cqw;
+  animation-delay: 0.78s;
 }
-@keyframes lnv {
+.ud .lnavn i,
+.ud .llive i {
+  animation: lhalvud 0.25s 0.4s ease-in both;
+}
+.ud .lnavn div,
+.ud .llive div {
+  animation: lfoldud 0.4s cubic-bezier(0.7, 0, 0.8, 0.4) both;
+}
+.ud .lnavn :is(b, span) {
+  animation: none;
+}
+@keyframes lhalv {
   from {
-    clip-path: inset(0 100% 0 0 round 9cqw);
+    transform: scale(0);
+  }
+}
+@keyframes lhalvud {
+  to {
+    transform: scale(0);
+  }
+}
+@keyframes lfold {
+  from {
+    clip-path: inset(0 100% 0 0 round 0 9cqw 9cqw 0);
   }
   to {
-    clip-path: inset(0 0 0 0 round 9cqw);
+    clip-path: inset(0 0 0 0 round 0 9cqw 9cqw 0);
   }
 }
+@keyframes lfoldud {
+  from {
+    clip-path: inset(0 0 0 0 round 0 9cqw 9cqw 0);
+  }
+  to {
+    clip-path: inset(0 100% 0 0 round 0 9cqw 9cqw 0);
+  }
+}
+@keyframes ltone {
+  from {
+    opacity: 0;
+    transform: translateX(-1.5cqw);
+  }
+}
+
+/* Direkte */
+.llive {
+  position: absolute;
+  left: 6%;
+  top: 7%;
+  display: flex;
+  font-size: 2.7cqw;
+}
+.llive i {
+  width: 2.6cqw;
+  animation: lslag 1.7s 0.1s both;
+}
+.llive div {
+  background: #2a0d14;
+  padding: 0.9cqw 2.2cqw 0.9cqw 1.3cqw;
+  border-radius: 0 5cqw 5cqw 0;
+  display: flex;
+  gap: 1.3cqw;
+}
+@keyframes lslag {
+  0% {
+    transform: scale(0);
+  }
+  18%,
+  45%,
+  72% {
+    transform: none;
+  }
+  58%,
+  84% {
+    transform: scale(1.45);
+  }
+}
+
+/* Trailerslut */
+.ltrail {
+  position: absolute;
+  left: 0;
+  top: -12%;
+  bottom: -12%;
+  width: 58cqw;
+  background: var(--kf);
+  color: var(--kt);
+  border-radius: 0 50cqw 50cqw 0;
+  display: grid;
+  align-items: center;
+  padding: 0 13cqw 0 6cqw;
+  animation: ltra 0.65s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.ltrail b {
+  display: block;
+  font-size: 5.6cqw;
+  line-height: 1.05;
+  text-wrap: balance;
+  animation: lop 0.45s 0.4s both;
+}
+.ltrail span {
+  display: block;
+  font-size: 3cqw;
+  margin-top: 1.6cqw;
+  animation: lop 0.45s 0.55s both;
+}
+.ud .ltrail {
+  animation: ltraud 0.5s cubic-bezier(0.6, 0, 0.8, 0.3) both;
+}
+.ud :is(.ltrail, .lnaeste) * {
+  animation: none;
+}
+@keyframes ltra {
+  from {
+    transform: translateX(-102%);
+  }
+}
+@keyframes ltraud {
+  to {
+    transform: translateX(-102%);
+  }
+}
+
+/* Rulletekster */
+.lrul {
+  position: absolute;
+  inset: 0;
+}
+.lbil {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform: translate(5%, 9%) scale(0.5);
+  transform-origin: 0 0;
+  border-radius: 3cqw;
+  animation: lbil 0.8s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+.lbil svg {
+  width: 100%;
+  height: 100%;
+}
+@keyframes lbil {
+  from {
+    transform: none;
+    border-radius: 0;
+  }
+}
+.lrul dl {
+  position: absolute;
+  left: 60%;
+  right: 5%;
+  top: 9%;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5cqw;
+}
+.lrul dl div {
+  animation: lop 0.4s calc(0.6s + var(--i) * 0.1s) both;
+}
+.lrul dt {
+  color: inherit;
+  font-size: 2cqw;
+  opacity: 0.85;
+}
+.lrul dd {
+  margin: 0;
+  font-size: 3cqw;
+  font-weight: 650;
+  line-height: 1.15;
+}
+.lrul > p {
+  position: absolute;
+  left: 5%;
+  bottom: 10%;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  font-size: 2.4cqw;
+  line-height: 1.2;
+  animation: lop 0.45s 1.2s both;
+}
+.lrul p .kmark {
+  width: 7cqw;
+  height: 7cqw;
+  padding: 1.4cqw;
+  box-sizing: border-box;
+  border-radius: 1.4cqw;
+  background: var(--kf);
+  color: var(--kt);
+}
+.lrul p b {
+  display: block;
+  font-size: 3.6cqw;
+}
+.ud .lrul > :not(.lbil) {
+  animation: lvaek 0.2s both;
+}
+.ud .lbil {
+  animation: lbilud 0.7s 0.1s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+@keyframes lvaek {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes lbilud {
+  to {
+    transform: none;
+    border-radius: 0;
+  }
+}
+
+/* Om lidt */
 .lnaeste {
   position: absolute;
   inset: 0 0 0 auto;
@@ -420,6 +895,14 @@
 }
 @keyframes lnae {
   from {
+    transform: translateX(100%);
+  }
+}
+.ud .lnaeste {
+  animation: lnaeud 0.5s cubic-bezier(0.6, 0, 0.8, 0.3) both;
+}
+@keyframes lnaeud {
+  to {
     transform: translateX(100%);
   }
 }

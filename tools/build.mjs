@@ -1,6 +1,7 @@
 // Bygger oversigter i wiki/arkitektur og simulatorens datafil, og kontrollerer universet.
 // Brug: node tools/build.mjs            (skriver filer)
 //       node tools/build.mjs --check    (fejler, hvis filerne ikke er opdaterede)
+import { css, svgfil, varighed } from './bevaegelse.mjs';
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -418,16 +419,16 @@ blok(
   'wiki/designmanual.md',
   'maerker',
   tabel(
-    ['Mærke', 'Idé'],
-    Object.values(DE.maerker).map(m => [`**${m.navn}**`, m.ide])
+    ['Mærke', 'Idé', 'Bevægelse'],
+    Object.values(DE.maerker).map(m => [`**${m.navn}**`, m.ide, m.bevaeger])
   )
 );
 blok(
   'wiki/designmanual.md',
   'elementer',
   tabel(
-    ['Element', 'Hvad sker der?', 'Varighed', 'Regel'],
-    DE.elementer.map(e => [`**${e.navn}**`, e.om, e.tid, e.regel])
+    ['Element', 'Ind', 'Ud', 'Varighed', 'Regel'],
+    DE.elementer.map(e => [`**${e.navn}**`, e.om, e.ud || 'Klippes', e.tid, e.regel])
   )
 );
 blok('wiki/designmanual.md', 'regler', DE.regler.map(r => `- **${r[0]}:** ${r[1]}`).join('\n'));
@@ -461,15 +462,61 @@ skriv(
   svg(`0 0 ${DE.logo.bredde} ${DE.logo.hoejde}`, '#8e1230', hel)
 );
 skriv('design/logo/dps-floede.svg', svg(`0 0 ${DE.logo.bredde} ${DE.logo.hoejde}`, '#fff6e8', hel));
+const kanalfarve = id =>
+  id === 'halvstor' ? '#3d2a78' : V.kanaler.find(k => k.id === id)?.farve || '#8e1230';
+for (const [id, m] of Object.entries(DE.maerker))
+  skriv(`design/logo/maerke-${id}.svg`, svg('0 0 120 120', kanalfarve(id), m.form));
+
+// Bevægelser: én kilde til CSS i simulatoren og til filer, der kan bruges andre steder
+const logodele = DE.logo.dele.map(([, d], i) => ({ d, ...DE.logo.bevaegelse[i] })),
+  former = [
+    ['logo', 'DPS', logodele],
+    ...Object.entries(DE.maerker).map(([id, m]) => [id, m.navn, m.dele]),
+    ...Object.entries(DE.apps).map(([id, m]) => ['app-' + id, m.navn, m.dele]),
+  ];
+for (const [id, navn, dele] of former)
+  krav(varighed(dele) <= 2000, `${navn} (${id}): bevægelsen varer mere end to sekunder`);
+skriv(
+  'simulator/css/bevaegelse.css',
+  '/* Genereret af tools/build.mjs. Ret bevægelserne i data/design.mjs i stedet. */\n' +
+    former.map(([id, , dele]) => css(id, dele)).join('\n') +
+    '\n'
+);
+for (const m of ['design/animation', 'design/app']) mkdirSync(join(rod, m), { recursive: true });
+skriv(
+  'design/animation/dps-logo.svg',
+  svgfil({
+    navn: 'logo',
+    dele: logodele,
+    b: DE.logo.bredde,
+    h: DE.logo.hoejde,
+    farve: '#8e1230',
+    titel: 'DPS',
+    levende: true,
+  })
+);
 for (const [id, m] of Object.entries(DE.maerker))
   skriv(
-    `design/logo/maerke-${id}.svg`,
-    svg(
-      '0 0 120 120',
-      id === 'halvstor' ? '#3d2a78' : V.kanaler.find(k => k.id === id)?.farve || '#8e1230',
-      m.form
-    )
+    `design/animation/maerke-${id}.svg`,
+    svgfil({ navn: id, dele: m.dele, farve: kanalfarve(id), titel: m.navn, levende: true })
   );
+for (const [id, m] of Object.entries(DE.apps)) {
+  krav(
+    V.flader.some(f => f.id === (id === 'web' ? 'web' : 'app-' + id)),
+    `Applogo uden flade: ${id}`
+  );
+  const x = { navn: 'app-' + id, dele: m.dele, bund: m.bund, titel: m.navn };
+  skriv(`design/app/${id}.svg`, svgfil(x));
+  skriv(`design/animation/app-${id}.svg`, svgfil({ ...x, levende: true }));
+}
+blok(
+  'wiki/designmanual.md',
+  'apps',
+  tabel(
+    ['App', 'Idé', 'Når appen åbner'],
+    Object.values(DE.apps).map(m => [`**${m.navn}**`, m.ide, m.bevaeger])
+  )
+);
 
 blok(
   'arkitektur/tilgaengelighed.md',

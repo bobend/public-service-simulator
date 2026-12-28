@@ -90,7 +90,7 @@ if (del !== 'forloeb') {
     ['bisidderen', 'bis', ['raa', 'proces', 'regler']],
     ['noegleskabet', 'nskab', ['ress']],
     ['organisation', 'org', ['stoerrelse', 'forloeb', 'ejer']],
-    ['design', 'dman', ['air', 'farver', 'regler']],
+    ['design', 'dman', ['apps', 'air', 'farver', 'regler']],
     ['flader', 'enhed', ['some', 'app']],
   ];
   const tjekSide = async n => {
@@ -529,7 +529,28 @@ if (del !== 'sider') {
       await klik('airvis', `[data-v=${e}]`);
       await p.waitForTimeout(60);
       if (billeder) await p.locator('.luft').screenshot({ path: `${billeder}/air-${e}.png` });
+      if (await p.locator('[data-do=airud]').count()) {
+        await klik('airud');
+        krav((await p.locator('.luft.ud').count()) === 1, 'Udgangen spiller: ' + e);
+      }
     }
+    await klik('airskift');
+    await klik('airstop');
+    krav((await p.locator('[data-do=airskift]').count()) === 1, 'Programskiftet kan stoppes');
+    await klik('fane', '[data-navn=dman][data-v=apps]');
+    await klik('levende', '[data-id=se]');
+    krav(
+      await p.evaluate(() => document.querySelector('[data-id=se] path').getAnimations().length),
+      'Applogoet bevæger sig, når man trykker'
+    );
+    await p.emulateMedia({ reducedMotion: 'reduce' });
+    krav(
+      await p.evaluate(
+        () => !document.getAnimations().some(a => a.effect.target.closest('.spillere'))
+      ),
+      'Ingen bevægelse, når den er slået fra på enheden'
+    );
+    await p.emulateMedia({ reducedMotion: 'no-preference' });
     await gaa('flader');
     for (const id of await p.evaluate(() => BO.figurer.map(f => f.id))) {
       await klik('pjbesoeg', `[data-id=${id}]`);
