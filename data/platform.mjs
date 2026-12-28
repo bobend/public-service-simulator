@@ -11,7 +11,7 @@ export const tjenester = [
 ];
 // Klar fra begyndelsen. Undertekster styres af programmet selv, og oplæsning er kun relevant ved tale på et andet sprog.
 export const harSyn = ['toldboden', 'mosen', 'vaadvinter'];
-export const harTegn = ['syvpaastribe', 'forliget'];
+export const harTegn = ['kvartoverseks', 'syvpaastribe', 'forliget'];
 export const fremmedTale = ['thistlewood', 'fjeldpolitiet', 'gartenhaus', 'fyr', 'syvpaastribe'];
 // Uddrag til afspilleren. sagt: det, man hører. tekst: underteksten. syn: synstolkning, der ligger i pausen før replikken.
 export const uddrag = {

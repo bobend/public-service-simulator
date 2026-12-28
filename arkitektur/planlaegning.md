@@ -21,7 +21,7 @@ Hvert program har én model. Den kan ændres pr. afsnit, men er sat på forhånd
 |---|---|---|
 | **Digital først** | Ligger i DPS Se syv dage før premieren på tv. | Slusen, Saltvand, The Lighthouse Accountants |
 | **Samtidig** | Kan ses on demand fra det øjeblik, udsendelsen begynder. | Kartoffeldysten, Hvad koster en færge?, Under hammeren i Hobro |
-| **Afledt af flow** | Udsendelsen optages, klippes efter mærkerne og lægges ud få minutter efter. | Kvart i Syv, Morgenvagten, DPS Nyt kort |
+| **Afledt af flow** | Udsendelsen optages, klippes efter mærkerne og lægges ud få minutter efter. | Kvart i Syv, Kvart over Seks, Morgenvagten |
 | **Altid tilgængelig** | Ligger i kataloget uafhængigt af tv-planen. | Haveskuret, Toldboden, Den våde vinter 1658 |
 | **Kun flow** | Vises kun på kanalen. Bruges, når rettighederne ikke dækker streaming. | Døgnet rundt, Fjeldpolitiet, Natkartoflen |
 <!-- /GENERERET -->

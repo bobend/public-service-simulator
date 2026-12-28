@@ -25,7 +25,7 @@ flowchart LR
 |---|---|
 | **Drama** | Udvikler egne serier. Mindst én scene pr. sæson skal foregå i dagslys. |
 | **Underholdning** | Store fredagsprogrammer, quiz og dyster. |
-| **Børn og unge** | DPS Pjat, app og skoleindhold. |
+| **Børn og unge** | DPS Pjat, øen med figurerne, nyheder på Halvstor og skoleindhold. |
 | **Fakta og kultur** | Dokumentar, historie, videnskab og kunst. |
 | **Indkøb og koproduktion** | Køber serier og film og forhandler med udenlandske partnere. |
 

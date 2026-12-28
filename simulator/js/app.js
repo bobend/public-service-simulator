@@ -7,6 +7,8 @@ const SCENARIER = [
   { id: 'raa', titel: 'Fra råbånd til citat', om: 'Søg i tale og billeder, ret det, maskinen hørte forkert, og send citatet til Pulten.', ui: { bis: 'raa', bklip: 'faergen', bq: '' }, trin: [['analyseret', 'Find det usikre sted i udskriften, og ret det', 'bisidderen'], ['analyse.klar.v1', 'Send et citat til Pulten', 'bisidderen']] },
   { id: 'sort', titel: 'Sort skærm', om: 'Bryd sendekæden, tag en nødsendeplan i brug, og få kanalerne i luften igen.', ui: { mast: 'kaede', npl: 'n4' }, trin: [['kaedebrud', 'Skift til vagthavende, og afbryd begge ben i samme led', 'masten'], ['kaedehel', 'Genopret kæden', 'masten'], ['noedplan.aktiveret.v1', 'Tag en nødsendeplan i brug', 'masten'], ['noedplan.afsluttet.v1', 'Følg trinene, og vend tilbage til normal', 'masten']] },
   { id: 'bavn', titel: 'Når alt andet er væk', om: 'Prøv LoRa-nettet uden fiber, mobilnet og strøm, og se, hvor mange der stadig nås.', ui: { bavnf: 'net' }, trin: [['bavnproeve', 'Skift til vagthavende, og send en prøve', 'bavnen'], ['bavnfejl', 'Slå en fejl til, og send en prøve til', 'bavnen']] },
+  { id: 'boern', titel: 'Samme nyhed til børn', om: 'Lav en børneudgave af en historie, og se den på Halvstor en halv time før de voksnes nyheder.', ui: { pulten: 'deling', delt: 'h3', enhed: 'web', side: 'halvstor' }, trin: [['udgave', 'Lav en børneudgave i Pulten', 'pulten'], ['udgivet:boern', 'Skift til redaktionschef, og udgiv børneudgaven', 'pulten'], ['halvstor', 'Åbn historien på Halvstor', 'flader']] },
+  { id: 'air', titel: 'Giv DPS et ansigt', om: 'Se logo, kanalmærker og on air-grafik i bevægelse, og hils på figurerne på øen Pjat.', ui: { dman: 'air', enhed: 'web', side: 'pjat', pjfig: '' }, trin: [['air:navneskilt', 'Afspil et navneskilt under "On air"', 'design'], ['pjat', 'Hils på en figur på øen Pjat', 'flader']] },
   { id: 'lab', titel: 'Prøv en anden arkitektur', om: 'Skift ét arkitekturvalg, og mål, hvad det gør ved aftenen.', trin: [['valgt', 'Vælg noget andet end målarkitekturen', 'laboratorium'], ['koert', 'Kør aftenen igennem', 'laboratorium']] },
   { id: 'tip', titel: 'Fra tip til forside', om: 'Følg en historie gennem kildekontrol, skrivning, godkendelse og udgivelse.', trin: [['tip.verificeret.v1', 'Kontrollér et tip, og opret et udkast', 'kilden'], ['tilGodk', 'Skriv brødtekst, og send til godkendelse', 'pulten'], ['historie.godkendt.v1', 'Skift rolle til redaktionschef, og godkend', 'pulten'], ['historie.udgivet.v1', 'Udgiv historien på web og apps', 'forsiden']] },
   { id: 'udloebet', titel: 'Den udløbne serie', om: 'Das Gartenhaus er på planen i aften, men kontrakten er udløbet.', trin: [['rettighed.aendret.v1', 'Forlæng kontrakten på Das Gartenhaus', 'hjemmel'], ['koebt', 'Køb nye visninger til programmet', 'hjemmel'], ['faktura.godkendt.v1', 'Godkend fakturaen', 'husholdningen']] },
@@ -20,7 +22,7 @@ GOER.scenarie = d => { S.scenarie = { id: d.id, fra: S.nr }; const s = SCENARIER
 GOER.slutScenarie = () => { S.scenarie = null; };
 const koebVisnFoer = GOER.koebVisn; GOER.koebVisn = d => { koebVisnFoer(d); markér('koebt'); };
 
-const rute = () => { const h = location.hash.slice(1); return SYS[h] || DOK[h] || ['systemkort', 'flader', 'wiki', 'arkitektur', 'organisation', 'laboratorium'].includes(h) ? h : 'overblik'; };
+const rute = () => { const h = location.hash.slice(1); return SYS[h] || DOK[h] || ['systemkort', 'flader', 'wiki', 'arkitektur', 'organisation', 'laboratorium', 'design'].includes(h) ? h : 'overblik'; };
 const nede = id => S.nede[id] !== undefined && (besked(`${SYS[id].navn} er nede. Genopret systemet i Vagttårnet.`, 'fejl'), true);
 function maa(roller, hvad) {
   if (nede('portvagten')) return false;
@@ -54,7 +56,7 @@ function dokSide(f) { const m = f.split('/')[0], l = Object.keys(D.docs).filter(
 
 function tegnMenu() {
   const r = rute(), a = (id, n, x = '') => `<a href="#${id}"${r === id || (id === 'wiki' && r.startsWith('d-wiki')) || (id === 'arkitektur' && r.startsWith('d-arkitektur')) ? ' aria-current="page"' : ''}>${esc(n)}${x}</a>`;
-  document.getElementById('menu').innerHTML = `<div>${a('overblik', 'Overblik')}${a('wiki', 'Wiki')}${a('arkitektur', 'Arkitektur')}${a('organisation', 'Organisation')}${a('systemkort', 'Systemkort')}${a('laboratorium', 'Laboratoriet', afviger().length ? '<i class="prik gul" title="Afviger fra målarkitekturen"></i>' : '')}${a('flader', 'Web og apps')}</div>${D.domaener.map(d => `<div><h2>${esc(d.navn)}</h2>${D.systemer.filter(s => s.dom === d.id).map(s => a(s.id, s.navn, S.nede[s.id] !== undefined ? '<i class="prik" title="Nede"></i>' : s.sim ? '' : '<small>beskrevet</small>')).join('')}</div>`).join('')}<div>${knap('nulstil', S.ui.sikker ? 'Klik igen for at nulstille' : 'Begynd forfra', {}, 'stille')}</div>`;
+  document.getElementById('menu').innerHTML = `<div>${a('overblik', 'Overblik')}${a('wiki', 'Wiki')}${a('arkitektur', 'Arkitektur')}${a('organisation', 'Organisation')}${a('systemkort', 'Systemkort')}${a('laboratorium', 'Laboratoriet', afviger().length ? '<i class="prik gul" title="Afviger fra målarkitekturen"></i>' : '')}${a('flader', 'Web og apps')}${a('design', 'Designmanual')}</div>${D.domaener.map(d => `<div><h2>${esc(d.navn)}</h2>${D.systemer.filter(s => s.dom === d.id).map(s => a(s.id, s.navn, S.nede[s.id] !== undefined ? '<i class="prik" title="Nede"></i>' : s.sim ? '' : '<small>beskrevet</small>')).join('')}</div>`).join('')}<div>${knap('nulstil', S.ui.sikker ? 'Klik igen for at nulstille' : 'Begynd forfra', {}, 'stille')}</div>`;
 }
 function tegnTop() {
   const d = dato();
@@ -66,7 +68,7 @@ function tegnTop() {
   el.hidden = !st;
   const lv = afviger(), le = document.getElementById('labnote'); le.hidden = !lv.length || rute() === 'laboratorium'; le.innerHTML = lv.length ? `<span>Du prøver: ${esc(lv.map(a => valgnavn(S.valg, a.id)).join(', '))}</span><a href="#laboratorium">Åbn Laboratoriet</a>` : '';
 }
-const SIDEHOVED = { systemkort: ['Systemkort', `De ${D.systemer.length} systemer i otte domæner. De fleste taler sammen gennem Rørposten.`], flader: ['Web og apps', 'Sådan møder borgerne DPS lige nu.'], organisation: ['Organisation', 'Hvem gør hvad, hvor store er de, og hvem ejer systemerne?'], laboratorium: ['Laboratoriet', 'Skift arkitekturvalg, og se, hvad de gør ved en almindelig torsdag.'] };
+const SIDEHOVED = { design: ['Designmanual', 'Logo, kanalmærker, farver og det, seerne møder mellem programmerne.'], systemkort: ['Systemkort', `De ${D.systemer.length} systemer i otte domæner. De fleste taler sammen gennem Rørposten.`], flader: ['Web og apps', 'Sådan møder borgerne DPS lige nu.'], organisation: ['Organisation', 'Hvem gør hvad, hvor store er de, og hvem ejer systemerne?'], laboratorium: ['Laboratoriet', 'Skift arkitekturvalg, og se, hvad de gør ved en almindelig torsdag.'] };
 let sidst = '', sidstHtml = '', sidstFane = '';
 function tegn(tving) {
   const r = rute(), m = document.getElementById('main'), s = SYS[r], dokf = DOK[r];
@@ -86,7 +88,7 @@ function tegn(tving) {
     if (!ny) ruller(m).forEach((e, i) => { if (indre[i]?.[2] === vindueId(e) && !e.dataset.rul) [e.scrollLeft, e.scrollTop] = indre[i]; });
     if (r === 'maaleren') tegnGraf();
     if (m.querySelector('.mermaid')) diagrammer();
-    if (ny) { document.title = (s?.navn || (dokf ? dokTitel(dokf) : { wiki: 'Wiki', arkitektur: 'Arkitektur', systemkort: 'Systemkort', flader: 'Web og apps', organisation: 'Organisation', laboratorium: 'Laboratoriet' }[r]) || 'Overblik') + ' – DPS-simulator'; }
+    if (ny) { document.title = (s?.navn || (dokf ? dokTitel(dokf) : { wiki: 'Wiki', arkitektur: 'Arkitektur', systemkort: 'Systemkort', flader: 'Web og apps', organisation: 'Organisation', laboratorium: 'Laboratoriet', design: 'Designmanual' }[r]) || 'Overblik') + ' – DPS-simulator'; }
   }
   if (r !== sidst) { const n = document.getElementById('menu'), a = n.querySelector('[aria-current]'); if (a && n.scrollHeight > n.clientHeight) { const y = a.getBoundingClientRect().top - n.getBoundingClientRect().top; if (y < 40 || y > n.clientHeight - 80) n.scrollTop += y - n.clientHeight / 2; } }
   // En valgt fane, der ligger uden for skærmen, rulles frem, men kun når valget er nyt

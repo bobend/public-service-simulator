@@ -2,7 +2,7 @@
 
 DPS begynder forfra. Efter [Grønmarksbeslutningen](../wiki/historie.md#grønmarksbeslutningen) i 2024 er al it bygget på bar mark, og kun arkivet, kontrakterne og kartoflen er taget med. Beskrivelsen bruges til at afprøve arkitekturidéer. Dette er målarkitekturen: hvad systemerne gør, hvem der ejer dem, og hvordan de arbejder sammen.
 
-**Status:** tredje udkast. Systemnavnene er fiktive. Standarder og arkitekturmønstre er virkelige, men dimensionering, priser og valg er antagelser, der skal udfordres.
+**Status:** fjerde udkast. Systemnavnene er fiktive. Standarder og arkitekturmønstre er virkelige, men dimensionering, priser og valg er antagelser, der skal udfordres.
 
 ## Arkitekturen på ét minut
 
@@ -58,6 +58,7 @@ I simulatoren findes kortet i en klikbar udgave under **Systemkort**.
 | [Live og events](live-og-events.md) | Hvordan blandes live og forproduceret, og hvordan planlægges events? |
 | [Tilgængelighed](tilgaengelighed.md) | Hvordan virker undertekster, synstolkning, tegnsprog og oplæsning? |
 | [Sendekæde og CDN](sendekaede.md) | Hvordan virker live-afvikling, continuity og medie-CDN? |
+| [Børn og digitale flader](boern.md) | Hvilke særlige krav gælder for DPS Pjat og Halvstor? |
 | [Transkoderplatformen](transkodning.md) | Hvordan bliver én fil til mange udgaver? |
 | [Medieanalyse](medieanalyse.md) | Hvordan bruges transkription og multimodal analyse? |
 | [Nødsendeplaner](noedsendeplaner.md) | Hvad sender vi, når det normale ikke virker? |

@@ -1,6 +1,6 @@
 // Motoren: tilstand, simuleret tid, hændelser på Rørposten og regler på tværs af systemer.
 const D = window.DPS;
-const DAG = 1440, START_SENDEDAG = 360, SLUT = 1800, NOEGLE = 'dps-simulator-v3', U = D.u, PF = D.pf;
+const DAG = 1440, START_SENDEDAG = 360, SLUT = 1800, NOEGLE = 'dps-simulator-v3', U = D.u, PF = D.pf, DE = D.de, BO = D.bo;
 const byId = l => Object.fromEntries(l.map(x => [x.id, x]));
 const SYS = byId(D.systemer), KAN = byId(D.kanaler), REG = byId(D.regioner), PROG = byId(D.programmer), ROL = byId(D.roller), DIR = byId(D.direktorater), DOM = byId(D.domaener), TYPE = Object.fromEntries(D.haendelser.map(h => [h.type, h]));
 const kopi = x => JSON.parse(JSON.stringify(x));
@@ -168,7 +168,7 @@ function kerne(h) {
   if (U.kerner[h.id]) return U.kerner[h.id];
   const r = REG[h.region];
   return { vinkel: h.manchet, fakta: [['sted', 'Sted', r.navn], ['kilder', 'Kilder', 'to']], materiale: [{ id: 'a', type: 'video', navn: 'Optagelse fra ' + r.by, ejer: 'DPS ' + r.navn, ret: ['tv', 'radio', 'web', 'some'] }, { id: 'b', type: 'foto', navn: 'Bureaufoto fra stedet', ejer: 'Bureaufoto', ret: ['tv', 'web'] }, { id: 'c', type: 'foto', navn: 'Eget foto', ejer: 'DPS', ret: ['tv', 'radio', 'web', 'some'] }],
-    tekst: { web: h.manchet, push: h.titel, tv: 'SPEAK: ' + h.manchet, radio: 'VÆRT: Vi skal til {sted}. ' + h.manchet, kort: 'TEKST PÅ BILLEDET: ' + h.titel, billeder: 'KORT 1: ' + h.titel + '. KORT 2: {sted}. KORT 3: Bekræftet af {kilder} kilder.' }, rettelse: ['kilder', 'tre'] };
+    tekst: { web: h.manchet, push: h.titel, tv: 'SPEAK: ' + h.manchet, radio: 'VÆRT: Vi skal til {sted}. ' + h.manchet, kort: 'TEKST PÅ BILLEDET: ' + h.titel, billeder: 'KORT 1: ' + h.titel + '. KORT 2: {sted}. KORT 3: Bekræftet af {kilder} kilder.', boern: 'HVAD: ' + h.manchet + ' HVORFOR: Det sker i {sted}, og {kilder} kilder har fortalt om det. DIG: Er der noget, du ikke forstår, så spørg redaktionen.' }, rettelse: ['kilder', 'tre'] };
 }
 const deling = hid => S.deling[hid] ??= { v: 1, fakta: Object.fromEntries(kerne(historie(hid)).fakta.map(([k, , v]) => [k, v])), udg: {}, rettelser: [] };
 const udfyld = (t, f) => t.replace(/\{(\w+)\}/g, (_, k) => f[k] ?? '');
@@ -203,6 +203,10 @@ function retKerne(hid, felt, vaerdi) {
 const foelgKerne = system => d => { const x = S.deling[d.historie]; if (!x) return; for (const [type, u] of Object.entries(x.udg)) if (UTYPE[type].system === system && foraeldet(d.historie, type)) { if (UTYPE[type].auto) Object.assign(u, { fakta: { ...x.fakta }, v: x.v, rettet: S.t }); else if (u.status !== 'klar') u.status = 'trukket'; } };
 for (const s of ['forsiden', 'opslaget', 'masten']) paa('kerne.rettet.v1', s, foelgKerne(s));
 paa('opslag.udgivet.v1', 'postkassen', d => { const h = historie(d.historie); nyKlage({ emne: `Kommentar til "${h.titel}"`, fra: 'Følger på sociale medier', type: 'Spørgsmål', tekst: 'Findes den også som noget, man kan læse?', til: 'publikum' }); });
+
+// Børnenyheder: udgaver fra kernen først, derefter de faste. Et udsnit pr. historie.
+const boerneudgave = hid => { const [, hvad, hvorfor, dig] = udgTekst(hid, 'boern').match(/HVAD: (.*) HVORFOR: (.*) DIG: (.*)/); return { historie: hid, titel: historie(hid).titel, hvad, hvorfor, dig, kerne: true }; };
+const boernenyt = () => [...Object.keys(S.deling).filter(h => S.deling[h].udg.boern?.status === 'udgivet').map(boerneudgave), ...BO.nyt.filter(n => S.deling[n.historie]?.udg.boern?.status !== 'udgivet')];
 
 // --- Flow og on demand -------------------------------------------------------------------------
 const x0 = (plan, i) => plan[i].s;
@@ -342,7 +346,7 @@ function minut() {
   if (S.nede.masten === undefined) for (const k of D.kanaler) {
     const plan = S.mastPlan[k.id], i = plan.findIndex(x => x.s === m);
     if (i < 0) continue;
-    if (i > 0 && k.type !== 'lokal' && S.reserveAuto[k.id] === undefined && !S.reserve[k.id]) { const f = plan[i - 1]; udsend('udsendelse.sluttet.v1', { kanal: k.id, program: f.id, start: f.s, slut: x0(plan, i), indslag: f.id === 'kvart' ? S.koereplan.filter(y => !y.fast).map(y => ({ historie: y.h, titel: y.h ? S.historier.find(h => h.id === y.h)?.titel : y.navn, sek: y.sek })) : [] }, `${PROG[f.id].titel} er slut på ${k.navn}`); }
+    if (i > 0 && k.type !== 'lokal' && S.reserveAuto[k.id] === undefined && !S.reserve[k.id]) { const f = plan[i - 1]; udsend('udsendelse.sluttet.v1', { kanal: k.id, program: f.id, start: f.s, slut: x0(plan, i), indslag: f.id === 'kvart' ? S.koereplan.filter(y => !y.fast).map(y => ({ historie: y.h, titel: y.h ? S.historier.find(h => h.id === y.h)?.titel : y.navn, sek: y.sek })) : f.id === 'kvartoverseks' ? boernenyt().slice(0, 3).map(n => ({ historie: '', titel: n.titel, sek: 110 })) : [] }, `${PROG[f.id].titel} er slut på ${k.navn}`); }
     delete S.reserveAuto[k.id];
     if (k.type === 'lokal') continue;
     const x = plan[i], p = program(x.id), stop = tjek(x.id, x.s, slutTid(plan, i) - x.s, k.id).find(y => /Rettighed|visninger|kontrol/.test(y.t));

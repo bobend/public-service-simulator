@@ -8,7 +8,7 @@ DPS sender på tv, radio, web og apps. Indhold planlægges samlet, så et progra
 | DPS Ét | Tv | Den brede hovedkanal |
 | DPS Nu | Tv | Nyheder og debat hele døgnet |
 | DPS Lup | Tv | Dokumentar, kultur og fordybelse |
-| DPS Pjat | Tv | Børn fra 3 til 10 år |
+| DPS Pjat | Tv | Børn fra 3 til 12 år |
 | DPS Ord | Radio, landsdækkende | Tale, nyheder og samtale |
 | DPS Strøm | Radio, landsdækkende | Musik og aktualitet for de mange |
 | DPS Puls | Radio, landsdækkende | Ny musik og unge stemmer |
@@ -31,7 +31,7 @@ DPS sender på tv, radio, web og apps. Indhold planlægges samlet, så et progra
 | DPS Nyt | Nyhedsapp med push og regionalt udsnit |
 | DPS Se | Streaming af tv, direkte og on demand |
 | DPS Lyt | Radio, podcast og koncerter |
-| DPS Pjat | Børneapp uden login, reklamer og uendelig scroll |
+| DPS Pjat | Børneapp med øen Pjat og Halvstor. Uden login, reklamer og uendelig scroll |
 <!-- /GENERERET -->
 
 ## Faste holdepunkter
@@ -41,6 +41,8 @@ DPS sender på tv, radio, web og apps. Indhold planlægges samlet, så et progra
 | 06.00 | Morgenvagten | DPS Ét og DPS Nu |
 | 11.45, 17.45 og 23.45 | Farvandsudsigten | DPS Ord |
 | 18.00 | Syv på stribe med nyt fra alle regioner | DPS Ét |
+| 18.00 | Øen Pjat | DPS Pjat |
+| 18.15 | Kvart over Seks, nyheder til større børn | DPS Pjat |
 | 18.45 | Kvart i Syv | DPS Ét og DPS Nu |
 | Torsdag 19.20 | Vejrforliget | DPS Ét |
 | 20.00 | DPS Pjat går i seng | DPS Pjat |

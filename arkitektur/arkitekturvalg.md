@@ -45,14 +45,14 @@ Er der én plan eller to?
 
 Laboratoriet kører den samme aften igennem to gange: én gang med dine valg og én gang med målarkitekturen. Aftenen indeholder de samme problemer hver gang:
 
-1. En historie laves i seks udgaver, og en oplysning rettes bagefter.
+1. En historie laves i syv udgaver, og en oplysning rettes bagefter.
 2. Forsiden er nede i 20 minutter, mens der sker ændringer.
 3. Vejrforliget trækker ud i 15 minutter.
 4. Kvart i Syv og resten af aftenens programmer skal blive til on demand.
 
 | Måling | Hvorfor |
 |---|---|
-| Arbejdsminutter for seks udgaver | Prisen for at være på alle flader |
+| Arbejdsminutter for syv udgaver | Prisen for at være på alle flader |
 | Udgivne udgaver med forkert oplysning | Troværdighed |
 | Tabte hændelser | Robusthed |
 | Minutter, til Kvart i Syv kan ses on demand | Værdien af flow på digitale flader |
