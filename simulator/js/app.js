@@ -1,0 +1,125 @@
+// Skal, startside, dokumenter, ruter og scenarier.
+const SCENARIER = [
+  { id: 'tip', titel: 'Fra tip til forside', om: 'Følg en historie gennem kildekontrol, skrivning, godkendelse og udgivelse.', trin: [['tip.verificeret.v1', 'Kontrollér et tip, og opret et udkast', 'kilden'], ['tilGodk', 'Skriv brødtekst, og send til godkendelse', 'pulten'], ['historie.godkendt.v1', 'Skift rolle til redaktionschef, og godkend', 'pulten'], ['historie.udgivet.v1', 'Udgiv historien på web og apps', 'forsiden']] },
+  { id: 'udloebet', titel: 'Den udløbne serie', om: 'Das Gartenhaus er på planen i aften, men kontrakten er udløbet.', trin: [['rettighed.aendret.v1', 'Forlæng kontrakten på Das Gartenhaus', 'hjemmel'], ['koebt', 'Køb nye visninger til programmet', 'hjemmel'], ['faktura.godkendt.v1', 'Godkend fakturaen', 'husholdningen']] },
+  { id: 'saltvand', titel: 'Ny serie til skærmen', om: 'Saltvand er lige leveret. Den skal kontrolleres, tekstes og planlægges.', trin: [['medie.klar.v1', 'Kontrollér lyd og undertekster på Saltvand', 'vaerkstedet'], ['plan:saltvand', 'Skift rolle til kanalplanlægger, og læg Saltvand på en kanal', 'tavlen']] },
+  { id: 'nedbrud', titel: 'En dag uden Rørposten', om: 'Tag rygraden ned, arbejd videre, og se køen blive afviklet.', trin: [['nede:roerposten', 'Tag Rørposten ned', 'vagttaarnet'], ['plan.aendret.v1', 'Skift et program som kanalplanlægger. Masten kører den gamle plan', 'tavlen'], ['oppe:roerposten', 'Genopret Rørposten, og se køen forsvinde', 'vagttaarnet']] },
+  { id: 'varsel', titel: 'Varsling til hele landet', om: 'To personer skal samarbejde om at afbryde alle kanaler.', trin: [['varsel', 'Opret en meddelelse', 'sirenen'], ['beredskab.aktiveret.v1', 'Skift rolle, og frigiv den', 'sirenen'], ['beredskab.afblaest.v1', 'Se Masten, og afblæs derefter varslingen', 'sirenen']] },
+  { id: 'vejr', titel: 'Torsdag i Rigsdagen', om: 'Find 90 mandater til næste uges vejr.', trin: [['vejr.vedtaget.v1', 'Sammensæt et vejr med flertal, og registrér forliget', 'vejrhanen'], ['henvendelse.besvaret.v1', 'Skift til publikumskontakt, og besvar en henvendelse', 'postkassen']] },
+];
+const scenTrin = () => { const s = SCENARIER.find(x => x.id === S.scenarie?.id); if (!s) return null; let n = 0; while (n < s.trin.length && S.gjort[s.trin[n][0]] > S.scenarie.fra) n++; return { s, n }; };
+GOER.scenarie = d => { S.scenarie = { id: d.id, fra: S.nr }; const s = SCENARIER.find(x => x.id === d.id); if (s.id === 'udloebet') S.ui.kontrakt = 'gartenhaus'; location.hash = s.trin[0][2]; };
+GOER.slutScenarie = () => { S.scenarie = null; };
+const koebVisnFoer = GOER.koebVisn; GOER.koebVisn = d => { koebVisnFoer(d); markér('koebt'); };
+
+const rute = () => { const h = location.hash.slice(1); return SYS[h] || DOK[h] || ['systemkort', 'flader', 'wiki', 'arkitektur'].includes(h) ? h : 'overblik'; };
+const nede = id => S.nede[id] !== undefined && (besked(`${SYS[id].navn} er nede. Genopret systemet i Vagttårnet.`, 'fejl'), true);
+function maa(roller, hvad) {
+  if (nede('portvagten')) return false;
+  if (roller.includes(S.rolle)) return true;
+  besked(`${ROL[S.rolle].titel.split(',')[0]} har ikke adgang til at ${hvad}.`, 'fejl', roller[0]); return false;
+}
+let beskedTimer;
+function besked(t, slags = '', skift) {
+  const el = document.getElementById('besked');
+  el.className = 'besked vis ' + slags; el.innerHTML = `<span>${esc(t)}</span>${skift ? knap('rolle', 'Skift til ' + esc(ROL[skift].navn), { id: skift }, 'lille') : ''}`;
+  clearTimeout(beskedTimer); beskedTimer = setTimeout(() => el.classList.remove('vis'), skift ? 9000 : 5000);
+}
+GOER.rolle = d => { S.rolle = d.id; document.getElementById('besked').classList.remove('vis'); };
+GOER.fane = d => { S.ui[d.navn] = d.v; };
+GOER.aaben = d => { S.ui[d.k] = d.v; };
+FELT.ui = (d, v) => { S.ui[d.k] = v; };
+GOER.fart = d => { S.fart = +d.v; };
+GOER.menu = () => document.body.classList.toggle('menu');
+GOER.nulstil = () => { if (S.ui.sikker) { nulstil(); location.hash = 'overblik'; besked('Simulatoren er begyndt forfra.'); } else { S.ui.sikker = true; setTimeout(() => { S.ui.sikker = false; tegnMenu(); }, 4000); } };
+
+VIEW.overblik = () => {
+  const kf = konflikter().filter(x => x.tjek.some(t => t.fejl)), g = S.historier.filter(h => h.status === 'godkendelse').length, k = S.klager.filter(x => x.status === 'ny').length, f = S.fakturaer.filter(x => x.status === 'ny').length, n = Object.keys(S.nede).length, u = (S.klarTilForside || []).length;
+  const opg = [[kf.length, 'program kan ikke sendes', 'programmer kan ikke sendes', 'tavlen'], [g, 'historie venter på godkendelse', 'historier venter på godkendelse', 'pulten'], [u, 'historie er klar til udgivelse', 'historier er klar til udgivelse', 'forsiden'], [S.tip.filter(x => x.status === 'ny').length, 'tip skal kontrolleres', 'tip skal kontrolleres', 'kilden'], [k, 'borger venter på svar', 'borgere venter på svar', 'postkassen'], [f, 'faktura venter', 'fakturaer venter', 'husholdningen'], [n, 'system er nede', 'systemer er nede', 'vagttaarnet']].filter(x => x[0]);
+  return `<div class="hjem"><div class="intro"><h1>På sendefladen lige nu</h1><p>Dansk Public Service er en opdigtet broadcaster i et Danmark, hvor vejret vedtages om torsdagen. Klik på en kanal, eller vælg et system i menuen.</p></div>${vaeg()}</div>
+  <div class="to bred"><section><h2>Prøv et forløb</h2><div class="forloeb">${SCENARIER.map(s => `<button type="button" data-do="scenarie" data-id="${s.id}"><b>${esc(s.titel)}</b><span>${esc(s.om)}</span></button>`).join('')}</div></section>
+  <section><h2>Det venter på nogen</h2><ul class="opgaver">${opg.map(o => `<li><a href="#${o[3]}"><strong>${o[0]}</strong><span>${o[0] === 1 ? o[1] : o[2]}</span></a></li>`).join('')}</ul><h2>Sidste nyt fra Rørposten</h2><ul class="log">${S.log.slice(0, 6).map(h => `<li><time>${tidspunkt(h.t)}</time>${esc(h.tekst)}</li>`).join('') || '<li>Ingen hændelser endnu.</li>'}</ul></section></div>`;
+};
+VIEW.wiki = () => dokSide('wiki/README.md');
+VIEW.arkitektur = () => dokSide('arkitektur/README.md');
+function dokSide(f) { const m = f.split('/')[0], l = Object.keys(D.docs).filter(x => x.startsWith(m + '/')).sort((a, b) => (a.includes('README') ? -1 : b.includes('README') ? 1 : 0) || a.split('/').length - b.split('/').length || dokTitel(a).localeCompare(dokTitel(b), 'da')); return `<div class="dok"><nav aria-label="Sider">${l.map(x => `<a href="#${dokId(x)}"${x === f ? ' aria-current="page"' : ''}>${esc(dokTitel(x))}</a>`).join('')}</nav><article class="md">${md(D.docs[f], f)}</article></div>`; }
+
+function tegnMenu() {
+  const r = rute(), a = (id, n, x = '') => `<a href="#${id}"${r === id || (id === 'wiki' && r.startsWith('d-wiki')) || (id === 'arkitektur' && r.startsWith('d-arkitektur')) ? ' aria-current="page"' : ''}>${esc(n)}${x}</a>`;
+  document.getElementById('menu').innerHTML = `<div>${a('overblik', 'Overblik')}${a('wiki', 'Wiki')}${a('arkitektur', 'Arkitektur')}${a('systemkort', 'Systemkort')}${a('flader', 'Web og apps')}</div>${D.domaener.map(d => `<div><h2>${esc(d.navn)}</h2>${D.systemer.filter(s => s.dom === d.id).map(s => a(s.id, s.navn, S.nede[s.id] !== undefined ? '<i class="prik" title="Nede"></i>' : s.sim ? '' : '<small>beskrevet</small>')).join('')}</div>`).join('')}<div>${knap('nulstil', S.ui.sikker ? 'Klik igen for at nulstille' : 'Begynd forfra', {}, 'stille')}</div>`;
+}
+function tegnTop() {
+  const d = dato();
+  document.getElementById('ur').innerHTML = `<b>${tidspunkt(S.t)}</b><span>${['Søndag', 'Mandag', 'Tirsdag', 'Onsdag', 'Torsdag', 'Fredag', 'Lørdag'][d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}</span>`;
+  document.querySelectorAll('#fart button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.v === S.fart));
+  const r = document.getElementById('rolle'); if (document.activeElement !== r || r.value !== S.rolle) r.value = S.rolle;
+  const st = scenTrin(), el = document.getElementById('scen');
+  el.innerHTML = st ? `<b>${esc(st.s.titel)}</b>${st.n === st.s.trin.length ? '<span>Forløbet er gennemført. Se sporene i Rørposten.</span><a class="knap lille" href="#roerposten">Åbn Rørposten</a>' : `<span>Trin ${st.n + 1} af ${st.s.trin.length}: ${esc(st.s.trin[st.n][1])}</span>${rute() !== st.s.trin[st.n][2] ? `<a class="knap lille" href="#${st.s.trin[st.n][2]}">Gå til ${esc(SYS[st.s.trin[st.n][2]].navn)}</a>` : ''}`}${knap('slutScenarie', 'Afslut', {}, 'lille stille')}` : '';
+  el.hidden = !st;
+}
+let sidst = '', sidstHtml = '';
+function tegn(tving) {
+  const r = rute(), m = document.getElementById('main'), s = SYS[r], dokf = DOK[r];
+  tegnMenu(); tegnTop();
+  let h;
+  if (dokf) h = dokSide(dokf);
+  else if (s) {
+    const er = drift(s.id), hoved = `<header class="hoved" style="--df:var(--d-${s.dom})"><div><h1>${esc(s.navn)}</h1><p>${esc(s.kort)}</p></div><a href="#systemkort" data-do="aaben" data-k="ksys" data-v="${s.id}">Se i systemkort</a></header>`;
+    h = hoved + (er === 'nede' && s.id !== 'vagttaarnet' ? `<section class="udfald"><h2>${esc(s.navn)} svarer ikke</h2><p>Systemet blev taget ned kl. ${tidspunkt(S.nede[s.id])}. ${S.koe[s.id]?.length ? `${S.koe[s.id].length} hændelser venter i kø.` : 'Der er ingen hændelser i kø.'}</p>${knap('op', 'Genopret ' + esc(s.navn), { id: s.id }, 'primaer')}</section>`
+      : `<div class="ind">${er === 'berørt' ? `<p class="note obs">Systemet kører, men ${esc(s.deps.filter(d => S.nede[d] !== undefined).map(d => SYS[d].navn).join(' og '))} er nede. Noget kan være forsinket.</p>` : ''}${VIEW[s.id] ? VIEW[s.id]() : `<section class="kort"><p class="note">${esc(s.navn)} er beskrevet i arkitekturen, men har endnu ikke et klikbart skærmbillede.</p>${systemInfo(s)}</section>`}</div>`);
+  } else h = (r === 'systemkort' || r === 'flader' ? `<header class="hoved" style="--df:var(--fyld)"><div><h1>${r === 'systemkort' ? 'Systemkort' : 'Web og apps'}</h1><p>${r === 'systemkort' ? 'De 23 systemer i otte domæner. Alle taler sammen gennem Rørposten.' : 'Sådan møder borgerne DPS lige nu.'}</p></div></header><div class="ind">${VIEW[r]()}</div>` : VIEW[r]());
+  if (h !== sidstHtml || tving) {
+    const ny = r !== sidst, akt = document.activeElement, id = m.contains(akt) ? akt.id : '', sel = id && 'selectionStart' in akt ? [akt.selectionStart, akt.selectionEnd] : null, rul = Object.fromEntries([...m.querySelectorAll('[data-rul]')].map(e => [e.dataset.rul, e.scrollLeft]));
+    m.innerHTML = h; m.className = 'r-' + (dokf || r === 'wiki' || r === 'arkitektur' ? 'dok' : r); sidstHtml = h;
+    if (id && !ny) { const e = document.getElementById(id); e?.focus({ preventScroll: true }); if (sel && sel[0] !== null) try { e.setSelectionRange(...sel); } catch { /* ikke et tekstfelt */ } }
+    m.querySelectorAll('[data-rul]').forEach(e => { e.scrollLeft = !ny && e.dataset.rul in rul ? rul[e.dataset.rul] : Math.max(0, (sendeminut() - 360) * 3.2 - 80); });
+    if (r === 'maaleren') tegnGraf();
+    if (m.querySelector('.mermaid')) diagrammer();
+    if (ny) { document.title = (s?.navn || (dokf ? dokTitel(dokf) : { wiki: 'Wiki', arkitektur: 'Arkitektur', systemkort: 'Systemkort', flader: 'Web og apps' }[r]) || 'Overblik') + ' – DPS-simulator'; }
+  }
+  sidst = r; gem();
+}
+
+// Diagrammer hentes kun, når en side bruger dem. Uden net vises kilden.
+const MERMAID = 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js';
+let mermaidKlar;
+function diagrammer() {
+  mermaidKlar ??= new Promise((ok, nej) => { const s = document.createElement('script'); s.src = MERMAID; s.integrity = 'sha384-rbtjAdnIQE/aQJGEgXrVUlMibdfTSa4PQju4HDhN3sR2PmaKFzhEafuePsl9H/9I'; s.crossOrigin = 'anonymous'; s.onload = ok; s.onerror = nej; document.head.append(s); });
+  document.querySelectorAll('.mermaid:not([data-klar])').forEach(async (f, i) => {
+    f.dataset.klar = '1';
+    try {
+      await mermaidKlar;
+      window.mermaid.initialize({ startOnLoad: false, theme: 'base', securityLevel: 'strict', themeVariables: { fontFamily: 'Instrument Sans, sans-serif', primaryColor: '#fbe9ec', primaryBorderColor: '#8e1230', primaryTextColor: '#2a0d14', lineColor: '#8e1230', clusterBkg: '#fff', clusterBorder: '#d9b8bf', actorBkg: '#fbe9ec', noteBkgColor: '#ffe9a8', noteBorderColor: '#d9b200' } });
+      f.innerHTML = (await window.mermaid.render('mm' + Date.now() + i, f.dataset.kode)).svg;
+    } catch { f.innerHTML = `<p class="note">Diagrammet kræver netforbindelse. Her er kilden:</p><pre><code>${esc(f.dataset.kode)}</code></pre>`; }
+  });
+}
+
+document.addEventListener('click', e => {
+  const l = e.target.closest('a[href^="#"]'), b = e.target.closest('[data-do]');
+  if (l) document.body.classList.remove('menu');
+  if (l?.dataset.anker) { const a = l.dataset.anker; setTimeout(() => document.getElementById('x-' + a)?.scrollIntoView(), 60); }
+  if (b && !b.disabled) { GOER[b.dataset.do](b.dataset, b); tegn(); }
+});
+let holdt = false;
+const felt = e => { const d = e.target.dataset; if (!d.felt) return; FELT[d.felt](d, e.target.type === 'checkbox' ? e.target.checked : e.target.value); 
+  // Et klik på en knap udløser først 'change' på feltet. Tegnes der om her, forsvinder knappen under musen.
+  if (holdt && e.target.type !== 'range') return;
+  if (e.type === 'change' || d.live || e.target.type === 'range') tegn(); };
+document.addEventListener('input', felt); document.addEventListener('change', felt);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.body.classList.remove('menu'); });
+document.getElementById('rolle').innerHTML = D.roller.map(r => `<option value="${r.id}">${esc(r.navn)}, ${esc(r.titel.split(',')[0].toLowerCase())}</option>`).join('');
+document.getElementById('rolle').addEventListener('change', e => { S.rolle = e.target.value; tegn(); });
+addEventListener('hashchange', () => { tegn(); scrollTo(0, 0); });
+addEventListener('resize', () => tegnGraf());
+// Tegn ikke om, mens nogen trykker ned eller har en valgliste åben
+addEventListener('pointerdown', () => { holdt = true; }); addEventListener('pointerup', () => { holdt = false; }); addEventListener('pointercancel', () => { holdt = false; });
+
+S = hent(); if (!S) nulstil();
+tegn();
+setInterval(() => {
+  if (!S.fart || document.hidden) return;
+  for (let i = 0; i < S.fart; i++) minut();
+  const a = document.activeElement;
+  if (holdt || (a?.tagName === 'SELECT' && a.id !== 'rolle') || (a?.type === 'range')) tegnTop(); else tegn();
+}, 1000);

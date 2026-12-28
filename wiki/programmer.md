@@ -1,0 +1,59 @@
+# Programmer
+
+DPS blander egne produktioner, programmer bestilt hos eksterne producenter og indkøbte programmer fra udlandet.
+
+- **Egen:** DPS producerer og ejer rettighederne.
+- **Regional:** Produceret af en eller flere regionale redaktioner.
+- **Ekstern:** Et dansk produktionsselskab laver programmet for DPS.
+- **Indkøb:** DPS har købt retten til et bestemt antal visninger i en bestemt periode.
+
+Indkøbte programmer skal igennem kontrakt, levering, teknisk kontrol og tekstning, før de kan planlægges. Forløbet er beskrevet i [medieflowet](../arkitektur/medieflow.md).
+
+## Udvalgte programmer
+
+<!-- GENERERET:programmer -->
+| Titel | Genre | Kilde | Om programmet |
+|---|---|---|---|
+| **Kvart i Syv** | Nyheder | Egen | Dagens vigtigste nyheder. Sendes kl. 18.45, som navnet siger. |
+| **Morgenvagten** | Nyheder | Egen | Nyheder, gæster og kaffe af svingende kvalitet. |
+| **DPS Nyt kort** | Nyheder | Egen | Overblikket på den tid, du har. |
+| **Døgnet rundt** | Nyheder | Egen | Løbende nyheder med samme skilt i baggrunden. |
+| **Syv på stribe** | Nyheder | Regional | Et indslag fra hver region. Dogger er med, hvis det er lavvande. |
+| **Grundlaget** | Debat | Egen | Debat, hvor deltagerne først skal gengive modpartens synspunkt korrekt. |
+| **Vejrforliget** | Aktualitet | Egen | Direkte fra torsdagens forhandlinger om næste uges vejr. |
+| **Kartoffeldysten** | Underholdning | Ekstern | Ti amatører, én knold. Finalen afgøres af smør. |
+| **Hvad koster en færge?** | Underholdning | Egen | Quiz om offentlige anlægspriser. Overraskende hjerteskærende. |
+| **Under hammeren i Hobro** | Livsstil | Ekstern | Dødsboer, lænestole og store følelser. |
+| **Haveskuret** | Livsstil | Egen | Et skur bygges færdigt i realtid over fire sæsoner. |
+| **Toldboden** | Drama | Egen | Kærlighed, kaffe og smuglergods i Helsingør, 1912. |
+| **Slusen** | Drama | Egen | Krimi fra Thyborøn. Første sæson med en scene i dagslys. |
+| **Saltvand** | Drama | Egen | Ny serie om en familie på Dogger, der flytter møblerne op to gange i døgnet. |
+| **Inspector Thistlewood** | Drama | Indkøb | Britisk krimi. Morderen er næsten altid præsten. |
+| **Fjeldpolitiet** | Drama | Indkøb | Norsk serie, hvor ingen siger noget før afsnit tre. |
+| **Das Gartenhaus** | Drama | Indkøb | Tysk familiedrama om et skel. |
+| **The Lighthouse Accountants** | Underholdning | Indkøb | Skotsk komedie om revision på yderst vanskelige adresser. |
+| **Den våde vinter 1658** | Dokumentar | Egen | Hvorfor isen aldrig lagde sig, og hvad det betød for Skåneland. |
+| **Nisseforliget 1899** | Dokumentar | Egen | Historien om Danmarks ældste overenskomst med usynlig modpart. |
+| **Mosen indefra** | Natur | Egen | Naturserie optaget nedefra og op. |
+| **Hele landet slår græs** | Langsom-tv | Egen | Tolv timers græsslåning uden kommentator. Kritikerrost. |
+| **Koncert fra Domkirken** | Musik | Egen | DPS Symfonikerne og Koret i Lund Domkirke. |
+| **Mysteriet på Hylde 37** | Dokumentar | Egen | Om de bånd, som ingen må høre endnu. |
+| **Nissen Bent på arbejde** | Børn | Egen | Bent prøver et nyt job i hvert afsnit og bliver venligt fyret. |
+| **Kutteren Kirsten** | Børn | Ekstern | En lille kutter med store meninger. |
+| **Tæl med fårene** | Børn | Egen | Matematik for de mindste. Fårene er meget tålmodige. |
+| **Monsterskolen** | Børn | Indkøb | Canadisk animation med dansk tale og én skånsk trold. |
+| **Pjat sover** | Børn | Egen | Kanalen er gået i seng. Vis hensyn. |
+| **Natkartoflen** | Langsom-tv | Egen | En samsøkartoffel, direkte, hele natten. |
+| **Ordets morgen** | Radio | Egen | Interview, analyse og lange tænkepauser. |
+| **Spørg en, der ved det** | Radio | Egen | Eksperter svarer, også når svaret er "det ved vi ikke". |
+| **Farvandsudsigten** | Radio | Egen | Dogger, Fisker, Skagerrak. Oplæst med uforklarlig ro. |
+| **Med strømmen** | Radio | Egen | Musik og aktualitet til morgenmaden. |
+| **Eftermiddag med ingenting** | Radio | Egen | Timevis af behagelig samtale. Ingen kan bagefter sige om hvad. |
+| **Pulszonen** | Radio | Egen | Ny dansk musik og meninger under 90 sekunder. |
+| **Klangfarver** | Radio | Egen | Klassisk musik med historien bag. |
+| **Natradio** | Radio | Egen | Selskab til dem, der er vågne. |
+| **Godmorgen herfra** | Radio | Regional | Lokale nyheder, trafik og fødselsdage. |
+| **Midt på dagen** | Radio | Regional | Lokale historier i øjenhøjde. |
+| **Hjemturen** | Radio | Regional | Musik og trafik. På Dogger: bådtrafik. |
+| **Fællessending fra DPS Strøm** | Radio | Egen | Regionerne holder fri og sender DPS Strøm. |
+<!-- /GENERERET -->

@@ -1,0 +1,60 @@
+// Startindhold til simulatoren: historier, tip, klager, musik m.m. Alt er opdigtet.
+export const historier = [
+  { id: 'h1', titel: 'Færgebilletten stiger for tredje gang i år', region: 'midt', sektion: 'Samfund', status: 'godkendelse', forfatter: 'journalist', sek: 150, manchet: 'Fra april koster det 12 kroner mere at sejle til Samsø. Rederiet peger på dyrere brændstof og flere sæder.', tekst: 'Rederiet oplyser, at prisen følger en aftale fra 2025. Pendlere på Samsø kalder stigningen urimelig, fordi de ikke har andre veje til arbejde.\n\nTransportministeriet vil se på sagen inden sommer.' },
+  { id: 'h2', titel: 'Rigsdagen er tæt på aftale om let skyet', region: 'hoved', sektion: 'Politik', status: 'arbejde', forfatter: 'journalist', sek: 180, manchet: 'Forhandlingerne om næste uges vejr samler sig om et jævnt skydække. Solskinspartiet kræver garantier.', tekst: 'Kilder tæt på forhandlingerne siger, at en bred aftale er mulig i aften.\n\nMeteorologerne har på forhånd varslet en mindretalsudtalelse.' },
+  { id: 'h3', titel: 'Skåneland får en bro, som ingen har bedt om', region: 'skaane', sektion: 'Samfund', status: 'godkendt', forfatter: 'journalist', sek: 165, manchet: 'Broen er 40 meter lang og fører til en mark. Vejdirektoratet fastholder, at der er tale om rettidig omhu.', tekst: 'Projektet blev besluttet i 2011 sammen med en vej, som siden er sparet væk.\n\nEjeren af marken siger, at udsigten er god.' },
+  { id: 'h4', titel: 'Trane skaber kø på hovedvejen ved Hobro', region: 'nord', sektion: 'Natur', status: 'udgivet', forfatter: 'journalist', sek: 90, manchet: 'Fuglen har opholdt sig i venstre spor siden tirsdag og virker ifølge politiet "afklaret".', tekst: 'Politiet har lavet en omkørsel. En biolog vurderer, at tranen flytter sig, når den er klar.' },
+  { id: 'h5', titel: 'Sæl holdt møde op i rådhuset på Dogger', region: 'dogger', sektion: 'Regionalt', status: 'udgivet', forfatter: 'journalist', sek: 75, manchet: 'Højvandet kom 20 minutter tidligere end planlagt. Byrådet vedtog budgettet alligevel.', tekst: 'Borgmesteren oplyser, at sælen ikke havde stemmeret, men at den blev hørt.' },
+  { id: 'h6', titel: 'Regionsråd vil tælle hullerne i vejene igen', region: 'syd', sektion: 'Regionalt', status: 'udgivet', forfatter: 'journalist', sek: 80, manchet: 'Den første optælling gav 4.112 huller. Den anden gav 4.112 huller og en brønd.', tekst: 'Tallene bruges til at fordele 60 millioner kroner til vedligehold.' },
+  { id: 'h7', titel: 'Ostelageret i Mønsted melder om rekordår', region: 'midt', sektion: 'Erhverv', status: 'udgivet', forfatter: 'journalist', sek: 70, manchet: 'Den jævne varme fra et nærliggende datacenter får skylden for en ualmindelig rund smag.', tekst: 'Lageret forventer at øge produktionen med otte procent.' },
+];
+export const koereplan = [
+  { navn: 'Velkomst og overblik', sek: 60, fast: true }, { h: 'h2', sek: 420 }, { h: 'h1', sek: 400 }, { h: 'h3', sek: 380 }, { navn: 'Udland', sek: 330 }, { navn: 'Sport', sek: 300 }, { h: 'h5', sek: 120 }, { navn: 'Vejr: vedtaget og faktisk', sek: 180, fast: true }, { navn: 'Farvel', sek: 30, fast: true },
+];
+// tjek: [spørgsmål, resultat, i orden]
+export const tip = [
+  { titel: 'Bageri i Næstved har solgt den samme kringle i ti år', kanal: 'Telefon', kilde: 'Tidligere ansat', region: 'sjael', manchet: 'En kringle i vinduet har været udstillet siden 2017 og er solgt 41 gange. Ingen har fået den med hjem.', tjek: [['Er kilden den, vedkommende siger?', 'Ansættelsen er bekræftet af en lønseddel.', 1], ['Er der en uafhængig kilde?', 'To kunder fortæller det samme.', 1], ['Er den omtalte part hørt?', 'Bageren svarer, at kringlen er "et koncept".', 1]] },
+  { titel: 'Vindmølle på Dogger drejer den forkerte vej', kanal: 'Billede', kilde: 'Turist', region: 'dogger', manchet: 'Et billede viser en mølle med vingerne på hovedet.', tjek: [['Er billedet ægte?', 'Billedet er spejlvendt. Skiltet i baggrunden læser "REGGOD".', 0], ['Er der en uafhængig kilde?', 'Ingen andre har set det.', 0], ['Er den omtalte part hørt?', 'Driftslederen kan godt høre, hvad du siger.', 1]] },
+  { titel: 'Kommune har bygget to rådhuse ved en fejl', kanal: 'Mail', kilde: 'Ansat i kommunen', region: 'midt', manchet: 'Et ekstra rådhus blev godkendt, fordi alle troede, at sagen var den gamle. Borgmesteren kalder det "robust".', tjek: [['Er kilden den, vedkommende siger?', 'Mailadresse og telefonnummer passer.', 1], ['Er der dokumentation?', 'To byggetilladelser med forskellige numre.', 1], ['Er den omtalte part hørt?', 'Borgmesteren er forelagt sagen og svarer.', 1]] },
+  { titel: 'Havfolk klager over støj fra færgen', kanal: 'Mundtligt', kilde: 'Havkvinde ved Dogger', region: 'dogger', manchet: 'Færgen spiller musik på dækket, og det kan høres 40 meter nede. Særligt panfløjten vækker modstand.', tjek: [['Er kilden den, vedkommende siger?', 'Kilden er kendt af Redaktion Dogger.', 1], ['Er der dokumentation?', 'Brevet er desværre opløst.', 0], ['Er den omtalte part hørt?', 'Rederiet bekræfter panfløjten.', 1]] },
+  { titel: 'Minister skulle eje hemmelig sol-bank', kanal: 'Anonymt', kilde: 'Ukendt', region: 'hoved', manchet: 'En minister beskyldes for at have gemt solskin til egen sommerferie.', tjek: [['Er kilden den, vedkommende siger?', 'Kilden vil ikke oplyse navn og skriver kun i versaler.', 0], ['Er der dokumentation?', 'Vedhæftet er et billede af en lampe.', 0], ['Er den omtalte part hørt?', 'Ministeriet afviser og sender feriebilleder med regn.', 1]] },
+  { titel: 'Skole i Malmø finder klasse, der aldrig fik fri', kanal: 'Telefon', kilde: 'Skoleleder', region: 'skaane', manchet: '3.b har siddet i et glemt lokale siden fredag og nåede langt i brøkregning. Alle er raske og hentet.', tjek: [['Er kilden den, vedkommende siger?', 'Skolelederen er ringet op på skolens hovednummer.', 1], ['Er der en uafhængig kilde?', 'Forældre og pedel bekræfter.', 1], ['Er den omtalte part hørt?', 'Kommunen beklager.', 1]] },
+  { titel: 'Traktor kører selv til købmanden i Vendsyssel', kanal: 'Video', kilde: 'Nabo', region: 'nord', manchet: 'En traktor er tre gange kørt fem kilometer uden fører. Den parkerer pænt.', tjek: [['Er videoen ægte?', 'Skygger, sted og vejr passer med tidspunktet.', 1], ['Er der en uafhængig kilde?', 'Købmanden har gemt kvitteringen.', 1], ['Er den omtalte part hørt?', 'Landmanden mener, at det er nissen.', 1]] },
+  { titel: 'Brunsviger erklæret grøntsag i Odense', kanal: 'Telegram', kilde: 'Nyhedsbureauet Norden', region: 'syd', manchet: 'Et udvalg har ved en fejl placeret kagen under grønt i skolernes kostplan.', tjek: [['Er kilden den, vedkommende siger?', 'Telegrammet er signeret.', 1], ['Er der dokumentation?', 'Referatet er offentligt, side 14.', 1], ['Er den omtalte part hørt?', 'Udvalget holder fast til sommerferien.', 1]] },
+  { titel: 'Vagt ved Kronborg hører mumlen', kanal: 'Telefon', kilde: 'Vagt på slottet', region: 'hoved', manchet: 'Natten til torsdag kunne der høres mumlen fra kasematterne. Kilden kunne kun tyde ordet "kaffe".', tjek: [['Er kilden den, vedkommende siger?', 'Vagtplanen stemmer.', 1], ['Er der dokumentation?', 'Søvnmåleren viste niveau 2 kl. 03.12.', 1], ['Er den omtalte part hørt?', 'Holger Danske kunne ikke træffes.', 0]] },
+];
+export const klager = [
+  { emne: 'Kvart i Syv begynder ikke kvart i syv', fra: 'Seer, Brønderslev', type: 'Klage', modt: -900, tekst: 'Programmet begynder kl. 18.45. Det er kvart i syv, men om aftenen siger man 18.45. Beslut jer.', til: 'publikum' },
+  { emne: 'Tak for tranen', fra: 'Lytter, Hobro', type: 'Ros', modt: -300, tekst: 'Jeg holdt i kø i to timer og følte mig godt orienteret.', til: 'nyheder' },
+  { emne: 'Årlig klage uden begrundelse', fra: 'Borger, Køge', type: 'Klage', modt: -1500, tekst: 'Jeg benytter mig hermed af min ret.', til: 'ledelse' },
+  { emne: 'Hvorfor tekster I skånsk?', fra: 'Seer, Lund', type: 'Spørgsmål', modt: -200, tekst: 'Vi forstår godt os selv. Kan sjællandsk få tekster i stedet?', til: 'publikum' },
+];
+export const klagepulje = [
+  { emne: 'Lænestolen i Hobro var min', fra: 'Seer, Randers', type: 'Klage', tekst: 'Den blev solgt i Under hammeren. Jeg sad i den.', til: 'indhold' },
+  { emne: 'Fårene tæller for hurtigt', fra: 'Forælder, Vejle', type: 'Klage', tekst: 'Mit barn nåede kun til syv.', til: 'indhold' },
+  { emne: 'God pause i radioen', fra: 'Lytter, Viborg', type: 'Ros', tekst: 'Fire minutters stilhed på Radio Hede. Det var det bedste i hele ugen.', til: 'regioner' },
+  { emne: 'Der er lyst i Slusen', fra: 'Seer, Lemvig', type: 'Klage', tekst: 'Jeg kunne se skuespillernes ansigter. Det plejer man ikke at kunne i krimier.', til: 'indhold' },
+  { emne: 'Hvornår må man høre Hylde 37?', fra: 'Studerende, Aarhus', type: 'Spørgsmål', tekst: 'Jeg skriver speciale og har kun brug for ét bånd.', til: 'teknologi' },
+];
+export const musik = [
+  ['Regn i lommen', 'Karla Brandt', 1], ['Cykelsti Blues', 'De Uforsikrede', 1], ['Lavvande', 'Doggerpigerne', 1], ['Midnight Ferry', 'The Cardigan Affair', 0], ['Rundkørsel for to', 'Birk & Benedikte', 1], ['Golden Gravel', 'Miles Harrow', 0],
+  ['Sidste bus fra Skive', 'Nordlys', 1], ['Plastic Horizon', 'Vela Nova', 0], ['Skånsk sommer', 'Ebba Ystad', 1], ['Paper Lantern', 'Oak & Ember', 0], ['Smørklat', 'Kong Vinter', 1], ['Static Heart', 'Juno Parade', 0],
+  ['Hvor blev du af, Leif', 'Danseorkestret Dynen', 1], ['Neon Tide', 'Coastline 9', 0],
+].map(([titel, kunstner, dansk], i) => ({ id: 'm' + i, titel, kunstner, dansk: !!dansk }));
+export const playlister = { stroem: ['m3', 'm0', 'm5', 'm7', 'm1', 'm9', 'm11', 'm4'], puls: ['m13', 'm2', 'm7', 'm10', 'm3', 'm8', 'm11', 'm6'] };
+export const fakturaer = [
+  { fra: 'Samsø Kartoffelavl', tekst: 'Pausekartofler, første kvartal', beloeb: 4200, direktorat: 'produktion' },
+  { fra: 'Nordsøens OB-service', tekst: 'Leje af kutter, 3 dage', beloeb: 186000, direktorat: 'produktion' },
+  { fra: 'Mønsted Oste', tekst: 'Kompensation for havarti med varmeskade', beloeb: 12750, direktorat: 'teknologi' },
+  { fra: 'Lysmanden ApS', tekst: 'Dagslys til dramaserie, én scene', beloeb: 74000, direktorat: 'indhold' },
+];
+export const arkiv = [
+  ['Første tv-vejrudsigt', 'Video', '1953-10-02', 'Let skyet. Udsendelsen varer 40 sekunder, heraf 25 med en vært, der leder efter en pegepind.'],
+  ['Åbningen af hovedsædet på Samsø', 'Video', '1959-05-01', 'Statsministeren klipper en snor, som viser sig at være fortøjningen.'],
+  ['Den første Pausekartoffel', 'Billede', '1959-05-01', 'Sorten er Bintje. Fotografen er ukendt.'],
+  ['Vejrloven vedtages', 'Lyd', '1974-08-22', 'Reportage fra Rigsdagen. Det regner på taget under hele indslaget.'],
+  ['Fundet af Hylde 37', 'Video', '1987-02-13', 'Arkivaren siger "det var mærkeligt" otte gange.'],
+  ['Natten hvor Holger vendte sig', 'Lyd', '1998-11-30', 'Fire timers direkte radio om en lyd.'],
+  ['Dogger bliver region', 'Video', '2007-01-01', 'Borgmesteren taler til kl. 11.20, hvor vandet kommer.'],
+  ['Tegningen på 14 meter', 'Billede', '2024-03-07', 'Det samlede kort over DPS\' gamle it. Fotograferet fra en stige.'],
+].map(([titel, type, dato, om], i) => ({ id: 'a' + i, titel, type, dato, om }));

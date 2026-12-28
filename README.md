@@ -1,5 +1,49 @@
 # Public Service Simulator
 
-En fiktiv modelinger af en fiktiv dansk public service broadcaster i en fiktiv version af danmark. 
+En opdigtet model af en dansk public service-broadcaster, **DPS (Dansk Public Service)**, i et Danmark med en anden historie. It'en er bygget forfra på bar mark. Verden er cirka 80 % realistisk og 20 % humor, absurditet og lidt magi.
 
+Alt indhold er opdigtet. Projektet bygger ikke på interne oplysninger fra nogen virkelig medievirksomhed.
 
+## Tre dele
+
+| Del | Indhold |
+|---|---|
+| [Wiki](wiki/README.md) | Verden, historien, DPS, afdelinger, kanaler og programmer |
+| [Arkitektur](arkitektur/README.md) | Principper, 23 systemer, integration, medieflow, data, sikkerhed og beslutninger |
+| [Simulator](simulator/index.html) | Klikbart miljø med 17 simulerede systemer, der udveksler hændelser |
+
+## Kør simulatoren
+
+Hent projektet, og åbn `simulator/index.html` i en browser. Der er ingen installation og ingen server. Wiki og arkitektur kan også læses inde i simulatoren. Diagrammerne i arkitekturen henter ét bibliotek fra nettet. Alt andet virker uden net.
+
+Den simulerede tid begynder torsdag den 11. marts 2027 kl. 17.55. Ét sekund svarer til ét minut. Tilstanden gemmes i din egen browser, og "Begynd forfra" nederst i menuen nulstiller den.
+
+**Begynd her:** Vælg et af de seks forløb på forsiden. De viser blandt andet en historie fra tip til forside, et nedbrud på integrationen og en varsling til hele landet.
+
+## Ret i universet
+
+| Vil du ændre | Så ret i |
+|---|---|
+| Kanaler, regioner, afdelinger, programmer, systemer og hændelser | `data/verden.mjs` |
+| Tekst om afdelinger | `data/afdelingstekster.mjs` |
+| Historier, tip, klager og musik ved start | `data/startindhold.mjs` |
+| Øvrige wiki- og arkitektursider | Markdown-filerne direkte |
+
+Kør derefter:
+
+```sh
+node tools/build.mjs           # opdaterer oversigter og simulator, og kontrollerer links og summer
+node tools/build.mjs --check   # kontrollerer uden at skrive
+node tools/roegtest.mjs        # åbner alle sider og gennemfører alle forløb (kræver Playwright)
+```
+
+Læs [skriveguiden](wiki/skriveguide.md), før du udvider verden.
+
+## Kendte begrænsninger i første udkast
+
+- Seks systemer er beskrevet, men ikke klikbare: Kurven, Nøgleskabet, Strømmen, Nøglen, Bisidderen og Portvagten.
+- Sendeplanen er den samme hver dag, også vejrforliget.
+- Rolleskift er en del af simulationen. Der er intet rigtigt login.
+- AI-forslag er faste eksempler. Simulatoren kalder ingen AI-tjeneste.
+
+Skrifttyperne Familjen Grotesk og Instrument Sans er medtaget under SIL Open Font License. Se `simulator/fonts/`.
