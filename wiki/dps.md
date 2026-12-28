@@ -6,7 +6,7 @@ DPS er en selvstændig offentlig virksomhed, der skal oplyse, underholde og saml
 |---|---|
 | Grundlagt | 1959 |
 | Hovedsæde | Ballen, Samsø |
-| Ansatte | 3.100 fuldtidsstillinger og 43 nisser |
+| Ansatte | 3.100 fuldtidsstillinger |
 | Budget 2027 | 3.960 mio. kr. |
 | Tv-kanaler | 4 landsdækkende |
 | Radiokanaler | 4 landsdækkende og 7 regionale |

@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 
 import { join, dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as V from '../data/verden.mjs';
+import * as U from '../data/udgivelse.mjs';
 import * as START from '../data/startindhold.mjs';
 import { afdelingstekster as T } from '../data/afdelingstekster.mjs';
 
@@ -50,12 +51,23 @@ for (const [k, plan] of Object.entries(V.sendeplan)) {
   });
 }
 
+const tjekId = (l, m, t) => l.forEach(x => krav(m[x], `${t}: ukendt id ${x}`));
+tjekId([...Object.keys(U.programmodel), ...U.live, ...U.ankre, ...U.begivenheder.map(b => b.prog)], prog, 'udgivelse.mjs');
+tjekId(U.udgavetyper.map(x => x.system), sys, 'udgavetyper');
+tjekId(Object.values(U.programmodel), Object.fromEntries(U.modeller.map(m => [m.id, m])), 'programmodel');
+V.programmer.filter(x => x.genre !== 'Radio' && x.genre !== 'Børn').forEach(x => krav(U.programmodel[x.id], `Mangler udgivelsesmodel: ${x.id}`));
+for (const [id, k] of Object.entries(U.kerner)) { const f = k.fakta.map(x => x[0]); krav(START.historier.some(h => h.id === id), `Kerne uden historie: ${id}`); for (const t of U.udgavetyper) for (const [, n] of (k.tekst[t.id] || `{mangler ${t.id}}`).matchAll(/\{([^}]+)\}/g)) krav(f.includes(n), `${id}/${t.id}: ukendt oplysning ${n}`); }
+
 // --- Wiki ------------------------------------------------------------------
 blok('wiki/landet.md', 'regioner', tabel(['Region', 'Største by for DPS', 'Indbyggere', 'Lokalradio', 'Særkende'], V.regioner.map(r => [r.navn, r.by, tal(r.indb), r.kaelenavn, r.saerkende])));
 blok('wiki/organisation.md', 'organisation', tabel(['Direktorat', 'Ledes af', 'Ansatte', 'Budget, mio. kr.', 'Opgave'],
-  [...V.direktorater.map(d => [`[${d.navn}](afdelinger/${d.id}.md)`, d.leder, tal(d.ansatte), tal(d.budget), d.opgave]), ['**I alt**', '', `**${tal(V.dps.medarbejdere)}**`, `**${tal(V.dps.budgetMio)}**`, 'Dertil 43 nisser']]));
+  [...V.direktorater.map(d => [`[${d.navn}](afdelinger/${d.id}.md)`, d.leder, tal(d.ansatte), tal(d.budget), d.opgave]), ['**I alt**', '', `**${tal(V.dps.medarbejdere)}**`, `**${tal(V.dps.budgetMio)}**`, '']]));
 blok('wiki/kanaler.md', 'kanaler', tabel(['Kanal', 'Type', 'Profil'], V.kanaler.map(k => [k.navn, { tv: 'Tv', radio: 'Radio, landsdækkende', lokal: 'Radio, regional' }[k.type], k.type === 'lokal' ? `Også kendt som ${k.kort}` : k.kort])));
 blok('wiki/kanaler.md', 'flader', tabel(['Flade', 'Indhold'], V.flader.map(f => [f.navn, f.kort])));
+const mm = t => t.replaceAll('"', "'");
+const orgdiagram = ['```mermaid', 'flowchart TB', '  best[Bestyrelse<br/>11 medlemmer] --> gd[Generaldirektør<br/>' + V.direktorater[0].leder + ']', '  ombud[Lytternes Ombud<br/>uafhængigt] -.-> best',
+  ...[[1, 2, 3, 4], [5, 6, 7, 8]].map((r, i) => `  gd --> ${i ? 'stoette[Produktion og fælles funktioner]' : 'indh[Indhold]'}\n` + r.map(n => `  ${i ? 'stoette' : 'indh'} --> ${V.direktorater[n].id}["${mm(V.direktorater[n].navn)}<br/>${tal(V.direktorater[n].ansatte)} ansatte"]`).join('\n')), '```'].join('\n');
+blok('wiki/organisation.md', 'diagram', orgdiagram);
 const kilder = { egen: 'Egen', regional: 'Regional', ekstern: 'Ekstern', 'indkøb': 'Indkøb' };
 blok('wiki/programmer.md', 'programmer', tabel(['Titel', 'Genre', 'Kilde', 'Om programmet'], V.programmer.map(p => [`**${p.titel}**`, p.genre, kilder[p.kilde], p.om])));
 for (const d of V.direktorater) {
@@ -71,6 +83,12 @@ ${t.intro}
 | Budget 2027 | ${tal(d.budget)} mio. kr. |
 
 ## Enheder
+
+\`\`\`mermaid
+flowchart LR
+  d["${d.navn}<br/>${tal(d.ansatte)} ansatte"]
+${d.afd.map(([a], i) => `  d --> e${i}["${mm(a)}"]`).join('\n')}
+\`\`\`
 
 ${tabel(['Enhed', 'Funktion'], d.afd.map(([a, b]) => [`**${a}**`, b]))}
 
@@ -93,6 +111,11 @@ ${t.kendt}
 [Tilbage til organisationen](../organisation.md)
 `);
 }
+
+blok('arkitektur/indholdsmodel.md', 'udgaver', tabel(['Udgave', 'Hvor', 'Ejes af', 'Form', 'Ved rettelse'], U.udgavetyper.map(u => [`**${u.navn}**`, u.hvor, u.ejer, u.form, u.auto ? 'Opdateres fra kernen' : 'Skal laves om af redaktionen'])));
+blok('arkitektur/planlaegning.md', 'modeller', tabel(['Model', 'Hvad sker der?', 'Eksempler'], U.modeller.map(m => [`**${m.navn}**`, m.om, Object.entries(U.programmodel).filter(([, v]) => v === m.id).slice(0, 3).map(([k]) => prog[k].titel).join(', ')])));
+blok('arkitektur/live-og-events.md', 'strategier', tabel(['Regel', 'Hvad sker der?'], U.strategier.map(m => [`**${m.navn}**`, m.om])));
+blok('arkitektur/arkitekturvalg.md', 'valg', U.arkitekturvalg.map(a => `### ${a.navn}\n\n${a.spoergsmaal}\n\n${tabel(['Mulighed', 'Hvad betyder det?', 'Valgt i målarkitekturen'], a.muligheder.map(m => [`**${m.navn}**`, m.om, m.id === a.maal ? 'Ja' : '']))}`).join('\n\n'));
 
 // --- Arkitektur ------------------------------------------------------------
 const klasse = { A: 'A, sendekritisk', B: 'B, forretningskritisk', C: 'C, vigtig' };
@@ -140,7 +163,7 @@ for (const [f, t] of Object.entries({ ...docs, 'README.md': readFileSync(join(ro
 }
 
 // --- Simulator -------------------------------------------------------------
-skriv('simulator/js/data.js', `// Genereret af tools/build.mjs. Ret i data/, wiki/ eller arkitektur/ i stedet.\nwindow.DPS = ${JSON.stringify({ ...V, start: { ...START }, docs })};\n`.replaceAll('</', '<\\/'));
+skriv('simulator/js/data.js', `// Genereret af tools/build.mjs. Ret i data/, wiki/ eller arkitektur/ i stedet.\nwindow.DPS = ${JSON.stringify({ ...V, u: { ...U }, start: { ...START }, docs })};\n`.replaceAll('</', '<\\/'));
 
 if (forældet.length) fejl.push('Ikke opdateret, kør node tools/build.mjs: ' + forældet.join(', '));
 if (fejl.length) { console.error('Fejl:\n- ' + fejl.join('\n- ')); process.exit(1); }

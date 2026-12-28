@@ -3,7 +3,7 @@
 
 export const dps = {
   navn: 'DPS', langtNavn: 'Dansk Public Service', grundlagt: 1959, hovedsaede: 'Ballen, Samsø',
-  medarbejdere: 3100, nisser: 43, budgetMio: 3960, domaene: 'dps.example',
+  medarbejdere: 3100, budgetMio: 3960, domaene: 'dps.example',
   simStart: '2027-03-11T17:55:00', // en torsdag, for torsdag er der vejrforlig
 };
 
@@ -39,7 +39,7 @@ export const flader = [
 
 export const direktorater = [
   { id: 'ledelse', navn: 'Generaldirektør og sekretariat', leder: 'Vibeke Stormgaard', titel: 'Generaldirektør', ansatte: 60, budget: 70, opgave: 'Strategi, kontrakt med staten, kommunikation og Lytternes Ombud.',
-    afd: [['Direktionssekretariatet', 'Forbereder beslutninger og finder ud af, hvem der troede, de var truffet.'], ['Kommunikation og presse', 'Svarer på spørgsmål om DPS, også dem fra DPS Nyheder.'], ['Lytternes Ombud', 'Uafhængig klageinstans. Behandler også klager over vejret.'], ['Intern revision', 'Fører tilsyn med økonomi, processer og grødregnskab.']] },
+    afd: [['Direktionssekretariatet', 'Forbereder beslutninger og finder ud af, hvem der troede, de var truffet.'], ['Kommunikation og presse', 'Svarer på spørgsmål om DPS, også dem fra DPS Nyheder.'], ['Lytternes Ombud', 'Uafhængig klageinstans. Behandler også klager over vejret.'], ['Intern revision', 'Fører tilsyn med økonomi, processer og kontraktkrav.']] },
   { id: 'nyheder', navn: 'DPS Nyheder', leder: 'Anders Holm-Kjærulf', titel: 'Nyhedsdirektør', ansatte: 520, budget: 690, opgave: 'Nyheder, aktualitet, sport og vejr til alle flader.',
     afd: [['Centralredaktionen', 'Prioriterer dagens historier og driver DPS Nu.'], ['Politik og samfund', 'Dækker Rigsdagen, regionsråd og vejrforhandlinger.'], ['Undersøgende redaktion', 'Lange historier, aktindsigter og dataanalyser.'], ['Verificering og data', 'Kontrollerer kilder, billeder og påstande, før de udgives.'], ['Udland', 'Korrespondenter i ni byer og en i Doggerhavn ved lavvande.'], ['Sport', 'Fodbold, håndbold og ringridning på nationalt niveau.'], ['Vejrredaktionen', 'Formidler både det vedtagne og det faktiske vejr.']] },
   { id: 'indhold', navn: 'DPS Indhold', leder: 'Fatima Rosenlund', titel: 'Indholdsdirektør', ansatte: 430, budget: 1010, opgave: 'Drama, underholdning, børn, fakta og indkøbte programmer.',
@@ -53,9 +53,9 @@ export const direktorater = [
   { id: 'publikum', navn: 'DPS Publikum og Flader', leder: 'Signe Maribo', titel: 'Publikumsdirektør', ansatte: 210, budget: 240, opgave: 'Kanalplaner, web, apps, analyse, markedsføring og publikumskontakt.',
     afd: [['Kanalplanlægning', 'Beslutter hvad der sendes hvornår, på tværs af flow og on demand.'], ['Digitale produkter', 'Produktteams for web, Nyt, Se, Lyt og Pjat.'], ['Publikumsindsigt', 'Måler brug, rækkevidde og tillid.'], ['Publikumskontakt', 'Besvarer 210.000 henvendelser om året.'], ['Tilgængelighed', 'Undertekster, synstolkning, tegnsprog og letlæst.']] },
   { id: 'teknologi', navn: 'DPS Teknologi', leder: 'Mikkel Rønnebæk', titel: 'Teknologidirektør', ansatte: 310, budget: 400, opgave: 'Al it, medieteknologi, data, sikkerhed og platforme.',
-    afd: [['Arkitektur og integration', 'Ejer målarkitekturen og Rørposten.'], ['Platform og drift', 'Cloud, to datacentre, netværk og Vagttårnet.'], ['Medieteknologi', 'IP-studier, playout, streaming og Magasinet.'], ['Data og AI', 'Dataplatform, analyser og Bisidderen.'], ['Cybersikkerhed', 'Adgang, overvågning og hændelseshåndtering.'], ['Digital arbejdsplads', 'Pc, telefon, samarbejde og servicedesk.'], ['Nisseliaison', 'To ansatte og en skål. Forebygger uforklarlige driftsforstyrrelser.']] },
+    afd: [['Arkitektur og integration', 'Ejer målarkitekturen og Rørposten.'], ['Platform og drift', 'Cloud, to datacentre, netværk og Vagttårnet.'], ['Medieteknologi', 'IP-studier, playout, streaming og Magasinet.'], ['Data og AI', 'Dataplatform, analyser og Bisidderen.'], ['Cybersikkerhed', 'Adgang, overvågning og hændelseshåndtering.'], ['Digital arbejdsplads', 'Pc, telefon, samarbejde og servicedesk.'], ['Automatisering', 'Fjerner manuelle trin og de regneark, der dækker over dem.']] },
   { id: 'drift', navn: 'DPS Drift og Økonomi', leder: 'Birthe Ask Lund', titel: 'Økonomidirektør', ansatte: 235, budget: 180, opgave: 'Økonomi, HR, jura, rettigheder, indkøb, ejendomme og beredskab.',
-    afd: [['Økonomi', 'Budget, regnskab og fakturaer.'], ['HR og overenskomster', 'Løn og ansættelse, herunder Nisseforliget.'], ['Jura og rettigheder', 'Kontrakter, ophavsret, persondata og fremtidsret.'], ['Indkøb', 'Udbud, leverandører og risengrød.'], ['Ejendomme og færge', 'Bygninger, vagt, kantine og personalefærgen M/F Sendefladen.'], ['Beredskab', 'Planer, øvelser og Sirenen.']] },
+    afd: [['Økonomi', 'Budget, regnskab og fakturaer.'], ['HR og overenskomster', 'Løn og ansættelse, overenskomster og vagtregler.'], ['Jura og rettigheder', 'Kontrakter, ophavsret, persondata og værker uden kendt ophav.'], ['Indkøb', 'Udbud, leverandører og rammeaftaler.'], ['Ejendomme og færge', 'Bygninger, vagt, kantine og personalefærgen M/F Sendefladen.'], ['Beredskab', 'Planer, øvelser og Sirenen.']] },
 ];
 
 export const roller = [
@@ -74,7 +74,7 @@ export const domaener = [
   { id: 'send', navn: 'Udsendelse', kort: 'Signalet ud til befolkningen' },
   { id: 'publ', navn: 'Publikum', kort: 'Web, apps og dialog' },
   { id: 'data', navn: 'Data og AI', kort: 'Måling, analyse og assistance' },
-  { id: 'virk', navn: 'Virksomhed', kort: 'Penge, mennesker og grød' },
+  { id: 'virk', navn: 'Virksomhed', kort: 'Penge, mennesker og aftaler' },
   { id: 'fund', navn: 'Fundament', kort: 'Integration, adgang og drift' },
 ];
 
@@ -82,9 +82,9 @@ export const domaener = [
 // klasse: A = sendekritisk (RTO 1 min), B = forretningskritisk (4 timer), C = vigtig (næste hverdag)
 export const systemer = [
   { id: 'kilden', navn: 'Kilden', type: 'Indtag og verificering', dom: 'red', ejer: 'nyheder', sim: true, tilgang: 'Saml', klasse: 'B', deps: ['roerposten', 'portvagten', 'bisidderen'],
-    kort: 'Samler telegrammer, tip og materiale fra publikum og hjælper med at kontrollere kilder.', funk: ['Modtagelse af telegrammer, mails, billeder og tip', 'Verificering med tjekliste og kildestatus', 'Kildebeskyttelse med adskilt nøgleopbevaring'], krog: 'Havfolk regnes som mundtlige kilder, fordi deres breve er opløst ved modtagelsen.' },
+    kort: 'Samler telegrammer, tip og materiale fra publikum og hjælper med at kontrollere kilder.', funk: ['Modtagelse af telegrammer, mails, billeder og tip', 'Verificering med tjekliste og kildestatus', 'Kildebeskyttelse med adskilt nøgleopbevaring'], krog: 'Tip fra Dogger kommer i bølger, cirka to gange i døgnet.' },
   { id: 'pulten', navn: 'Pulten', type: 'Redaktionssystem', dom: 'red', ejer: 'nyheder', sim: true, tilgang: 'Saml', klasse: 'A', deps: ['roerposten', 'portvagten', 'magasinet', 'bisidderen'],
-    kort: 'Redaktionens fælles arbejdsbord: historier, vinkler, godkendelse og køreplaner.', funk: ['Én historie, flere formater: tv, radio, web og push', 'Godkendelse med to par øjne', 'Køreplaner til nyhedsudsendelser med tidsberegning'], krog: 'Ordet "danskerne" udløser et venligt spørgsmål om, hvilke.' },
+    kort: 'Redaktionens fælles arbejdsbord: historier, vinkler, godkendelse og køreplaner.', funk: ['Fælles kerne med fakta, materiale og rettigheder', 'Udgaver til tv, radio, web, push og sociale medier', 'Godkendelse med to par øjne', 'Køreplaner til nyhedsudsendelser med tidsberegning'], krog: 'Ordet "danskerne" udløser et venligt spørgsmål om, hvilke.' },
   { id: 'vejrhanen', navn: 'Vejrhanen', type: 'Vejrdata og vejrforlig', dom: 'red', ejer: 'nyheder', sim: true, tilgang: 'Byg', klasse: 'B', deps: ['roerposten', 'portvagten'],
     kort: 'Henter målinger, registrerer det politisk vedtagne vejr og leverer begge dele til fladerne.', funk: ['Målinger og prognoser pr. region', 'Mandatberegner til torsdagens vejrforlig', 'Mindretalsudtalelse fra meteorologerne'], krog: 'Afvigelse mellem vedtaget og faktisk vejr offentliggøres som åbne data.' },
   { id: 'kurven', navn: 'Kurven', type: 'Bestilling og indkøb af programmer', dom: 'plan', ejer: 'indhold', sim: false, tilgang: 'Køb', klasse: 'C', deps: ['roerposten', 'portvagten', 'hjemmel', 'husholdningen'],
@@ -92,25 +92,27 @@ export const systemer = [
   { id: 'hjemmel', navn: 'Hjemmel', type: 'Rettigheder og kontrakter', dom: 'plan', ejer: 'drift', sim: true, tilgang: 'Saml', klasse: 'B', deps: ['roerposten', 'portvagten', 'husholdningen'],
     kort: 'Ved hvad DPS må sende, hvor, hvornår og hvor mange gange.', funk: ['Kontrakter og visningsvinduer', 'Regelopslag: må dette program på denne flade nu?', 'Vederlag og afregning'], krog: 'Har en særskilt kontrakttype for programmer, der endnu ikke er lavet.' },
   { id: 'tavlen', navn: 'Tavlen', type: 'Kanal- og udgivelsesplan', dom: 'plan', ejer: 'publikum', sim: true, tilgang: 'Køb', klasse: 'A', deps: ['roerposten', 'portvagten', 'hjemmel', 'magasinet'],
-    kort: 'Den samlede plan for alle kanaler og for udgivelse on demand.', funk: ['Sendeplaner for tv og radio', 'Kontrol af rettigheder, teknik, varighed og aldersgrænse', 'Programoversigt til web, apps og aviser'], krog: 'Dogger planlægges efter tidevandstabellen.' },
-  { id: 'noegleskabet', navn: 'Nøgleskabet', type: 'Ressource- og studiebooking', dom: 'medie', ejer: 'produktion', sim: false, tilgang: 'Køb', klasse: 'C', deps: ['roerposten', 'portvagten'],
-    kort: 'Booker studier, hold, udstyr, OB-vogne og en kutter.', funk: ['Kalender for studier og udstyr', 'Vagtplaner for produktionshold', 'Konfliktkontrol'], krog: 'Studie 5 kan ikke bookes i julen. Det er optaget, men ingen har booket det.' },
+    kort: 'Den samlede plan for alle kanaler og for udgivelse on demand.', funk: ['Sendeplaner for tv og radio', 'Udgivelsesplan for on demand med model pr. program', 'Kontrol af rettigheder, teknik, varighed og aldersgrænse', 'Programoversigt til web, apps og aviser'], krog: 'Dogger planlægges efter tidevandstabellen.' },
+  { id: 'noegleskabet', navn: 'Nøgleskabet', type: 'Events og ressourcer', dom: 'medie', ejer: 'produktion', sim: true, tilgang: 'Saml', klasse: 'B', deps: ['roerposten', 'portvagten', 'hjemmel'],
+    kort: 'Planlægger live events og booker studier, hold, OB-vogne og en kutter.', funk: ['Eventplan med flader, produktion og plan B', 'Kalender for studier, hold og udstyr', 'Konfliktkontrol på tværs af redaktioner'], krog: 'Studie 5 kan ikke bookes i julen. Det er optaget, men ingen har booket det.' },
   { id: 'magasinet', navn: 'Magasinet', type: 'Mediebibliotek og arkiv', dom: 'medie', ejer: 'teknologi', sim: true, tilgang: 'Køb', klasse: 'A', deps: ['roerposten', 'portvagten'],
-    kort: 'Alt materiale DPS har produceret, købt eller fundet, med metadata og langtidsbevaring.', funk: ['Søgning i video, lyd, tekst og billeder', 'Originaler, arbejdskopier og bevaring', 'Metadata og oprindelsesmærkning'], krog: 'Hylde 37 rummer 37 bånd med programmer, der endnu ikke er sendt.' },
+    kort: 'Alt materiale DPS har produceret, købt eller fundet, med metadata og langtidsbevaring.', funk: ['Søgning i video, lyd, tekst og billeder', 'Originaler, arbejdskopier og bevaring', 'Metadata og oprindelsesmærkning'], krog: 'Hylde 37 rummer 31 bånd, som ingen kender rettighederne til. De må bevares, men ikke sendes.' },
   { id: 'vaerkstedet', navn: 'Værkstedet', type: 'Medieforarbejdning', dom: 'medie', ejer: 'teknologi', sim: true, tilgang: 'Saml', klasse: 'B', deps: ['roerposten', 'portvagten', 'magasinet', 'bisidderen'],
     kort: 'Automatiske arbejdsgange for omkodning, teknisk kontrol og undertekster.', funk: ['Omkodning og pakning', 'Teknisk kontrol af billede og lydniveau', 'Undertekster med menneskelig godkendelse'], krog: 'Skånsk sendes altid til to undertekstere, som skal være enige.' },
   { id: 'pladetasken', navn: 'Pladetasken', type: 'Musikstyring', dom: 'medie', ejer: 'lyd', sim: true, tilgang: 'Køb', klasse: 'B', deps: ['roerposten', 'portvagten', 'magasinet'],
     kort: 'Musikbibliotek, playlister, danskandel og indberetning af spillet musik.', funk: ['Playlister og rotation', 'Løbende måling af danskandel', 'Indberetning til rettighedsselskabet Tonekassen'], krog: 'En melodi, som ingen har lagt ind, spilles hver 24. december kl. 03.12.' },
   { id: 'masten', navn: 'Masten', type: 'Playout og distribution', dom: 'send', ejer: 'produktion', sim: true, tilgang: 'Saml', klasse: 'A', deps: ['roerposten', 'portvagten', 'tavlen', 'magasinet'],
-    kort: 'Afvikler alle kanaler og leverer signal til antenne, satellit, kabel og net.', funk: ['Automatisk afvikling efter Tavlens plan', 'Overvågning af billede, lyd og undertekster', 'Reservesignal fra det andet datacenter'], krog: 'Ved udfald vises Pausekartoflen, en levende transmission af en samsøkartoffel.' },
-  { id: 'stroemmen', navn: 'Strømmen', type: 'Streamingplatform', dom: 'send', ejer: 'teknologi', sim: false, tilgang: 'Saml', klasse: 'A', deps: ['roerposten', 'magasinet', 'hjemmel', 'noeglen'],
-    kort: 'Leverer live og on demand til web, apps og smart-tv.', funk: ['Live-kodning og startforfra', 'On demand-katalog og kopibeskyttelse, hvor kontrakten kræver det', 'Styring af flere leveringsnetværk'], krog: 'Kvaliteten sænkes ikke i Skåneland, heller ikke i drillerier.' },
+    kort: 'Afvikler alle kanaler og leverer signal til antenne, satellit, kabel og net.', funk: ['Automatisk afvikling efter Tavlens plan', 'Blanding af live og færdige filer, med regler for overtræk', 'Overvågning af billede, lyd og undertekster', 'Reservesignal fra det andet datacenter'], krog: 'Ved udfald vises Pausekartoflen, en levende transmission af en samsøkartoffel.' },
+  { id: 'stroemmen', navn: 'Strømmen', type: 'Streamingplatform', dom: 'send', ejer: 'teknologi', sim: true, tilgang: 'Saml', klasse: 'A', deps: ['roerposten', 'magasinet', 'hjemmel', 'noeglen'],
+    kort: 'Leverer live og on demand til web, apps og smart-tv og laver on demand af flow.', funk: ['Live-kodning og start forfra', 'Automatisk on demand og klip ud fra mærker i udsendelsen', 'On demand-katalog og kopibeskyttelse, hvor kontrakten kræver det', 'Styring af flere leveringsnetværk'], krog: 'Kvaliteten sænkes ikke i Skåneland, heller ikke i drillerier.' },
   { id: 'sirenen', navn: 'Sirenen', type: 'Beredskabsmeddelelser', dom: 'send', ejer: 'drift', sim: true, tilgang: 'Byg', klasse: 'A', deps: [],
-    kort: 'Afbryder sendefladen og varsler befolkningen, når myndighederne beder om det.', funk: ['Meddelelser pr. region eller for hele landet', 'To personer skal frigive', 'Virker uden resten af it-miljøet'], krog: 'Overvåger også Holger Danskes søvn under Kronborg.' },
+    kort: 'Afbryder sendefladen og varsler befolkningen, når myndighederne beder om det.', funk: ['Meddelelser pr. region eller for hele landet', 'To personer skal frigive', 'Virker uden resten af it-miljøet'], krog: 'Prøves to gange om året. Prøven varsles på forhånd, så ingen ringer og spørger. Det gør de alligevel.' },
   { id: 'forsiden', navn: 'Forsiden', type: 'Udgivelse til web og apps', dom: 'publ', ejer: 'publikum', sim: true, tilgang: 'Saml', klasse: 'A', deps: ['roerposten', 'portvagten', 'magasinet', 'nikket'],
     kort: 'Styrer forsider, artikler, programsider og pushbeskeder på alle digitale flader.', funk: ['Samme indhold til web, Nyt, Se, Lyt og Pjat', 'Redaktionel prioritering af forsiden', 'Push med loft over antal pr. dag'], krog: 'Der må højst være to udråbstegn i døgnet på hele dps.example.' },
+  { id: 'opslaget', navn: 'Opslaget', type: 'Udgivelse til sociale medier', dom: 'publ', ejer: 'publikum', sim: true, tilgang: 'Køb', klasse: 'C', deps: ['roerposten', 'portvagten', 'magasinet', 'hjemmel'],
+    kort: 'Udgiver korte udgaver af historierne på sociale medier og sender publikum tilbage til DPS.', funk: ['Kalender og udgivelse på tværs af platforme', 'Kontrol af rettigheder til hvert opslag', 'Rettelser og tilbagetrækning fra ét sted'], krog: 'Kommentarsporet om vejrforliget bliver lukket hver torsdag kl. 20.' },
   { id: 'noeglen', navn: 'Nøglen', type: 'Publikumslogin og samtykke', dom: 'publ', ejer: 'publikum', sim: false, tilgang: 'Køb', klasse: 'B', deps: ['roerposten'],
-    kort: 'Frivilligt login for borgere, med samtykke og profil på tværs af apps.', funk: ['Login og husstandsprofiler', 'Samtykke og indsigt i egne data', 'Sletning på alle flader'], krog: 'Nisser logger ind med den adresse, de hører til, ikke med navn.' },
+    kort: 'Frivilligt login for borgere, med samtykke og profil på tværs af apps.', funk: ['Login og husstandsprofiler', 'Samtykke og indsigt i egne data', 'Sletning på alle flader'], krog: 'Den hyppigste brugerfejl er borgere, der prøver at logge ind for at klage over login.' },
   { id: 'nikket', navn: 'Nikket', type: 'Anbefalinger', dom: 'publ', ejer: 'publikum', sim: true, tilgang: 'Byg', klasse: 'C', deps: ['roerposten', 'maaleren', 'noeglen'],
     kort: 'Anbefaler programmer efter smag, men også efter public service-formålet.', funk: ['Åben og forklarlig rangering', 'Rugbrødsreglen: hver tredje anbefaling skal være sund', 'Slå personalisering fra med ét klik'], krog: 'Rugbrødsreglen kan ikke slås fra. Den er lov.' },
   { id: 'postkassen', navn: 'Postkassen', type: 'Publikumshenvendelser og klager', dom: 'publ', ejer: 'publikum', sim: true, tilgang: 'Køb', klasse: 'C', deps: ['roerposten', 'portvagten', 'bisidderen'],
@@ -120,13 +122,13 @@ export const systemer = [
   { id: 'bisidderen', navn: 'Bisidderen', type: 'AI-assistance', dom: 'data', ejer: 'teknologi', sim: false, tilgang: 'Saml', klasse: 'C', deps: ['portvagten'],
     kort: 'Fælles adgang til AI-modeller for transskription, resumé, oversættelse og søgning.', funk: ['Godkendte modeller bag én grænseflade', 'Log over brug, model og kilde', 'Forslag, aldrig udgivelse'], krog: 'Må gerne foreslå. Må aldrig sidde for bordenden.' },
   { id: 'husholdningen', navn: 'Husholdningen', type: 'Økonomi, HR og løn', dom: 'virk', ejer: 'drift', sim: true, tilgang: 'Køb', klasse: 'B', deps: ['roerposten', 'portvagten'],
-    kort: 'Budget, regnskab, fakturaer, ansættelser og løn i ét standardsystem.', funk: ['Budget og forbrug pr. direktorat', 'Fakturagodkendelse', 'Løn i kroner og risengrød'], krog: 'Valutatabellen har tre linjer: DKK, EUR og GRØD.' },
+    kort: 'Budget, regnskab, fakturaer, ansættelser og løn i ét standardsystem.', funk: ['Budget og forbrug pr. direktorat', 'Fakturagodkendelse', 'Løn, vagter og tillæg'], krog: 'Færgebilletter til Samsø er husets største udgiftspost under 500 kroner.' },
   { id: 'roerposten', navn: 'Rørposten', type: 'Hændelser og integration', dom: 'fund', ejer: 'teknologi', sim: true, tilgang: 'Saml', klasse: 'A', deps: [],
     kort: 'Fælles rygrad, hvor systemer udgiver hændelser og andre abonnerer.', funk: ['Hændelser med ejer og version', 'API-katalog og adgangsaftaler', 'Kø og genafspilning ved nedbrud'], krog: 'Den fysiske rørpost på Samsø er bevaret som reserve og bruges til wienerbrød.' },
   { id: 'portvagten', navn: 'Portvagten', type: 'Identitet og adgang', dom: 'fund', ejer: 'teknologi', sim: false, tilgang: 'Køb', klasse: 'A', deps: [],
-    kort: 'Login, roller og adgang for medarbejdere, freelancere, systemer og nisser.', funk: ['Ét login med stærk godkendelse', 'Roller og tidsbegrænset adgang', 'Adgang mellem systemer'], krog: 'Nisser kan ikke spærres ude. De registreres derfor som "allerede inde".' },
+    kort: 'Login, roller og adgang for medarbejdere, freelancere, systemer og gæster.', funk: ['Ét login med stærk godkendelse', 'Roller og tidsbegrænset adgang', 'Adgang mellem systemer'], krog: 'Sommerpraktikanter får adgang på dag ét. Det var ikke altid sådan.' },
   { id: 'vagttaarnet', navn: 'Vagttårnet', type: 'Overvågning og servicedesk', dom: 'fund', ejer: 'teknologi', sim: true, tilgang: 'Saml', klasse: 'A', deps: ['portvagten'],
-    kort: 'Viser driftstilstand på tværs og samler hændelser, sager og vagtplan.', funk: ['Målinger, logs og spor fra alle systemer', 'Hændelsesstyring og vagtkald', 'Selvbetjening og servicedesk'], krog: 'Årsagskoden "nisseri" kræver, at grødregnskabet er kontrolleret først.' },
+    kort: 'Viser driftstilstand på tværs og samler hændelser, sager og vagtplan.', funk: ['Målinger, logs og spor fra alle systemer', 'Hændelsesstyring og vagtkald', 'Selvbetjening og servicedesk'], krog: 'Den hyppigste årsagskode er "nogen lavede en lille ændring".' },
 ];
 
 export const haendelser = [
@@ -145,6 +147,14 @@ export const haendelser = [
   { type: 'faktura.godkendt.v1', fra: 'husholdningen', til: ['maaleren'], om: 'En faktura er frigivet til betaling' },
   { type: 'beredskab.aktiveret.v1', fra: 'sirenen', til: ['masten', 'forsiden', 'vagttaarnet'], om: 'En meddelelse til befolkningen er frigivet' },
   { type: 'beredskab.afblaest.v1', fra: 'sirenen', til: ['masten', 'forsiden', 'vagttaarnet'], om: 'Faren er drevet over' },
+  { type: 'kerne.rettet.v1', fra: 'pulten', til: ['forsiden', 'opslaget', 'masten', 'stroemmen'], om: 'En oplysning i en historie er rettet, og udgaverne skal følge med' },
+  { type: 'udgave.klar.v1', fra: 'pulten', til: ['forsiden', 'opslaget', 'masten', 'stroemmen'], om: 'En udgave af en historie er klar til en flade' },
+  { type: 'opslag.udgivet.v1', fra: 'opslaget', til: ['pulten', 'maaleren', 'postkassen'], om: 'En udgave er lagt på sociale medier' },
+  { type: 'udsendelse.sluttet.v1', fra: 'masten', til: ['stroemmen', 'maaleren'], om: 'Et program er slut, og mærkerne for start, slut og indslag er kendt' },
+  { type: 'ondemand.udgivet.v1', fra: 'stroemmen', til: ['tavlen', 'forsiden', 'maaleren'], om: 'Et program eller klip kan ses on demand' },
+  { type: 'udgivelse.aendret.v1', fra: 'tavlen', til: ['stroemmen', 'forsiden'], om: 'Et program har fået en ny udgivelsesmodel' },
+  { type: 'begivenhed.planlagt.v1', fra: 'noegleskabet', til: ['tavlen', 'stroemmen', 'forsiden', 'pulten'], om: 'Et live event er godkendt med flader og ressourcer' },
+  { type: 'afvikling.forskudt.v1', fra: 'masten', til: ['tavlen', 'forsiden', 'stroemmen'], om: 'Live trækker ud, og resten af aftenen har fået nye tider' },
   { type: 'drift.aendret.v1', fra: 'vagttaarnet', til: ['maaleren'], om: 'Et system har skiftet driftstilstand' },
 ];
 
@@ -153,6 +163,9 @@ export const haendelser = [
 const p = (id, titel, kilde, genre, min, scene, rug, om, x = {}) => ({ id, titel, kilde, genre, min, scene, rug, om, alder: 0, qc: true, tekst: true, visn: null, udloeber: null, flex: false, ...x });
 export const programmer = [
   p('kvart', 'Kvart i Syv', 'egen', 'Nyheder', 35, 'studie', 5, 'Dagens vigtigste nyheder. Sendes kl. 18.45, som navnet siger.'),
+  p('pokalfinale', 'Pokalfinalen i håndbold', 'egen', 'Sport', 90, 'sport', 2, 'Direkte fra Viborg. Kan ende i forlænget spilletid.', { event: true, tekst: true }),
+  p('stormflod', 'Stormflod: direkte', 'regional', 'Nyheder', 40, 'boelge', 5, 'Ekstraudsendelse fra vestkysten.', { event: true, flex: true }),
+  p('udfyld', 'Kort pause med trailere', 'egen', 'Præsentation', 5, 'kort', 0, 'Fylder hullet, når live flytter rundt på aftenen.', { event: true, flex: true }),
   p('morgenvagten', 'Morgenvagten', 'egen', 'Nyheder', 180, 'studie', 3, 'Nyheder, gæster og kaffe af svingende kvalitet.', { flex: true }),
   p('nytkort', 'DPS Nyt kort', 'egen', 'Nyheder', 30, 'studie', 4, 'Overblikket på den tid, du har.', { flex: true }),
   p('doegnet', 'Døgnet rundt', 'egen', 'Nyheder', 120, 'studie', 3, 'Løbende nyheder med samme skilt i baggrunden.', { flex: true }),
@@ -171,11 +184,11 @@ export const programmer = [
   p('gartenhaus', 'Das Gartenhaus', 'indkøb', 'Drama', 60, 'have', 2, 'Tysk familiedrama om et skel.', { alder: 7, visn: 0, udloeber: '2027-02-28' }),
   p('fyr', 'The Lighthouse Accountants', 'indkøb', 'Underholdning', 30, 'faerge', 1, 'Skotsk komedie om revision på yderst vanskelige adresser.', { alder: 7, visn: 12, udloeber: '2028-01-31', tekst: false }),
   p('vaadvinter', 'Den våde vinter 1658', 'egen', 'Dokumentar', 60, 'is', 5, 'Hvorfor isen aldrig lagde sig, og hvad det betød for Skåneland.'),
-  p('nisseforliget', 'Nisseforliget 1899', 'egen', 'Dokumentar', 60, 'nisse', 5, 'Historien om Danmarks ældste overenskomst med usynlig modpart.'),
+  p('forliget', 'Overenskomsten', 'egen', 'Dokumentar', 60, 'debat', 5, 'Historien om en forhandling, der varede 31 døgn og endte med en kage.'),
   p('mosen', 'Mosen indefra', 'egen', 'Natur', 60, 'mose', 4, 'Naturserie optaget nedefra og op.'),
   p('traktor', 'Hele landet slår græs', 'egen', 'Langsom-tv', 120, 'have', 3, 'Tolv timers græsslåning uden kommentator. Kritikerrost.', { flex: true }),
   p('koncert', 'Koncert fra Domkirken', 'egen', 'Musik', 90, 'orkester', 4, 'DPS Symfonikerne og Koret i Lund Domkirke.', { flex: true }),
-  p('hylde37', 'Mysteriet på Hylde 37', 'egen', 'Dokumentar', 60, 'arkiv', 5, 'Om de bånd, som ingen må høre endnu.'),
+  p('hylde37', 'Mysteriet på Hylde 37', 'egen', 'Dokumentar', 60, 'arkiv', 5, 'Jagten på dem, der har rettighederne til 37 bånd uden papirer.'),
   p('bent', 'Nissen Bent på arbejde', 'egen', 'Børn', 30, 'nisse', 4, 'Bent prøver et nyt job i hvert afsnit og bliver venligt fyret.'),
   p('kutter', 'Kutteren Kirsten', 'ekstern', 'Børn', 30, 'skib', 3, 'En lille kutter med store meninger.'),
   p('taelmed', 'Tæl med fårene', 'egen', 'Børn', 30, 'faar', 5, 'Matematik for de mindste. Fårene er meget tålmodige.'),
@@ -200,7 +213,7 @@ export const programmer = [
 export const sendeplan = {
   et: '06:00 morgenvagten|10:00 traktor|12:00 nytkort|12:30 thistlewood|13:30 kartoffeldysten|14:30 toldboden|15:30 haveskuret|16:30 faerge|17:15 hammeren|18:00 syvpaastribe|18:45 kvart|19:20 vejrforliget|20:00 kartoffeldysten|21:00 slusen|22:00 nytkort|22:30 fjeldpolitiet|23:30 toldboden|24:30 kartoffel',
   nu: '06:00 morgenvagten|10:00 doegnet|12:00 nytkort|13:00 doegnet|17:00 grundlag|18:00 doegnet|18:45 kvart|19:20 doegnet|21:00 grundlag|22:00 nytkort|23:00 doegnet',
-  lup: '06:00 traktor|10:00 mosen|11:00 vaadvinter|12:00 koncert|14:00 nisseforliget|15:00 mosen|16:00 hylde37|17:00 vaadvinter|18:00 mosen|19:00 nisseforliget|20:00 vaadvinter|21:00 gartenhaus|22:00 hylde37|23:00 koncert|25:00 kartoffel',
+  lup: '06:00 traktor|10:00 mosen|11:00 vaadvinter|12:00 koncert|14:00 forliget|15:00 mosen|16:00 hylde37|17:00 vaadvinter|18:00 mosen|19:00 forliget|20:00 vaadvinter|21:00 gartenhaus|22:00 hylde37|23:00 koncert|25:00 kartoffel',
   pjat: '06:00 taelmed|06:30 kutter|07:00 bent|07:30 monsterskole|08:00 taelmed|08:30 kutter|09:00 bent|09:30 monsterskole|10:00 kutter|10:30 taelmed|11:00 bent|11:30 kutter|12:00 monsterskole|12:30 taelmed|13:00 bent|13:30 kutter|14:00 taelmed|14:30 monsterskole|15:00 bent|15:30 kutter|16:00 taelmed|16:30 bent|17:00 monsterskole|17:30 kutter|18:00 bent|18:30 taelmed|19:00 kutter|19:30 bent|20:00 pjatsover',
   ord: '06:00 ordetsmorgen|09:00 spoerg|11:45 fiskeri|12:00 ordetsmorgen|15:00 spoerg|17:45 fiskeri|18:00 ordetsmorgen|21:00 spoerg|23:45 fiskeri|24:00 natradio',
   stroem: '06:00 stroemmorgen|10:00 ingenting|14:00 stroemmorgen|18:00 ingenting|22:00 natradio',

@@ -13,7 +13,6 @@ DPS bruger data til at forstå, om alle får noget ud af deres Fællesbidrag. Da
 | **Udsendelse** | Masten | Hvad der faktisk blev sendt |
 | **Borger** | Nøglen | Frivillig profil og samtykke |
 | **Medarbejder** | Husholdningen | Ansættelse og organisation |
-| **Nisse** | Husholdningen | Bygning og skål |
 
 Hvert begreb har ét system som kilde. Andre må gemme en kopi, men aldrig rette i den.
 
@@ -44,7 +43,7 @@ Al brug af AI-modeller går gennem Bisidderen. Det giver ét sted at vælge mode
 | Syntetiske værter i nyheder | Nej | |
 | Automatisk udgivelse | Nej | |
 | Analyse af anonyme kilder | Nej | Teknisk spærret |
-| Analyse af Fremtidsarkivet | Nej | Fremtidsprotokollen |
+| Analyse af materiale med ukendte rettigheder | Nej | Rettigheder skal afklares først |
 
 Nye former for brug godkendes af Data- og AI-rådet. AI-forslag gemmes med model, tidspunkt og kilde, så de kan spores.
 

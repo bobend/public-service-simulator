@@ -44,15 +44,28 @@ Beslutningerne er korte og kan ændres. En ny beslutning erstatter en gammel, me
 **Fravalgt:** En hensigtserklæring på intranettet.
 **Konsekvens:** Enkelte klik færre. Fordøjelsen er god.
 
-## B-08: Risengrød er en valuta
+## B-08: Én kerne, mange udgaver
 
-**Valgt:** Husholdningen håndterer grød som valuta med kursen 1 GRØD = 1 liter.
-**Fravalgt:** Et selvstændigt nissesystem.
-**Konsekvens:** Standardsystemet kan bruges uden tilpasning. Revisionen har bedt om en forklaring og fået en skål.
+**Valgt:** En historie har én fælles kerne med fakta, kilder, materiale og rettigheder. Tv, radio, web og sociale medier får hver sin udgave, som peger på kernen.
+**Fravalgt:** At kopiere historien til hver redaktion og at udgive præcis det samme overalt.
+**Konsekvens:** En rettelse kan følges til alle flader. Redaktionerne skal være enige om, hvem der ejer kernen. Se [indholdsmodellen](indholdsmodel.md).
+
+## B-09: On demand planlægges sammen med flow
+
+**Valgt:** Hvert program har en udgivelsesmodel: digital først, samtidig, afledt af flow, altid tilgængelig eller kun flow. Strømmen udleder automatisk on demand af udsendelser, hvor modellen siger det.
+**Fravalgt:** Manuel eksport efter udsendelsen og en særskilt digital plan.
+**Konsekvens:** Kvart i Syv kan ses få minutter efter udsendelsen. Mærkningen af start, slut og indslag skal være korrekt i udsendelsesøjeblikket. Se [planlægning](planlaegning.md).
+
+## B-10: Live kan altid trække ud
+
+**Valgt:** Enhver liveudsendelse har en regel for overtræk, før den går i luften. Masten beregner følgerne for resten af aftenen og sender nye tider til alle flader.
+**Fravalgt:** At vagthavende retter sendeplanen i hånden på hver flade.
+**Konsekvens:** Guide, on demand og optagelser følger med. Planlæggere skal vælge ankerpunkter på forhånd. Se [live og events](live-og-events.md).
 
 ## Åbne beslutninger
 
 - Skal de regionale redaktioner have fuldt lokalt playout eller kun en nødløsning?
+- Hvor meget må en udgave til sociale medier afvige fra kernen, før den er en ny historie?
 - Skal Strømmen bygges af DPS selv eller deles med andre public service-medier?
 - Hvor længe skal afspilningsdata gemmes?
 - Skal FM bevares som beredskab efter 2030?

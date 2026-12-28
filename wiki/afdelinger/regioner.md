@@ -11,6 +11,18 @@ Syv redaktioner laver lokal radio og regionale nyheder. De sender selv fra kl. 6
 
 ## Enheder
 
+```mermaid
+flowchart LR
+  d["DPS Regioner<br/>385 ansatte"]
+  d --> e0["Redaktion Nordjylland"]
+  d --> e1["Redaktion Midtjylland"]
+  d --> e2["Redaktion Syddanmark"]
+  d --> e3["Redaktion Sjælland"]
+  d --> e4["Redaktion Hovedstaden"]
+  d --> e5["Redaktion Skåneland"]
+  d --> e6["Redaktion Dogger"]
+```
+
 | Enhed | Funktion |
 |---|---|
 | **Redaktion Nordjylland** | Aalborg. Sender dagligt vindens navn. Den hedder som regel Preben. |

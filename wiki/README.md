@@ -1,15 +1,15 @@
 # Wiki om DPS og den verden, DPS sender i
 
-Dansk Public Service (DPS) er en opdigtet dansk public service-virksomhed med tv, radio, web og apps. Den ligger i en opdigtet udgave af Danmark, hvor historien tog en anden drejning i vinteren 1658. Cirka 80 % af verden er realistisk. Resten er humor, absurditeter og lidt magi, som alle i universet behandler med fuldkommen administrativ alvor.
+Dansk Public Service (DPS) er en opdigtet dansk public service-virksomhed med tv, radio, web og apps. Den ligger i en opdigtet udgave af Danmark, hvor historien tog en anden drejning i vinteren 1658. Cirka 90 % af verden er realistisk. Resten er humor og absurditeter, som alle i universet behandler med fuldkommen administrativ alvor. Formålet er at have et sammenhængende sted at afprøve arkitekturidéer.
 
 Alle personer, tal, programmer og hændelser er opdigtede. Eventuelle sammenfald med virkelige personer eller organisationer er tilfældige.
 
 ## Verden
 - [Danmarks alternative historie](historie.md)
 - [Landet i dag](landet.md): styre, regioner, vejr og hverdag
-- [Nisserne](nisserne.md): Danmarks ældste overenskomst
-- [Fremtidsarkivet](fremtidsarkivet.md): de 37 bånd på Hylde 37
-- [Holger Danske og beredskabet](holger-danske.md)
+- [Hylde 37](hylde-37.md): bånd uden papirer
+- [Beredskab](beredskab.md)
+- [Traditioner på DPS](traditioner.md)
 
 ## Virksomheden
 - [Om DPS](dps.md): formål, kontrakt, finansiering og historie
@@ -30,5 +30,5 @@ Alle personer, tal, programmer og hændelser er opdigtede. Eventuelle sammenfald
 - [DPS Drift og Økonomi](afdelinger/drift.md)
 
 ## For os, der skriver
-- [Skriveguide til universet](skriveguide.md): 80/20-reglen, kanon og tone
+- [Skriveguide til universet](skriveguide.md): 90/10-reglen, kanon og tone
 - [It-arkitekturen](../arkitektur/README.md)

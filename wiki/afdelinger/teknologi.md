@@ -11,6 +11,18 @@ DPS Teknologi bygger og driver it og medieteknologi. Organisationen består af p
 
 ## Enheder
 
+```mermaid
+flowchart LR
+  d["DPS Teknologi<br/>310 ansatte"]
+  d --> e0["Arkitektur og integration"]
+  d --> e1["Platform og drift"]
+  d --> e2["Medieteknologi"]
+  d --> e3["Data og AI"]
+  d --> e4["Cybersikkerhed"]
+  d --> e5["Digital arbejdsplads"]
+  d --> e6["Automatisering"]
+```
+
 | Enhed | Funktion |
 |---|---|
 | **Arkitektur og integration** | Ejer målarkitekturen og Rørposten. |
@@ -19,7 +31,7 @@ DPS Teknologi bygger og driver it og medieteknologi. Organisationen består af p
 | **Data og AI** | Dataplatform, analyser og Bisidderen. |
 | **Cybersikkerhed** | Adgang, overvågning og hændelseshåndtering. |
 | **Digital arbejdsplads** | Pc, telefon, samarbejde og servicedesk. |
-| **Nisseliaison** | To ansatte og en skål. Forebygger uforklarlige driftsforstyrrelser. |
+| **Automatisering** | Fjerner manuelle trin og de regneark, der dækker over dem. |
 
 ## Hverdagen
 
@@ -44,6 +56,6 @@ Teams tager selv vagten for de systemer, de bygger. Arkitektur og integration ho
 
 ## Kendt for
 
-Nisseliaison har den laveste omkostning pr. forebygget nedbrud i hele organisationen: 14 liter grød om ugen.
+Arkitekturens åbne hus har løst flere integrationsproblemer end nogen workshop. Bollerne får en del af æren.
 
 [Tilbage til organisationen](../organisation.md)

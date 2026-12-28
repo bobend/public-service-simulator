@@ -58,4 +58,3 @@ Det kan prøves i simulatoren: Slå Rørposten fra i Vagttårnet, udgiv noget, o
 | Tonekassen | Spillet musik | Daglig indberetning fra Pladetasken |
 | Myndigheder | Varsling | Særskilt, dobbelt forbindelse til Sirenen |
 | Rigsdagen | Det vedtagne vejr | Underskrevet dokument, torsdag aften |
-| Kronborg | Holger-niveau | Måling hvert 10. sekund |

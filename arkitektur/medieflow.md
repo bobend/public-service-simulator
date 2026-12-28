@@ -56,4 +56,4 @@ Radio er live som udgangspunkt. Pladetasken leverer playlister, studiet styrer u
 | Oprindelse | C2PA-mærkning af billeder og video | Publikum kan se, hvor materiale kommer fra |
 | Radio | DAB+, FM som beredskab, og streaming | Dækning, også når mobilnettet er nede |
 
-Fremtidsarkivet er en undtagelse: Materialet registreres og bevares, men må ikke afspilles, analyseres eller transskriberes. Heller ikke af en maskine.
+Materialet på [Hylde 37](../wiki/hylde-37.md) er en undtagelse: Det bevares, men må ikke afspilles, deles eller analyseres, før rettighederne er afklaret.

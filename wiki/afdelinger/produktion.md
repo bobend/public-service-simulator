@@ -11,6 +11,16 @@ DPS Produktion ejer studier, udstyr og sendeafvikling. Afdelingen er intern leve
 
 ## Enheder
 
+```mermaid
+flowchart LR
+  d["DPS Produktion<br/>540 ansatte"]
+  d --> e0["Studier"]
+  d --> e1["OB og feltproduktion"]
+  d --> e2["Post, grafik og undertekster"]
+  d --> e3["Scenografi, kostume og rekvisit"]
+  d --> e4["Sendeafviklingen"]
+```
+
 | Enhed | Funktion |
 |---|---|
 | **Studier** | Ni tv-studier og 34 radiostudier. |
@@ -31,7 +41,7 @@ Sendeafviklingen er bemandet døgnet rundt med tre vagthold. En vagthavende har 
 
 ## Systemer, afdelingen ejer
 
-- [Nøgleskabet](../../arkitektur/systemkatalog.md#noegleskabet): ressource- og studiebooking
+- [Nøgleskabet](../../arkitektur/systemkatalog.md#noegleskabet): events og ressourcer
 - [Masten](../../arkitektur/systemkatalog.md#masten): playout og distribution
 
 ## Kendt for

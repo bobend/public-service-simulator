@@ -6,7 +6,7 @@ export const afdelingstekster = {
     samspil: ['Får kontrakttal fra Måleren hvert kvartal.', 'Lytternes Ombud henter klager i Postkassen, men svarer uafhængigt af direktionen.', 'Sekretariatet godkender øvelsesplanen for Sirenen.'],
     kendt: 'Direktionslokalet har et rundt bord, så ingen sidder for bordenden. Der er alligevel altid én stol, som ingen sætter sig i.' },
   nyheder: {
-    intro: 'DPS Nyheder leverer nyheder til alle flader. Redaktionen arbejder efter princippet "én historie, flere formater": en historie oprettes én gang og udkommer som tv-indslag, radioindslag, artikel og eventuelt push.',
+    intro: 'DPS Nyheder leverer nyheder til alle flader. Redaktionen arbejder efter princippet "én historie, flere formater": en historie har én fælles kerne og udkommer i udgaver til tv, radio, web og sociale medier.',
     dag: 'Redaktionsmøder kl. 7.30, 13.00 og 17.15. Det sidste møde låser køreplanen til Kvart i Syv, som går i luften kl. 18.45. Torsdag eftermiddag er reserveret til vejrforliget.',
     samspil: ['Kilden modtager tip og telegrammer, som kontrolleres af Verificering og data.', 'Pulten samler historier og køreplaner. En anden end forfatteren skal godkende.', 'DPS Regioner deler historier med Centralredaktionen begge veje.'],
     kendt: 'Vejrredaktionen har to værter på skærmen: én, der læser det vedtagne vejr op, og én, der kigger ud ad vinduet.' },
@@ -39,10 +39,10 @@ export const afdelingstekster = {
     intro: 'DPS Teknologi bygger og driver it og medieteknologi. Organisationen består af produktteams, som ejer deres systemer fra idé til drift, og platformteams, som gør det let at gøre det rigtige.',
     dag: 'Teams tager selv vagten for de systemer, de bygger. Arkitektur og integration holder åbent hus hver onsdag, hvor alle kan få en beslutning eller en bolle.',
     samspil: ['Rørposten forbinder alle systemer.', 'Vagttårnet viser drift på tværs, også fra DPS Produktion.', 'Hvert forretningssystem har en systemejer i den afdeling, der bruger det.'],
-    kendt: 'Nisseliaison har den laveste omkostning pr. forebygget nedbrud i hele organisationen: 14 liter grød om ugen.' },
+    kendt: 'Arkitekturens åbne hus har løst flere integrationsproblemer end nogen workshop. Bollerne får en del af æren.' },
   drift: {
     intro: 'DPS Drift og Økonomi sørger for penge, mennesker, aftaler, bygninger og beredskab. Standardprocesser er en dyd, bortset fra færgen.',
-    dag: 'Fakturaer betales hver fredag. Løn udbetales sidste bankdag i måneden. Risengrød udbetales den 24. december og derudover efter lokal aftale.',
+    dag: 'Fakturaer betales hver fredag. Løn udbetales sidste bankdag i måneden.',
     samspil: ['Husholdningen er fælles for økonomi, HR og løn.', 'Hjemmel bruges af jura, indkøb, planlægning og streaming.', 'Beredskab og Sendeafviklingen øver Sirenen den første onsdag i maj og november.'],
     kendt: 'M/F Sendefladen er bogført som både transportmiddel, mødelokale og kantine.' },
 };

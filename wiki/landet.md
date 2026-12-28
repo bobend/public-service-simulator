@@ -40,8 +40,6 @@ Siden Vejrloven i 1974 har Rigsdagen vedtaget den kommende uges vejr hver torsda
 
 Forliget har ingen dokumenteret virkning på vejret. Til gengæld har det en stor virkning på seertallet.
 
-## Hvad der er magisk, og hvad der ikke er
+## Hvad der er skævt, og hvad der ikke er
 
-Kun fem ting i universet bryder med virkeligheden: [nisserne](nisserne.md), [Fremtidsarkivet](fremtidsarkivet.md), [Holger Danske](holger-danske.md), havfolkene ved Dogger og øen Dogger selv. Alt andet absurd er menneskeskabt og som regel vedtaget i et udvalg.
-
-Havfolkene er få, høflige og svære at citere, fordi deres breve opløses. De er skattepligtige, men kun ved højvande.
+Kun Dogger bryder med naturens orden. Vejrforliget, hovedsædet på Samsø og resten af det absurde er menneskeskabt og som regel vedtaget i et udvalg.

@@ -11,6 +11,16 @@ DPS Publikum og Flader har ansvar for mødet med borgerne: kanalplaner, web, app
 
 ## Enheder
 
+```mermaid
+flowchart LR
+  d["DPS Publikum og Flader<br/>210 ansatte"]
+  d --> e0["Kanalplanlægning"]
+  d --> e1["Digitale produkter"]
+  d --> e2["Publikumsindsigt"]
+  d --> e3["Publikumskontakt"]
+  d --> e4["Tilgængelighed"]
+```
+
 | Enhed | Funktion |
 |---|---|
 | **Kanalplanlægning** | Beslutter hvad der sendes hvornår, på tværs af flow og on demand. |
@@ -33,6 +43,7 @@ Kanalplanlægningen låser tv-planen 14 dage før udsendelse, men ændrer den st
 
 - [Tavlen](../../arkitektur/systemkatalog.md#tavlen): kanal- og udgivelsesplan
 - [Forsiden](../../arkitektur/systemkatalog.md#forsiden): udgivelse til web og apps
+- [Opslaget](../../arkitektur/systemkatalog.md#opslaget): udgivelse til sociale medier
 - [Nøglen](../../arkitektur/systemkatalog.md#noeglen): publikumslogin og samtykke
 - [Nikket](../../arkitektur/systemkatalog.md#nikket): anbefalinger
 - [Postkassen](../../arkitektur/systemkatalog.md#postkassen): publikumshenvendelser og klager

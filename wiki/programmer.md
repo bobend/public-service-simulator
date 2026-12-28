@@ -15,6 +15,9 @@ Indkøbte programmer skal igennem kontrakt, levering, teknisk kontrol og tekstni
 | Titel | Genre | Kilde | Om programmet |
 |---|---|---|---|
 | **Kvart i Syv** | Nyheder | Egen | Dagens vigtigste nyheder. Sendes kl. 18.45, som navnet siger. |
+| **Pokalfinalen i håndbold** | Sport | Egen | Direkte fra Viborg. Kan ende i forlænget spilletid. |
+| **Stormflod: direkte** | Nyheder | Regional | Ekstraudsendelse fra vestkysten. |
+| **Kort pause med trailere** | Præsentation | Egen | Fylder hullet, når live flytter rundt på aftenen. |
 | **Morgenvagten** | Nyheder | Egen | Nyheder, gæster og kaffe af svingende kvalitet. |
 | **DPS Nyt kort** | Nyheder | Egen | Overblikket på den tid, du har. |
 | **Døgnet rundt** | Nyheder | Egen | Løbende nyheder med samme skilt i baggrunden. |
@@ -33,11 +36,11 @@ Indkøbte programmer skal igennem kontrakt, levering, teknisk kontrol og tekstni
 | **Das Gartenhaus** | Drama | Indkøb | Tysk familiedrama om et skel. |
 | **The Lighthouse Accountants** | Underholdning | Indkøb | Skotsk komedie om revision på yderst vanskelige adresser. |
 | **Den våde vinter 1658** | Dokumentar | Egen | Hvorfor isen aldrig lagde sig, og hvad det betød for Skåneland. |
-| **Nisseforliget 1899** | Dokumentar | Egen | Historien om Danmarks ældste overenskomst med usynlig modpart. |
+| **Overenskomsten** | Dokumentar | Egen | Historien om en forhandling, der varede 31 døgn og endte med en kage. |
 | **Mosen indefra** | Natur | Egen | Naturserie optaget nedefra og op. |
 | **Hele landet slår græs** | Langsom-tv | Egen | Tolv timers græsslåning uden kommentator. Kritikerrost. |
 | **Koncert fra Domkirken** | Musik | Egen | DPS Symfonikerne og Koret i Lund Domkirke. |
-| **Mysteriet på Hylde 37** | Dokumentar | Egen | Om de bånd, som ingen må høre endnu. |
+| **Mysteriet på Hylde 37** | Dokumentar | Egen | Jagten på dem, der har rettighederne til 37 bånd uden papirer. |
 | **Nissen Bent på arbejde** | Børn | Egen | Bent prøver et nyt job i hvert afsnit og bliver venligt fyret. |
 | **Kutteren Kirsten** | Børn | Ekstern | En lille kutter med store meninger. |
 | **Tæl med fårene** | Børn | Egen | Matematik for de mindste. Fårene er meget tålmodige. |

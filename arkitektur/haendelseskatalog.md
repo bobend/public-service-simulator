@@ -20,6 +20,14 @@ Simulatoren udveksler præcis disse hændelser. Åbn Rørposten i simulatoren fo
 | `faktura.godkendt.v1` | Husholdningen | Måleren | En faktura er frigivet til betaling |
 | `beredskab.aktiveret.v1` | Sirenen | Masten, Forsiden, Vagttårnet | En meddelelse til befolkningen er frigivet |
 | `beredskab.afblaest.v1` | Sirenen | Masten, Forsiden, Vagttårnet | Faren er drevet over |
+| `kerne.rettet.v1` | Pulten | Forsiden, Opslaget, Masten, Strømmen | En oplysning i en historie er rettet, og udgaverne skal følge med |
+| `udgave.klar.v1` | Pulten | Forsiden, Opslaget, Masten, Strømmen | En udgave af en historie er klar til en flade |
+| `opslag.udgivet.v1` | Opslaget | Pulten, Måleren, Postkassen | En udgave er lagt på sociale medier |
+| `udsendelse.sluttet.v1` | Masten | Strømmen, Måleren | Et program er slut, og mærkerne for start, slut og indslag er kendt |
+| `ondemand.udgivet.v1` | Strømmen | Tavlen, Forsiden, Måleren | Et program eller klip kan ses on demand |
+| `udgivelse.aendret.v1` | Tavlen | Strømmen, Forsiden | Et program har fået en ny udgivelsesmodel |
+| `begivenhed.planlagt.v1` | Nøgleskabet | Tavlen, Strømmen, Forsiden, Pulten | Et live event er godkendt med flader og ressourcer |
+| `afvikling.forskudt.v1` | Masten | Tavlen, Forsiden, Strømmen | Live trækker ud, og resten af aftenen har fået nye tider |
 | `drift.aendret.v1` | Vagttårnet | Måleren | Et system har skiftet driftstilstand |
 
 `beredskab.*` leveres til Masten og Forsiden ad Sirenens egen linje. De når derfor frem, selv om Rørposten er nede.

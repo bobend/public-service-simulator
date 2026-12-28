@@ -1,7 +1,7 @@
 <!-- Denne fil er genereret af tools/build.mjs. Ret i data/ i stedet. -->
 # Systemkatalog
 
-DPS har 23 systemer i 8 domæner. 17 af dem kan prøves i simulatoren.
+DPS har 24 systemer i 8 domæner. 20 af dem kan prøves i simulatoren.
 
 | System | Hvad er det? | Domæne | Ejer | Tilgang | Klasse |
 |---|---|---|---|---|---|
@@ -11,7 +11,7 @@ DPS har 23 systemer i 8 domæner. 17 af dem kan prøves i simulatoren.
 | [Kurven](#kurven) | Bestilling og indkøb af programmer | Planlægning og rettigheder | DPS Indhold | Køb | C |
 | [Hjemmel](#hjemmel) | Rettigheder og kontrakter | Planlægning og rettigheder | DPS Drift og Økonomi | Saml | B |
 | [Tavlen](#tavlen) | Kanal- og udgivelsesplan | Planlægning og rettigheder | DPS Publikum og Flader | Køb | A |
-| [Nøgleskabet](#noegleskabet) | Ressource- og studiebooking | Medieproduktion | DPS Produktion | Køb | C |
+| [Nøgleskabet](#noegleskabet) | Events og ressourcer | Medieproduktion | DPS Produktion | Saml | B |
 | [Magasinet](#magasinet) | Mediebibliotek og arkiv | Medieproduktion | DPS Teknologi | Køb | A |
 | [Værkstedet](#vaerkstedet) | Medieforarbejdning | Medieproduktion | DPS Teknologi | Saml | B |
 | [Pladetasken](#pladetasken) | Musikstyring | Medieproduktion | DPS Lyd og Musik | Køb | B |
@@ -19,6 +19,7 @@ DPS har 23 systemer i 8 domæner. 17 af dem kan prøves i simulatoren.
 | [Strømmen](#stroemmen) | Streamingplatform | Udsendelse | DPS Teknologi | Saml | A |
 | [Sirenen](#sirenen) | Beredskabsmeddelelser | Udsendelse | DPS Drift og Økonomi | Byg | A |
 | [Forsiden](#forsiden) | Udgivelse til web og apps | Publikum | DPS Publikum og Flader | Saml | A |
+| [Opslaget](#opslaget) | Udgivelse til sociale medier | Publikum | DPS Publikum og Flader | Køb | C |
 | [Nøglen](#noeglen) | Publikumslogin og samtykke | Publikum | DPS Publikum og Flader | Køb | B |
 | [Nikket](#nikket) | Anbefalinger | Publikum | DPS Publikum og Flader | Byg | C |
 | [Postkassen](#postkassen) | Publikumshenvendelser og klager | Publikum | DPS Publikum og Flader | Køb | C |
@@ -47,7 +48,7 @@ Fra tip til færdig historie.
 
 Ejer: [DPS Nyheder](../wiki/afdelinger/nyheder.md). Tilgang: Saml. Klasse: B, forretningskritisk. Afhænger af: [Rørposten](#roerposten), [Portvagten](#portvagten), [Bisidderen](#bisidderen).
 
-*Havfolk regnes som mundtlige kilder, fordi deres breve er opløst ved modtagelsen.*
+*Tip fra Dogger kommer i bølger, cirka to gange i døgnet.*
 
 <a id="pulten"></a>
 
@@ -55,7 +56,8 @@ Ejer: [DPS Nyheder](../wiki/afdelinger/nyheder.md). Tilgang: Saml. Klasse: B, fo
 
 **Redaktionssystem.** Redaktionens fælles arbejdsbord: historier, vinkler, godkendelse og køreplaner.
 
-- Én historie, flere formater: tv, radio, web og push
+- Fælles kerne med fakta, materiale og rettigheder
+- Udgaver til tv, radio, web, push og sociale medier
 - Godkendelse med to par øjne
 - Køreplaner til nyhedsudsendelser med tidsberegning
 
@@ -116,6 +118,7 @@ Ejer: [DPS Drift og Økonomi](../wiki/afdelinger/drift.md). Tilgang: Saml. Klass
 **Kanal- og udgivelsesplan.** Den samlede plan for alle kanaler og for udgivelse on demand.
 
 - Sendeplaner for tv og radio
+- Udgivelsesplan for on demand med model pr. program
 - Kontrol af rettigheder, teknik, varighed og aldersgrænse
 - Programoversigt til web, apps og aviser
 
@@ -131,13 +134,13 @@ Filer, studier og arkiv.
 
 ### Nøgleskabet
 
-**Ressource- og studiebooking.** Booker studier, hold, udstyr, OB-vogne og en kutter.
+**Events og ressourcer.** Planlægger live events og booker studier, hold, OB-vogne og en kutter.
 
-- Kalender for studier og udstyr
-- Vagtplaner for produktionshold
-- Konfliktkontrol
+- Eventplan med flader, produktion og plan B
+- Kalender for studier, hold og udstyr
+- Konfliktkontrol på tværs af redaktioner
 
-Ejer: [DPS Produktion](../wiki/afdelinger/produktion.md). Tilgang: Køb. Klasse: C, vigtig. Afhænger af: [Rørposten](#roerposten), [Portvagten](#portvagten).
+Ejer: [DPS Produktion](../wiki/afdelinger/produktion.md). Tilgang: Saml. Klasse: B, forretningskritisk. Afhænger af: [Rørposten](#roerposten), [Portvagten](#portvagten), [Hjemmel](#hjemmel).
 
 *Studie 5 kan ikke bookes i julen. Det er optaget, men ingen har booket det.*
 
@@ -153,7 +156,7 @@ Ejer: [DPS Produktion](../wiki/afdelinger/produktion.md). Tilgang: Køb. Klasse:
 
 Ejer: [DPS Teknologi](../wiki/afdelinger/teknologi.md). Tilgang: Køb. Klasse: A, sendekritisk. Afhænger af: [Rørposten](#roerposten), [Portvagten](#portvagten).
 
-*Hylde 37 rummer 37 bånd med programmer, der endnu ikke er sendt.*
+*Hylde 37 rummer 31 bånd, som ingen kender rettighederne til. De må bevares, men ikke sendes.*
 
 <a id="vaerkstedet"></a>
 
@@ -194,6 +197,7 @@ Signalet ud til befolkningen.
 **Playout og distribution.** Afvikler alle kanaler og leverer signal til antenne, satellit, kabel og net.
 
 - Automatisk afvikling efter Tavlens plan
+- Blanding af live og færdige filer, med regler for overtræk
 - Overvågning af billede, lyd og undertekster
 - Reservesignal fra det andet datacenter
 
@@ -205,9 +209,10 @@ Ejer: [DPS Produktion](../wiki/afdelinger/produktion.md). Tilgang: Saml. Klasse:
 
 ### Strømmen
 
-**Streamingplatform.** Leverer live og on demand til web, apps og smart-tv.
+**Streamingplatform.** Leverer live og on demand til web, apps og smart-tv og laver on demand af flow.
 
-- Live-kodning og startforfra
+- Live-kodning og start forfra
+- Automatisk on demand og klip ud fra mærker i udsendelsen
 - On demand-katalog og kopibeskyttelse, hvor kontrakten kræver det
 - Styring af flere leveringsnetværk
 
@@ -227,7 +232,7 @@ Ejer: [DPS Teknologi](../wiki/afdelinger/teknologi.md). Tilgang: Saml. Klasse: A
 
 Ejer: [DPS Drift og Økonomi](../wiki/afdelinger/drift.md). Tilgang: Byg. Klasse: A, sendekritisk. Afhænger af: ingen andre systemer.
 
-*Overvåger også Holger Danskes søvn under Kronborg.*
+*Prøves to gange om året. Prøven varsles på forhånd, så ingen ringer og spørger. Det gør de alligevel.*
 
 ## Publikum
 
@@ -247,6 +252,20 @@ Ejer: [DPS Publikum og Flader](../wiki/afdelinger/publikum.md). Tilgang: Saml. K
 
 *Der må højst være to udråbstegn i døgnet på hele dps.example.*
 
+<a id="opslaget"></a>
+
+### Opslaget
+
+**Udgivelse til sociale medier.** Udgiver korte udgaver af historierne på sociale medier og sender publikum tilbage til DPS.
+
+- Kalender og udgivelse på tværs af platforme
+- Kontrol af rettigheder til hvert opslag
+- Rettelser og tilbagetrækning fra ét sted
+
+Ejer: [DPS Publikum og Flader](../wiki/afdelinger/publikum.md). Tilgang: Køb. Klasse: C, vigtig. Afhænger af: [Rørposten](#roerposten), [Portvagten](#portvagten), [Magasinet](#magasinet), [Hjemmel](#hjemmel).
+
+*Kommentarsporet om vejrforliget bliver lukket hver torsdag kl. 20.*
+
 <a id="noeglen"></a>
 
 ### Nøglen
@@ -259,7 +278,7 @@ Ejer: [DPS Publikum og Flader](../wiki/afdelinger/publikum.md). Tilgang: Saml. K
 
 Ejer: [DPS Publikum og Flader](../wiki/afdelinger/publikum.md). Tilgang: Køb. Klasse: B, forretningskritisk. Afhænger af: [Rørposten](#roerposten).
 
-*Nisser logger ind med den adresse, de hører til, ikke med navn.*
+*Den hyppigste brugerfejl er borgere, der prøver at logge ind for at klage over login.*
 
 <a id="nikket"></a>
 
@@ -323,7 +342,7 @@ Ejer: [DPS Teknologi](../wiki/afdelinger/teknologi.md). Tilgang: Saml. Klasse: C
 
 ## Virksomhed
 
-Penge, mennesker og grød.
+Penge, mennesker og aftaler.
 
 <a id="husholdningen"></a>
 
@@ -333,11 +352,11 @@ Penge, mennesker og grød.
 
 - Budget og forbrug pr. direktorat
 - Fakturagodkendelse
-- Løn i kroner og risengrød
+- Løn, vagter og tillæg
 
 Ejer: [DPS Drift og Økonomi](../wiki/afdelinger/drift.md). Tilgang: Køb. Klasse: B, forretningskritisk. Afhænger af: [Rørposten](#roerposten), [Portvagten](#portvagten).
 
-*Valutatabellen har tre linjer: DKK, EUR og GRØD.*
+*Færgebilletter til Samsø er husets største udgiftspost under 500 kroner.*
 
 ## Fundament
 
@@ -361,7 +380,7 @@ Ejer: [DPS Teknologi](../wiki/afdelinger/teknologi.md). Tilgang: Saml. Klasse: A
 
 ### Portvagten
 
-**Identitet og adgang.** Login, roller og adgang for medarbejdere, freelancere, systemer og nisser.
+**Identitet og adgang.** Login, roller og adgang for medarbejdere, freelancere, systemer og gæster.
 
 - Ét login med stærk godkendelse
 - Roller og tidsbegrænset adgang
@@ -369,7 +388,7 @@ Ejer: [DPS Teknologi](../wiki/afdelinger/teknologi.md). Tilgang: Saml. Klasse: A
 
 Ejer: [DPS Teknologi](../wiki/afdelinger/teknologi.md). Tilgang: Køb. Klasse: A, sendekritisk. Afhænger af: ingen andre systemer.
 
-*Nisser kan ikke spærres ude. De registreres derfor som "allerede inde".*
+*Sommerpraktikanter får adgang på dag ét. Det var ikke altid sådan.*
 
 <a id="vagttaarnet"></a>
 
@@ -383,4 +402,4 @@ Ejer: [DPS Teknologi](../wiki/afdelinger/teknologi.md). Tilgang: Køb. Klasse: A
 
 Ejer: [DPS Teknologi](../wiki/afdelinger/teknologi.md). Tilgang: Saml. Klasse: A, sendekritisk. Afhænger af: [Portvagten](#portvagten).
 
-*Årsagskoden "nisseri" kræver, at grødregnskabet er kontrolleret først.*
+*Den hyppigste årsagskode er "nogen lavede en lille ændring".*

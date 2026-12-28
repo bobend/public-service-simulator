@@ -1,4 +1,4 @@
-// Røgtest: åbner alle sider og gennemfører alle seks forløb i en rigtig browser.
+// Røgtest: åbner alle sider og gennemfører alle ti forløb i en rigtig browser.
 // Kræver Playwright med Chromium. Brug: node tools/roegtest.mjs [sider|forloeb|alt] [mappe til skærmbilleder]
 import { createRequire } from 'node:module';
 import { dirname, resolve } from 'node:path';
@@ -18,7 +18,7 @@ await forfra();
 
 // Alle sider på bred, smal og telefonskærm
 if (del !== 'forloeb') {
-const ruter = await p.evaluate(() => ['overblik', 'wiki', 'arkitektur', 'systemkort', 'flader', ...D.systemer.map(s => s.id), ...Object.keys(DOK)]);
+const ruter = await p.evaluate(() => ['overblik', 'wiki', 'arkitektur', 'systemkort', 'flader', 'organisation', 'laboratorium', ...D.systemer.map(s => s.id), ...Object.keys(DOK)]);
 for (const [navn, w] of [['bred', 1440], ['smal', 700], ['telefon', 375]]) {
   await p.setViewportSize({ width: w, height: 900 });
   for (const r of ruter) {
@@ -30,7 +30,17 @@ for (const [navn, w] of [['bred', 1440], ['smal', 700], ['telefon', 375]]) {
   krav(true, `${ruter.length} sider åbnet på ${navn} skærm`);
 }
 await p.setViewportSize({ width: 1440, height: 900 });
-for (const f of ['web', 'nyt', 'se', 'lyt', 'pjat']) { await gaa('flader'); await p.click(`[data-navn=flade][data-v=${f}]`); if (billeder) await p.screenshot({ path: `${billeder}/flade-${f}.png`, fullPage: true }); }
+// Alle faner, sider på dps.example, historier og begivenheder
+const FANER = [['pulten', 'pulten', ['deling', 'koereplan']], ['tavlen', 'tavle', ['udgiv']], ['masten', 'mast', ['afvikling']], ['noegleskabet', 'nskab', ['ress']], ['organisation', 'org', ['stoerrelse', 'forloeb', 'ejer']], ['flader', 'enhed', ['some', 'app']]];
+const tjekSide = async n => { const s = await p.evaluate(() => ({ bred: document.documentElement.scrollWidth > innerWidth + 1, brudt: /undefined|NaN|\[object/.test(main.innerHTML) })); if (s.bred || s.brudt) krav(false, `${n}: ${JSON.stringify(s)}`); if (billeder) await p.screenshot({ path: `${billeder}/${n}.png`, fullPage: true }); };
+for (const [navn, w] of [['bred', 1440], ['telefon', 375]]) {
+  await p.setViewportSize({ width: w, height: 900 }); await forfra();
+  await p.evaluate(() => { S.rolle = 'redaktoer'; GOER.godkend({ id: 'h1' }); GOER.alleUdg({ id: 'h1' }); for (const t of U.udgavetyper) udgivUdgave('h1', t.id); for (const b of U.begivenheder) S.events[b.id].tv ||= ''; for (let i = 0; i < 100; i++) minut(); });
+  for (const [r, k, l] of FANER) for (const v of l) { await gaa(r); await p.evaluate(([k, v]) => { S.ui[k] = v; tegn(true); }, [k, v]); await tjekSide(`fane-${navn}-${r}-${v}`); }
+  for (const v of ['pokal', 'storm', 'lund', 'valg']) { await p.evaluate(v => { location.hash = 'noegleskabet'; S.ui.nskab = 'events'; S.ui.event = v; }, v); await gaa('noegleskabet'); await p.evaluate(() => tegn(true)); await tjekSide(`event-${navn}-${v}`); }
+  await gaa('flader'); for (const v of ['forside', 'nyheder', 'artikel', 'se', 'program', 'guide', 'lyt', 'blog']) { await p.evaluate(v => { S.ui.enhed = 'web'; S.ui.side = v; S.ui.sideid = { artikel: 'h1', program: S.od[0]?.id, blog: 'pokal' }[v] || ''; tegn(true); }, v); await tjekSide(`web-${navn}-${v}`); }
+  krav(true, `Faner, events og websider vist på ${navn} skærm`);
+}
 }
 
 if (del !== 'sider') {
@@ -61,6 +71,35 @@ await forloeb('varsel', async () => {
   await gaa('masten'); krav(await p.evaluate(() => !!S.forsideBanner), 'Web og apps varsler også uden Rørposten'); await gaa('sirenen'); await klik('afblaes'); krav(await p.evaluate(() => !S.beredskab), 'Varsling afblæst');
 });
 await forloeb('vejr', async () => { krav(await p.isDisabled('[data-do=vedtagVejr]'), 'Regn til alle har ikke flertal'); await klik('vejrAlle', '[data-v=let]'); await klik('vedtagVejr'); await rolle('publikum'); await gaa('postkassen'); await klik('besvar'); });
+
+await forloeb('deling', async () => {
+  await rolle('redaktoer'); await klik('godkend'); await klik('alleUdg');
+  for (const t of ['web', 'kort']) await klik('udgivUdg', `[data-t=${t}]`);
+  await klik('udgivUdg', '[data-t=tv]');
+  const [f, v] = await p.evaluate(() => kerne(historie('h1')).rettelse); await p.fill('#fk-' + f, v); await klik('ret', `[data-f=${f}]`);
+  krav(await p.evaluate(() => S.deling.h1.udg.web.rettet !== undefined && !foraeldet('h1', 'web')), 'Artiklen retter sig selv, når kernen rettes');
+  krav(await p.evaluate(() => S.deling.h1.udg.kort.status === 'trukket'), 'Opslag med gammel oplysning trækkes tilbage');
+  krav(await p.evaluate(() => S.koereplan.some(x => x.h === 'h1')), 'Tv-udgaven ligger i køreplanen');
+  await gaa('flader'); await p.evaluate(() => { GOER.vis({ side: 'artikel', id: 'h1' }); tegn(true); }); krav(/Rettelse:/.test(await p.innerText('#main')), 'Artiklen viser rettelsen for publikum');
+});
+await forloeb('ondemand', async () => {
+  await rolle('planlaegger'); const id = await p.evaluate(() => document.querySelector('#main .modeller button:not([disabled])[aria-pressed=false]').dataset.m); await klik('model', `[data-m=${id}]`);
+  await p.evaluate(() => { for (let i = 0; i < 100; i++) minut(); tegn(true); }); await gaa('stroemmen');
+  krav(await p.evaluate(() => S.od.some(o => o.prog === 'kvart' && o.web && o.klip.length > 2)), 'Kvart i Syv er on demand med klip');
+});
+await forloeb('event', async () => {
+  await rolle('planlaegger'); krav(await p.isDisabled('[data-do=godkendEvent]'), 'Ufærdig eventplan kan ikke godkendes');
+  const vaelg = async (id, v) => { await p.selectOption('#' + id, v); await p.waitForTimeout(30); };
+  await vaelg('e-tv', 'lup'); await vaelg('e-efter', 'klip');
+  for (const t of ['billede', 'signal', 'kontrol']) await vaelg('e-' + t, await p.evaluate(t => U.ressourcer.find(r => r.type === t && (S.events.pokal.res[t] = r.id, !eventtjek(EVENT.pokal).some(x => x[1].includes(r.navn))) && !optaget(r.id, 0, 'pokal'))?.id || '', t));
+  await klik('estrategi', '[data-v=skub]'); console.log('      mangler:', JSON.stringify(await p.evaluate(() => eventtjek(EVENT.pokal)))); await klik('godkendEvent');
+  krav(await p.evaluate(() => S.planer.lup.some(x => x.id === 'pokalfinale') && JSON.stringify(S.planer.lup) === JSON.stringify(S.mastPlan.lup)), 'Pokalfinalen ligger i planen for DPS Lup og i Masten');
+  await gaa('masten'); await p.evaluate(() => { S.ui.mast = 'afvikling'; S.ui.afvk = 'lup'; tegn(true); }); await klik('traekUd', '[data-m="15"][data-s="' + await p.evaluate(() => S.events.pokal.start) + '"]');
+  await rolle('vagt'); await klik('sendTider'); krav(await p.evaluate(() => guidefejl() === 0), 'Guiden følger med, når live trækker ud');
+});
+await forloeb('lab', async () => { await klik('labvalg', '[data-id=integration][data-v=direkte]'); await klik('koer'); krav(await p.evaluate(() => S.forsoeg[0].m.tabt > 0 && S.forsoeg[0].ref.tabt === 0), 'Direkte kald taber hændelser under nedbrud'); });
+const lab = await p.evaluate(() => Object.fromEntries([['mål', {}], ['kopi', { indhold: 'kopi' }], ['direkte', { integration: 'direkte' }], ['batch', { integration: 'batch' }], ['manuel', { ondemand: 'manuel' }], ['adskilt', { plan: 'adskilt' }]].map(([n, v]) => [n, koerAften({ ...MAAL, ...v })]))); console.table(lab);
+krav(lab['mål'].forkerte === 0 && lab['mål'].tabt === 0 && lab['mål'].guide === 0, 'Målarkitekturen har ingen fejl'); krav(lab.kopi.forkerte > 0 && lab.kopi.arbejde > lab['mål'].arbejde, 'Kopier giver fejl og mere arbejde'); krav(lab.adskilt.guide > 0, 'Adskilte planer giver forkert guide'); krav(lab.manuel.ondemand > lab['mål'].ondemand && lab.manuel.klip < lab['mål'].klip, 'Manuel on demand er langsommere og giver færre klip');
 
 // Tre simulerede døgn uden indgriben, og genindlæsning
 await forfra(); const s = await p.evaluate(() => { for (let i = 0; i < 4320; i++) { minut(); if (i % 60 === 0) tegn(); } return { t: S.t, kartoffel: S.log.concat().length, tilstande: [...new Set(D.kanaler.map(k => paaSkaerm(k.id).tilstand))], lang: JSON.stringify(S).length }; });

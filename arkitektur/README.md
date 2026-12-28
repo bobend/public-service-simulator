@@ -1,12 +1,12 @@
 # It-arkitektur for DPS
 
-DPS begynder forfra. Efter [Grønmarksbeslutningen](../wiki/historie.md#grønmarksbeslutningen) i 2024 er al it bygget på bar mark, og kun arkivet, kontrakterne og kartoflen er taget med. Dette er målarkitekturen: hvad systemerne gør, hvem der ejer dem, og hvordan de arbejder sammen.
+DPS begynder forfra. Efter [Grønmarksbeslutningen](../wiki/historie.md#grønmarksbeslutningen) i 2024 er al it bygget på bar mark, og kun arkivet, kontrakterne og kartoflen er taget med. Beskrivelsen bruges til at afprøve arkitekturidéer. Dette er målarkitekturen: hvad systemerne gør, hvem der ejer dem, og hvordan de arbejder sammen.
 
-**Status:** første udkast. Systemnavnene er fiktive. Standarder og arkitekturmønstre er virkelige, men dimensionering, priser og valg er antagelser, der skal udfordres.
+**Status:** andet udkast. Systemnavnene er fiktive. Standarder og arkitekturmønstre er virkelige, men dimensionering, priser og valg er antagelser, der skal udfordres.
 
 ## Arkitekturen på ét minut
 
-- **23 systemer i otte domæner.** Hvert system har én ejer i forretningen og ét produktteam.
+- **24 systemer i otte domæner.** Hvert system har én ejer i forretningen og ét produktteam.
 - **Én fælles rygrad.** Systemer taler sammen gennem hændelser og API'er på Rørposten, aldrig direkte i hinandens databaser.
 - **Indhold oprettes én gang.** En historie eller et program har ét id fra idé til arkiv og udgives til alle flader.
 - **Sendefladen kan stå alene.** Masten og Sirenen virker, selv om resten af it-miljøet er nede.
@@ -23,7 +23,7 @@ flowchart TB
   end
   subgraph naa[Nå ud]
     send[Udsendelse<br/>Masten, Strømmen, Sirenen]
-    publ[Publikum<br/>Forsiden, Nøglen,<br/>Nikket, Postkassen]
+    publ[Publikum<br/>Forsiden, Opslaget, Nøglen,<br/>Nikket, Postkassen]
   end
   subgraph styre[Forstå og styre]
     data[Data og AI<br/>Måleren, Bisidderen]
@@ -53,6 +53,10 @@ I simulatoren findes kortet i en klikbar udgave under **Systemkort**.
 | [Integration](integration.md) | Hvordan arbejder systemerne sammen? |
 | [Hændelseskatalog](haendelseskatalog.md) | Hvilke hændelser udveksles? |
 | [Medieflow](medieflow.md) | Hvordan kommer indhold fra idé til skærm og højttaler? |
+| [Indholdsmodel](indholdsmodel.md) | Hvordan bruges én historie i radio, tv, web og på sociale medier? |
+| [Planlægning](planlaegning.md) | Hvordan planlægges flow og on demand sammen? |
+| [Live og events](live-og-events.md) | Hvordan blandes live og forproduceret, og hvordan planlægges events? |
+| [Arkitekturvalg](arkitekturvalg.md) | Hvilke valg kan prøves mod hinanden? |
 | [Data og AI](data-og-ai.md) | Hvordan bruger DPS data og AI ansvarligt? |
 | [Platform og drift](platform-og-drift.md) | Hvor kører det, og hvad sker der ved nedbrud? |
 | [Sikkerhed og beredskab](sikkerhed-og-beredskab.md) | Hvordan beskyttes kilder, borgere og sendeflade? |
@@ -70,5 +74,5 @@ Tallene er fiktive og bruges til at dimensionere.
 | Samtidige streamere, spidsbelastning | 1,4 mio. (vejrforlig i en ferieuge) |
 | Nye historier pr. døgn | 350 |
 | Nyt materiale pr. døgn | 900 timer video og lyd |
-| Arkiv | 28 petabyte, inklusive 31 bånd, som ingen må høre |
+| Arkiv | 28 petabyte, inklusive 31 bånd uden papirer |
 | Hændelser på Rørposten | 40 mio. pr. døgn, mest afspilningsdata |
