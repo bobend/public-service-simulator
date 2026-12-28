@@ -58,12 +58,13 @@ function mastKanaler() {
 function tidevand() {
   const pts = Array.from({ length: 49 }, (_, i) => {
     const t = S.t - 60 + i * 15;
-    return [i * 6, 34 - 22 * Math.cos(((t + 60 - 120) / 745) * 2 * Math.PI + Math.PI)];
+    const { periode, start, toert } = D.tidevand;
+    return [i * 6, 34 + 22 * Math.cos(((t - start - toert / 2) / periode) * 2 * Math.PI)];
   });
   return `<h3>Vandstand ved studiet</h3><svg class="tidevand" viewBox="0 0 288 70" role="img" aria-label="Tidevand de næste timer"><path d="M0 70 ${pts.map(p => 'L' + p.map(n => n.toFixed(1)).join(' ')).join(' ')} L288 70z" fill="#5b93a5"/><path d="M24 0v70" stroke="var(--ink)" stroke-width="2"/><text x="29" y="12" font-size="11" fill="var(--ink)">Nu</text></svg><p class="note">${lavvande() ? 'Studiet er over vandet.' : 'Studiet er under vand. Sælerne har fri adgang.'}</p>`;
 }
 GOER.reserve = d => {
-  if (!maa(['vagt'], 'skifte til reservesignal')) return;
+  if (!maa(['vagt'], 'skifte til reservesignal', true)) return;
   S.reserve[d.id] = true;
   udsend(
     'udsendelse.afbrudt.v1',
@@ -72,13 +73,11 @@ GOER.reserve = d => {
   );
 };
 GOER.normal = d => {
-  if (!maa(['vagt'], 'afvikle kanaler')) return;
+  if (!maa(['vagt'], 'afvikle kanaler', true)) return;
   delete S.reserve[d.id];
   if (S.reserveAuto[d.id] !== undefined) {
     const x = paaSkaerm(d.id),
-      stop = tjek(x.p.id, x.s, x.slut - x.s, d.id).find(y =>
-        /Rettighed|visninger|kontrol/.test(y.t)
-      );
+      stop = stopgrund(x.p.id, x.s, x.slut - x.s, d.id);
     if (stop) return besked(stop.t + '. Ret det, før programmet sendes.', 'fejl');
     delete S.reserveAuto[d.id];
   }
@@ -121,12 +120,22 @@ VIEW.sirenen = () => {
           Object.entries(VARSLER).map(([k, v]) => [k, v[0]]),
           t,
           { 'data-felt': 'ui', 'data-k': 'varsel' }
-        )}</label><label for="vregion">Område${valg('vregion', [['alle', 'Hele landet'], ...D.regioner.map(r => [r.id, r.navn])], rg, { 'data-felt': 'ui', 'data-k': 'vregion' })}</label><p class="svar">${esc(VARSLER[t][1])}</p>${knap('opretVarsel', 'Opret og bed om frigivelse', {}, 'primaer')}<p class="note">En anden person skal frigive meddelelsen. Skift rolle øverst på siden.</p>`
-      : `<div class="over"><h2>${esc(b.titel)}</h2>${maerke(b.aktiv ? 'Sendes nu' : 'Venter på frigivelse', b.aktiv ? 'daarlig' : 'obs')}</div><p>${esc(b.tekst)}</p><dl><dt>Område</dt><dd>${b.regioner.length === 7 ? 'Hele landet' : b.regioner.map(r => esc(REG[r].navn)).join(', ')}</dd><dt>Oprettet af</dt><dd>${esc(ROL[b.opretter].navn)}</dd>${b.frigiver ? `<dt>Frigivet af</dt><dd>${esc(ROL[b.frigiver].navn)}</dd>` : ''}</dl><div class="knapper">${b.aktiv ? knap('afblaes', 'Faren er drevet over', {}, 'primaer') + '<a class="knap" href="#masten">Se alle kanaler</a>' : knap('frigiv', 'Frigiv meddelelsen', {}, 'primaer') + knap('annuller', 'Annullér')}</div>`
+        )}</label><label for="vregion">Område${valg('vregion', [['alle', 'Hele landet'], ...D.regioner.map(r => [r.id, r.navn])], rg, { 'data-felt': 'ui', 'data-k': 'vregion' })}</label><p class="svar">${esc(VARSLER[t][1])}</p>${knap('opretVarsel', 'Opret og bed om frigivelse', {}, 'primaer')}<p class="note">Vagthavende opretter, og en redaktionschef frigiver. Skift rolle øverst på siden.</p>`
+      : `<div class="over"><h2>${esc(b.titel)}</h2>${maerke(b.aktiv ? 'Sendes nu' : 'Venter på frigivelse', b.aktiv ? 'daarlig' : 'obs')}</div><p>${esc(b.tekst)}</p><dl><dt>Område</dt><dd>${b.regioner.length === 7 ? 'Hele landet' : b.regioner.map(r => esc(REG[r].navn)).join(', ')}</dd><dt>Oprettet af</dt><dd>${esc(ROL[b.opretter].navn)}</dd>${b.frigiver ? `<dt>Frigivet af</dt><dd>${esc(ROL[b.frigiver].navn)}</dd>` : ''}</dl>${
+          b.aktiv
+            ? `<h3>Når varslet frem?</h3>${varselVeje()
+                .map(
+                  ([n, ok]) =>
+                    `<div class="krav"><span>${n}</span>${maerke(ok ? 'Sendes' : 'Når ikke frem', ok ? 'god' : 'daarlig')}</div>`
+                )
+                .join('')}`
+            : ''
+        }<div class="knapper">${b.aktiv ? knap('afblaes', 'Faren er drevet over', {}, 'primaer') + '<a class="knap" href="#masten">Se alle kanaler</a>' : knap('frigiv', 'Frigiv meddelelsen', {}, 'primaer') + knap('annuller', 'Annullér')}</div>`
   }</section>
   <section class="kort"><h2>Beredskabsniveau ${niv}: ${hn[niv - 1].toLowerCase()}</h2><ol class="niveau">${hn.map((n, i) => `<li class="${i + 1 === niv ? 'nu' : ''}"><b>${i + 1}</b><div>${n}<span>${gor[i]}</span></div></li>`).join('')}</ol><p class="note">Sirenen har egne linjer til Masten, Forsiden og <a href="#bavnen">Bavnen</a>. Den virker, selv om Rørposten er nede.</p></section></div>`;
 };
 GOER.opretVarsel = () => {
+  if (!maa(['vagt'], 'oprette varsler', true)) return;
   const [titel, tekst] = VARSLER[ui('varsel', 'storm')],
     r = ui('vregion', 'alle');
   S.beredskab = {
@@ -141,27 +150,36 @@ GOER.opretVarsel = () => {
 GOER.frigiv = () => {
   const b = S.beredskab;
   if (b.opretter === S.rolle)
-    return besked(
-      'En anden person end opretteren skal frigive.',
-      'fejl',
-      S.rolle === 'vagt' ? 'redaktoer' : 'vagt'
-    );
+    return besked('En anden person end opretteren skal frigive.', 'fejl', 'redaktoer');
+  if (!maa(['redaktoer'], 'frigive varsler', true)) return;
   b.frigiver = S.rolle;
+  b.aktiv = true;
   udsend(
     'beredskab.aktiveret.v1',
     { titel: b.titel, tekst: b.tekst, regioner: b.regioner },
     `Varsling: ${b.titel}`
   );
+  const ude = varselVeje().filter(x => !x[1]);
   besked(
-    S.nede.masten !== undefined
-      ? 'Frigivet, men Masten er nede. Meddelelsen sendes, når den er genoprettet.'
-      : 'Meddelelsen sendes nu på alle berørte kanaler.'
+    ude.length
+      ? `Frigivet, men ${ude.map(x => x[0].toLowerCase()).join(' og ')} kan ikke nås lige nu. Brug de andre veje.`
+      : 'Meddelelsen sendes nu på alle berørte kanaler.',
+    ude.length ? 'fejl' : ''
   );
 };
+// Når varslet frem ad hver af Sirenens tre egne linjer?
+const varselVeje = () => [
+  ['Tv og radio', !!S.mastVarsel && S.nede.masten === undefined && kaedeOk()],
+  ['Web og apps', !!S.forsideBanner && S.nede.forsiden === undefined],
+  ['Bavnen', !!S.bavnVarsel && S.nede.bavnen === undefined],
+];
 GOER.annuller = () => {
+  if (!maa(['vagt', 'redaktoer'], 'annullere varsler', true)) return;
   S.beredskab = null;
 };
 GOER.afblaes = () => {
+  if (!maa(['vagt'], 'afblæse varsler', true)) return;
+  S.beredskab = null;
   udsend('beredskab.afblaest.v1', {}, 'Faren er drevet over');
 };
 

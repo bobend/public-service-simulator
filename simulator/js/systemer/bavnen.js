@@ -64,7 +64,7 @@ const sek1 = s =>
 VIEW.bavnen = () => {
   const f = ui('bavnf', 'net');
   return (
-    `${S.beredskab?.aktiv ? `<p class="note obs"><b>Sendes nu:</b> ${esc(S.beredskab.titel)} til ${S.beredskab.regioner.length === 7 ? 'hele landet' : esc(S.beredskab.regioner.map(r => REG[r].navn).join(', '))}.</p>` : ''}` +
+    `${S.bavnVarsel ? `<p class="note obs"><b>Sendes nu:</b> ${esc(S.bavnVarsel.titel)} til ${S.bavnVarsel.regioner.length === 7 ? 'hele landet' : esc(S.bavnVarsel.regioner.map(r => REG[r].navn).join(', '))}.</p>` : ''}` +
     faner(
       'bavnf',
       [
@@ -89,7 +89,7 @@ function bavnNet() {
   <p class="note">Bavnen er et supplement. Den erstatter ikke sirener, mobilvarsling, radio eller tv. Frekvensen er fri for alle og kan forstyrres. Dækningen skal måles, før den kan loves.</p>`;
 }
 GOER.bavnproeve = () => {
-  if (!maa(['vagt', 'it'], 'sende prøver på Bavnen')) return;
+  if (!maa(['vagt', 'it'], 'sende prøver på Bavnen', true)) return;
   const r = bavnregn();
   S.bavn.proeve = { t: S.t, pct: Math.round(r.naar * 100) };
   markér('bavnproeve');

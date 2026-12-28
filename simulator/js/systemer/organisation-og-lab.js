@@ -63,12 +63,29 @@ const orgEjer = () =>
 // --- Laboratoriet -----------------------------------------------------------------------------------
 const MAAL = Object.fromEntries(U.arkitekturvalg.map(a => [a.id, a.maal]));
 const MAALINGER = [
-  ['arbejde', 'Arbejde for syv udgaver', n => n + ' min.', 'Antaget arbejdstid. Lavere er bedre.'],
+  [
+    'arbejde',
+    'Arbejde for syv udgaver',
+    n => n + ' min.',
+    'Antaget arbejdstid, også for det, der skal laves om.',
+  ],
   [
     'forkerte',
     'Udgaver med forkert oplysning',
     n => String(n),
     'En time efter, at fejlen er rettet.',
+  ],
+  [
+    'mangler',
+    'Udgaver trukket tilbage',
+    n => String(n),
+    'Publikum kan ikke se dem, før de er lavet om.',
+  ],
+  [
+    'ramt',
+    'Udgaver ramt af én tastefejl',
+    n => String(n),
+    'En rettelse i historien er selv forkert.',
   ],
   ['tabt', 'Tabte hændelser', n => String(n), 'Beskeder, som aldrig når frem.'],
   [
@@ -77,26 +94,44 @@ const MAALINGER = [
     n => (n === null ? 'Ikke før midnat' : n + ' min.'),
     'Tid fra udsendelsen er slut.',
   ],
+  [
+    'forsinket',
+    'Sen ændring når Masten',
+    n => (n === null ? 'Ikke samme aften' : 'Efter ' + n + ' min.'),
+    'Ændringen sker, mens Rørposten er nede.',
+  ],
   ['klip', 'Klip fra Kvart i Syv', n => String(n), 'Flere er bedre.'],
+  [
+    'klipfejl',
+    'Forkert klippede indslag',
+    n => String(n),
+    'Et mærke i udsendelsen sidder forkert.',
+  ],
   [
     'guide',
     'Forkerte tider i guiden',
     n => String(n),
     'Fem minutter efter, at vejrforliget trækker ud.',
   ],
+  [
+    'laast',
+    'Planer, der ikke kan ændres',
+    n => String(n),
+    'Tavlen er nede. Flow og on demand er hver en plan.',
+  ],
 ];
+const labBedre = (k, a, b) =>
+  a === b ? '' : (k === 'klip' ? a > b : (a ?? 1e9) < (b ?? 1e9)) ? 'god' : 'daarlig';
 const afviger = () => U.arkitekturvalg.filter(a => S.valg[a.id] !== a.maal),
   valgnavn = (v, id) =>
     U.arkitekturvalg.find(a => a.id === id).muligheder.find(m => m.id === v[id]).navn;
 VIEW.laboratorium = () => {
-  const f = S.forsoeg[0],
-    bedre = (k, a, b) =>
-      a === b ? '' : (k === 'klip' ? a > b : (a ?? 1e9) < (b ?? 1e9)) ? 'god' : 'daarlig';
+  const f = S.forsoeg[0];
   return `<div class="labvalg">${U.arkitekturvalg.map(a => `<fieldset><legend>${esc(a.spoergsmaal)}</legend>${a.muligheder.map(m => `<button type="button" data-do="labvalg" data-id="${a.id}" data-v="${m.id}" aria-pressed="${S.valg[a.id] === m.id}"><b>${esc(m.navn)}</b><span>${esc(m.om)}</span>${m.id === a.maal ? '<em>Målarkitektur</em>' : ''}</button>`).join('')}</fieldset>`).join('')}</div>
   <div class="knapper">${knap('koer', 'Kør aftenen igennem', {}, 'primaer')}${afviger().length ? knap('maalark', 'Tilbage til målarkitekturen') : ''}</div><p class="note">Valgene gælder straks i hele simulatoren. Prøvekørslen foregår for sig selv og ændrer ikke din aften.</p>
   ${
     f
-      ? `<h2>${afviger().length || f.afvig.length ? 'Dit valg mod målarkitekturen' : 'Målarkitekturen'}</h2><div class="rul"><table class="lab"><thead><tr><th>Måling</th><th>Dit valg</th><th>Målarkitektur</th></tr></thead><tbody>${MAALINGER.map(([k, n, fm, om]) => `<tr><td><b>${n}</b><span>${om}</span></td><td><strong class="${bedre(k, f.m[k], f.ref[k])}">${fm(f.m[k])}</strong></td><td>${fm(f.ref[k])}</td></tr>`).join('')}</tbody></table></div>
+      ? `<h2>${afviger().length || f.afvig.length ? 'Dit valg mod målarkitekturen' : 'Målarkitekturen'}</h2><div class="rul"><table class="lab"><thead><tr><th>Måling</th><th>Dit valg</th><th>Målarkitektur</th></tr></thead><tbody>${MAALINGER.map(([k, n, fm, om]) => `<tr><td><b>${n}</b><span>${om}</span></td><td><strong class="${labBedre(k, f.m[k], f.ref[k])}">${fm(f.m[k])}</strong></td><td>${fm(f.ref[k])}</td></tr>`).join('')}</tbody></table></div>
   <p>${labKonklusion(f)}</p>${
     S.forsoeg.length > 1
       ? `<h2>Tidligere forsøg</h2><div class="rul"><table class="lab lille"><thead><tr><th>Valg</th>${MAALINGER.map(x => `<th>${x[1]}</th>`).join('')}</tr></thead><tbody>${S.forsoeg
@@ -108,9 +143,9 @@ VIEW.laboratorium = () => {
           .join('')}</tbody></table></div>`
       : ''
   }`
-      : `<section class="kort"><h2>Aftenen, der prøves</h2><ol class="proeve"><li>Historien om broen laves i syv udgaver.</li><li>Kl. 18.00 går Forsiden ned i 20 minutter.</li><li>Imens rettes prisen på broen, og DPS Lup skifter et program.</li><li>Kvart i Syv skal blive til on demand.</li><li>Vejrforliget trækker 15 minutter ud.</li></ol></section>`
+      : `<section class="kort"><h2>Aftenen, der prøves</h2><ol class="proeve"><li>Historien om broen laves i syv udgaver.</li><li>Kl. 18.00 går Forsiden ned i 20 minutter.</li><li>Imens rettes prisen på broen, og DPS Lup skifter et program.</li><li>Kvart i Syv skal blive til on demand.</li><li>Et mærke i Kvart i Syv sidder forkert.</li><li>Vejrforliget trækker 15 minutter ud.</li><li>Rørposten er nede i 30 minutter, og DPS Nu skifter et program.</li><li>En rettelse af broens pris er selv en tastefejl.</li><li>Tavlen går ned.</li></ol></section>`
   }
-  <p class="note">Tid, tab og fejl kommer fra simulatorens motor. Arbejdsminutter er antagelser. <a href="#d-arkitektur-arkitekturvalg">Læs om metoden</a></p>`;
+  <p class="note">Tid, tab og fejl kommer fra simulatorens motor. Arbejdsminutter er antagelser. Pris, licenser og kompetencer måles ikke. <a href="#d-arkitektur-arkitekturvalg">Læs om metoden</a></p>`;
 };
 function labKonklusion(f) {
   const t = [];
@@ -134,9 +169,15 @@ function labKonklusion(f) {
     t.push(
       `Udgaverne koster ${f.m.arbejde - f.ref.arbejde} minutter mere, hvis antagelserne holder.`
     );
+  if (f.m.forsinket === null || f.m.forsinket > f.ref.forsinket)
+    t.push('Den sene ændring når Masten senere end i målarkitekturen.');
+  const bedst = MAALINGER.filter(([k]) => labBedre(k, f.m[k], f.ref[k]) === 'god').map(x =>
+    x[1].toLowerCase()
+  );
+  if (bedst.length) t.push(`Dit valg er bedre end målarkitekturen på: ${bedst.join(', ')}.`);
   return esc(
     t.join(' ') ||
-      'Ingen af målingerne er dårligere end i målarkitekturen. Prøv at ændre ét valg ad gangen.'
+      'Målarkitekturen er heller ikke fejlfri. Prøv at ændre ét valg, og se, hvad der bliver bedre og værre.'
   );
 }
 GOER.labvalg = d => {

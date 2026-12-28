@@ -137,8 +137,8 @@ describe('Modulgrænser og opstart', () => {
   it('indlæser systemer i normal rækkefølge og opretter alle views', () => {
     const { kør, logoEl } = indlaesSimulator();
     kør(`
-      assert.equal(NOEGLE, 'dps-simulator-v5');
-      assert.equal(S.v, 5);
+      assert.equal(NOEGLE, 'dps-simulator-v6');
+      assert.equal(S.v, 6);
       for (const s of D.systemer.filter(x => x.sim)) {
         assert.equal(typeof VIEW[s.id], 'function', 'Mangler VIEW for ' + s.id);
       }
@@ -186,13 +186,138 @@ describe('Motor, Rørposten og beredskab', () => {
       S = frisk();
       saetDrift('roerposten', true);
       GOER.opretVarsel();
+      assert.equal(S.beredskab, null, 'Journalisten må ikke oprette varsler');
       S.rolle = 'vagt';
+      GOER.opretVarsel();
+      GOER.frigiv();
+      assert(!S.beredskab.aktiv, 'Samme person må ikke frigive');
+      S.rolle = 'publikum';
+      GOER.frigiv();
+      assert(!S.beredskab.aktiv, 'Publikumskontakt må ikke frigive');
+      S.rolle = 'redaktoer';
       GOER.frigiv();
       assert(D.kanaler.every(k => paaSkaerm(k.id).tilstand === 'varsling'));
-      assert(!!S.forsideBanner);
+      assert(!!S.forsideBanner && !!S.bavnVarsel);
+      S.rolle = 'vagt';
       GOER.afblaes();
       assert.equal(S.beredskab, null);
       assert.equal(S.forsideBanner, null);
+      assert.equal(S.bavnVarsel, null);
+    `);
+  });
+
+  it('varsler ad Bavnen og web, når Masten er nede, og kan afblæses igen', () => {
+    const { kør } = indlaesSimulator();
+    kør(`
+      S = frisk();
+      saetDrift('masten', true);
+      S.rolle = 'vagt';
+      GOER.opretVarsel();
+      S.rolle = 'redaktoer';
+      GOER.frigiv();
+      assert(VIEW.bavnen().includes('Sendes nu'));
+      assert(!!S.forsideBanner);
+      assert.equal(paaSkaerm('et').tilstand, 'reserve');
+      assert(VIEW.sirenen().includes('Når ikke frem'));
+      S.rolle = 'vagt';
+      GOER.afblaes();
+      assert(!S.beredskab && !S.forsideBanner && !S.bavnVarsel);
+      saetDrift('masten', false);
+      assert.equal(paaSkaerm('et').tilstand, 'normal');
+    `);
+  });
+
+  it('viser ikke et varsel på en kanal uden signal', () => {
+    const { kør } = indlaesSimulator();
+    kør(`
+      S = frisk();
+      S.rolle = 'vagt';
+      GOER.opretVarsel();
+      S.rolle = 'redaktoer';
+      GOER.frigiv();
+      S.kaede.fejl = { conta: true, contb: true };
+      assert.equal(paaSkaerm('et').tilstand, 'reserve');
+    `);
+  });
+
+  it('lader vagthavende bruge sendezonen, når Portvagten er nede', () => {
+    const { kør } = indlaesSimulator();
+    kør(`
+      S = frisk();
+      saetDrift('portvagten', true);
+      S.rolle = 'vagt';
+      GOER.reserve({ id: 'et' });
+      assert.equal(S.reserve.et, true);
+      GOER.noedstart({ id: 'n5' });
+      assert.equal(S.noed.id, 'n5');
+      S.rolle = 'redaktoer';
+      GOER.laas();
+      assert.equal(S.koerelaast, false, 'Arbejdszonen er stadig låst');
+    `);
+  });
+
+  it('tæller kun det som sendt, der har været i luften', () => {
+    const { kør } = indlaesSimulator();
+    kør(`
+      S = frisk();
+      S.kaede.fejl = { conta: true, contb: true };
+      const visn = program('fjeldpolitiet').visn;
+      for (let i = 0; i < 360; i++) minut();
+      assert(!S.log.some(h => h.type === 'udsendelse.startet.v1'));
+      assert.equal(S.od.length, 0);
+      assert.equal(program('fjeldpolitiet').visn, visn);
+      S.kaede.fejl = {};
+      minut();
+      assert(S.log.some(h => h.type === 'udsendelse.startet.v1' && h.tekst.includes('senere')));
+
+      // Et kort udfald midt i Kvart i Syv giver ingen automatisk on demand
+      S = frisk();
+      for (let i = 0; i < 60; i++) minut();
+      saetDrift('masten', true);
+      minut();
+      saetDrift('masten', false);
+      for (let i = 0; i < 60; i++) minut();
+      const slut = S.log.find(h => h.type === 'udsendelse.sluttet.v1' && h.data.program === 'kvart');
+      assert.equal(slut.data.helt, false);
+      assert(!S.od.some(o => o.prog === 'kvart'));
+    `);
+  });
+
+  it('lader en gentaget hændelse virke én gang', () => {
+    const { kør } = indlaesSimulator();
+    kør(`
+      S = frisk();
+      const n = S.fakturaer.length;
+      udsend('rettighed.aendret.v1', { program: 'gartenhaus', aendring: 'Prøve', pris: 1 }, 'Prøve');
+      lever(S.log[0], 'husholdningen');
+      assert.equal(S.fakturaer.length, n + 1);
+    `);
+  });
+
+  it('kræver to par øjne til rettelser og en åben køreplan til nye indslag', () => {
+    const { kør } = indlaesSimulator();
+    kør(`
+      S = frisk();
+      const h = historie('h3');
+      h.status = 'udgivet';
+      const [f, ny] = kerne(h).rettelse, foer = deling(h.id).fakta[f];
+      document.getElementById = (g => id => id === 'fk-' + f ? { value: ny } : g(id))(document.getElementById);
+      S.rolle = 'journalist';
+      GOER.ret({ id: h.id, f });
+      assert.equal(deling(h.id).fakta[f], foer);
+      GOER.godkendRet({ id: h.id });
+      assert.equal(deling(h.id).fakta[f], foer);
+      S.rolle = 'redaktoer';
+      GOER.godkendRet({ id: h.id });
+      assert.equal(deling(h.id).fakta[f], ny);
+      assert.equal(deling(h.id).forslag, undefined);
+
+      S.koereplan = S.koereplan.filter(x => x.h !== h.id);
+      S.koerelaast = true;
+      const n = S.koereplan.length;
+      lavUdgave(h.id, 'tv');
+      assert(udgivUdgave(h.id, 'tv').includes('låst'));
+      assert.equal(S.koereplan.length, n);
     `);
   });
 
@@ -286,10 +411,51 @@ describe('Regnemodeller: sendekæde, continuity, CDN, transkodning, Bavnen og La
       assert.equal(m.tabt, 0);
       assert.equal(m.guide, 0);
       assert(kopiM.forkerte > 0 && kopiM.arbejde > m.arbejde);
+      // Hvert alternativ skal kunne vinde på noget. Ellers prøver Laboratoriet ikke noget af.
+      assert(kopiM.mangler < m.mangler && kopiM.ramt < m.ramt);
+      assert(dirM.forsinket < m.forsinket);
+      assert(adskM.laast < m.laast);
+      assert(manM.klipfejl < m.klipfejl);
       assert(dirM.tabt > 0);
       assert(adskM.guide > 0);
       assert(manM.ondemand > m.ondemand && manM.klip < m.klip);
     `);
+  });
+});
+
+describe('Beslutninger', () => {
+  it('har de samme målinger i beslutningerne som i Laboratoriet', () => {
+    const { kør } = indlaesSimulator();
+    const m = kør(`
+      [{}, { indhold: 'kopi' }, { integration: 'direkte' }, { integration: 'batch' }, { ondemand: 'manuel' }, { plan: 'adskilt' }]
+        .map(v => koerAften({ ...MAAL, ...v }))
+    `);
+    const tekst = readFileSync(resolve(rod, 'arkitektur/beslutninger.md'), 'utf8');
+    const række = navn =>
+      tekst
+        .split('\n')
+        .find(l => l.startsWith(`| ${navn} |`))
+        ?.split('|')
+        .slice(2, -1)
+        .map(Number);
+    for (const [navn, k] of [
+      ['Arbejde, minutter', 'arbejde'],
+      ['Udgaver med forkert oplysning', 'forkerte'],
+      ['Udgaver trukket tilbage', 'mangler'],
+      ['Udgaver ramt af én tastefejl', 'ramt'],
+      ['Tabte hændelser', 'tabt'],
+      ['Kvart i Syv on demand, minutter', 'ondemand'],
+      ['Sen ændring når Masten, minutter', 'forsinket'],
+      ['Klip fra Kvart i Syv', 'klip'],
+      ['Forkert klippede indslag', 'klipfejl'],
+      ['Forkerte tider i guiden', 'guide'],
+      ['Planer, der ikke kan ændres', 'laast'],
+    ])
+      assert.deepEqual(
+        række(navn),
+        Array.from(m, x => x[k]),
+        navn
+      );
   });
 });
 
@@ -406,6 +572,67 @@ describe('Ugeplan, sport og tidevandskrocket', () => {
       assert(S.mastUge.soen.et.some(x => x.id === 'tidevandskrocket' && x.s === 840));
       assert(S.webUge.soen.et.some(x => x.id === 'tidevandskrocket' && x.s === 840));
       assert.equal(S.historier[0].sektion, 'Sport');
+    `);
+  });
+
+  it('lader overtræk gælde én dag og kan fortryde flytning til DPS Nu', () => {
+    const { kør } = indlaesSimulator();
+    kør(`
+      S = frisk();
+      const plan = k => JSON.stringify(S.mastPlan[k]), et = plan('et'), nu = plan('nu');
+      S.traek.et = { 1160: 15 };
+      S.strategi.et = 'flyt';
+      assert(!tiderSendt('et'), 'Flytning skal kunne sendes');
+      anvendAften('et');
+      assert(tiderSendt('et') && S.mastPlan.nu.some(x => x.id === 'vejrforliget'));
+      delete S.traek.et;
+      assert(!tiderSendt('et'));
+      anvendAften('et');
+      assert.equal(plan('et'), et);
+      assert.equal(plan('nu'), nu);
+      assert.equal(JSON.stringify(S.webPlan.nu), nu);
+      assert.equal(Object.keys(S.afvig).length, 0);
+
+      S.traek.et = { 1160: 15 };
+      S.strategi.et = 'skub';
+      anvendAften('et');
+      assert.notEqual(plan('et'), et);
+      for (let i = 0; i < 725; i++) minut();
+      assert.equal(JSON.stringify(S.mastUge.tor.et), et);
+      assert.equal(JSON.stringify(S.webUge.tor.et), et);
+    `);
+  });
+
+  it('lægger et event på den dag, det vises, også efter første døgn', () => {
+    const { kør } = indlaesSimulator();
+    kør(`
+      S = frisk();
+      assert(naarEvent(EVENT.pokal).startsWith('I aften'));
+      for (let i = 0; i < 780; i++) minut();
+      assert.equal(sendedag(), 'fre');
+      S.rolle = 'planlaegger';
+      Object.assign(S.events.pokal, { tv: 'lup', strategi: 'anker', efter: 'klip', res: { billede: 'ob2', signal: 'fiber', kontrol: 'galleri' } });
+      assert.equal(JSON.stringify(eventtjek(EVENT.pokal)), '[]');
+      GOER.godkendEvent({ id: 'pokal' });
+      assert(S.ugePlan.fre.lup.some(x => x.id === 'pokalfinale'));
+      assert(!S.ugePlan.tor.lup.some(x => x.id === 'pokalfinale'));
+      assert(S.mastPlan.lup.some(x => x.id === 'pokalfinale'));
+      for (let i = 0; i < 1440; i++) minut();
+      assert(!naarEvent(EVENT.pokal).startsWith('I aften'));
+      assert.equal(direkteEvents().length, 0);
+    `);
+  });
+
+  it('har lavvande under tidevandskrocket og på Dogger halvdelen af tiden', () => {
+    const { kør } = indlaesSimulator();
+    kør(`
+      S = frisk();
+      let toert = 0;
+      for (let t = 0; t < 7450; t++) toert += lavvande(t);
+      assert(Math.abs(toert / 7450 - 0.5) < 0.02);
+      for (let t = 0; t < 4 * 1440; t++)
+        if (S.mastUge[sendedag(t)] && nuPaa(S.mastUge[sendedag(t)].et, sendeminut(t)).id === 'tidevandskrocket')
+          assert(lavvande(t), 'Højvande under kampen ' + t);
     `);
   });
 

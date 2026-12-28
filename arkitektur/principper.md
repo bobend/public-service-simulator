@@ -13,7 +13,7 @@ Ti principper styrer alle valg. Undtagelser er tilladt, men skal godkendes i Ark
 | **7. Forklarligt for borgerne** | DPS kan forklare, hvorfor nogen fik en anbefaling, og hvilke data den bygger på. |
 | **8. Alle kan være med** | Digitale flader følger WCAG 2.2 AA. Tilgængelighed er et krav for at gå i luften. |
 | **9. Teams ejer det, de bygger** | Samme team udvikler, driver og har vagten. Platformen gør den rigtige løsning til den nemme. |
-| **10. Beslutninger kan prøves** | Vigtige valg afprøves i simulatoren mod mindst ét alternativ, før de vedtages. Målingen gemmes sammen med beslutningen. |
+| **10. Beslutninger kan prøves** | Vigtige valg afprøves i simulatoren mod mindst ét alternativ, før de vedtages. Målingen gemmes sammen med [beslutningen](beslutninger.md#målinger-fra-laboratoriet). |
 
 ## Hvornår bygger DPS selv?
 

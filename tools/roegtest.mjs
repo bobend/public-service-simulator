@@ -273,9 +273,12 @@ if (del !== 'sider') {
       saetDrift('roerposten', true);
     });
     await klik('opretVarsel');
+    krav(await p.evaluate(() => !S.beredskab), 'Journalisten kan ikke oprette et varsel');
+    await rolle('vagt');
+    await klik('opretVarsel');
     await klik('frigiv');
     krav(await p.evaluate(() => !S.beredskab.aktiv), 'Samme person kan ikke frigive');
-    await rolle('vagt');
+    await rolle('redaktoer');
     await klik('frigiv');
     krav(
       await p.evaluate(() => D.kanaler.every(k => paaSkaerm(k.id).tilstand === 'varsling')),
@@ -284,6 +287,7 @@ if (del !== 'sider') {
     await gaa('masten');
     krav(await p.evaluate(() => !!S.forsideBanner), 'Web og apps varsler også uden Rørposten');
     await gaa('sirenen');
+    await rolle('vagt');
     await klik('afblaes');
     krav(await p.evaluate(() => !S.beredskab), 'Varsling afblæst');
   });
@@ -625,7 +629,18 @@ if (del !== 'sider') {
   console.table(lab);
   krav(
     lab['mål'].forkerte === 0 && lab['mål'].tabt === 0 && lab['mål'].guide === 0,
-    'Målarkitekturen har ingen fejl'
+    'Målarkitekturen taber intet og viser intet forkert'
+  );
+  krav(
+    await p.evaluate(
+      l =>
+        Object.keys(l).every(
+          n =>
+            n === 'mål' || Object.keys(l[n]).some(k => labBedre(k, l[n][k], l['mål'][k]) === 'god')
+        ),
+      lab
+    ),
+    'Hvert alternativ er bedre end målarkitekturen på mindst én måling'
   );
   krav(
     lab.kopi.forkerte > 0 && lab.kopi.arbejde > lab['mål'].arbejde,

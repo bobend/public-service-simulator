@@ -51,7 +51,11 @@ function sendeplan() {
       return `<button type="button" data-do="vaelgDag" data-dag="${d.id}" aria-pressed="${d.id === dag}"><b>${esc(d.navn)}${d.id === idag ? ' (i dag)' : ''}</b>${dk ? `<span>${dk} obs</span>` : ''}</button>`;
     })
     .join('')}</div>`;
-  return `${dage}${forskel.length ? `<p class="note obs">Masten kører stadig efter den gamle plan for ${esc(forskel.map(k => k.navn).join(', '))}. Ændringen er ikke nået frem.</p>` : ''}${
+  const hjemmelNede =
+    S.nede.hjemmel !== undefined
+      ? `<p class="note obs">Hjemmel svarer ikke. Rettigheder er sidste kendte svar fra kl. ${tidspunkt(S.nede.hjemmel)}. Kontrollér nye programmer, når systemet er tilbage.</p>`
+      : '';
+  return `${dage}${hjemmelNede}${forskel.length ? `<p class="note obs">Masten kører stadig efter den gamle plan for ${esc(forskel.map(k => k.navn).join(', '))}. Ændringen er ikke nået frem.</p>` : ''}${
     erIdag && Object.keys(S.afvig).length
       ? `<p class="note obs">Live har flyttet tider på ${esc(
           Object.keys(S.afvig)
@@ -66,7 +70,7 @@ function sendeplan() {
         .map((b, i, a) => {
           const l = slutTid(a, i) - b.s,
             c = tjek(b.id, b.s, l, k.id);
-          return `<button type="button" data-do="vaelgBlok" data-k="${k.id}" data-i="${i}" class="blok${c.some(y => y.fejl) ? ' fejl' : c.length ? ' obs' : ''}${k.id === vk && i === vi ? ' valgt' : ''}" style="left:${110 + (b.s - 360) * px}px;width:${l * px - 2}px;--kf:${k.farve}" title="${esc(PROG[b.id].titel)}"><b>${esc(PROG[b.id].titel)}</b>${l > 25 ? klok(b.s) : ''}</button>`;
+          return `<button type="button" data-do="vaelgBlok" data-k="${k.id}" data-i="${i}" class="blok${c.some(y => y.fejl) ? ' fejl' : c.length ? ' obs' : ''}${k.id === vk && i === vi ? ' valgt' : ''}" style="left:${110 + (b.s - 360) * px}px;width:${l * px - 2}px;--kf:${k.id === 'pjat' ? '#b35a0e' : k.farve}" title="${esc(PROG[b.id].titel)}"><b>${esc(PROG[b.id].titel)}</b>${l > 25 ? klok(b.s) : ''}</button>`;
         })
         .join('')}</div>`
   ).join(

@@ -9,7 +9,7 @@ DPS Sport hører under [DPS Nyheder](afdelinger/nyheder.md) og dækker store nat
 | **Fodbold** | Landskampe, pokalturnering og ugentligt magasin | Hele året; *Fodboldmagasinet* mandag og *Søndagssporten* |
 | **Håndbold** | Liga, landshold og Pokalfinalen fra Viborg | Efterår til forår; *Håndboldlørdag* og Pokalfinalen i marts |
 | **Ringridning** | Den nationale ringriderliga i Syddanmark og Skåneland | Forår til sensommer; *Ringridning i fokus* om søndagen |
-| **Tidevandskrocket** | Flodligaen (8 hold) og Landspokalen i direkte tv og radio | Marts til oktober; *Flodligaen direkte* lørdag ved lavvande |
+| **Tidevandskrocket** | Flodligaen (8 hold) og Landspokalen i direkte tv og radio | Marts til september; *Flodligaen* direkte lørdag og søndag kl. 14.30 fra en bane, der er tør |
 
 ## Tidevandskrocket
 
@@ -23,6 +23,10 @@ DPS Sport hører under [DPS Nyheder](afdelinger/nyheder.md) og dækker store nat
 4. **Vand i spil:** En kugle, der begynder at flyde i indkommende strøm, er fortsat i spil, indtil den krydser en kommunalt godkendt kystlinje eller forsvinder i en sæl. I sidstnævnte tilfælde dømmes der omspil fra sidste tørre punkt.
 5. **Sandvolde:** Hvert hold må bygge én beskyttende sandvold pr. kamp. Volden må højst være 8 centimeter høj og må kun opføres med godkendt træskovl. Pumper og spande giver øjeblikkelig udvisning.
 6. **Dommeren:** Bærer waders, fløjte og et justeret målebæger af rustfrit stål. Dommerens afgørelse af, om vandet er "stille skvulp" eller "egentlig oversvømmelse", kan ikke indbringes for Rigsdagen.
+
+### Kamptid og sted
+
+Tidevandet kommer cirka 50 minutter senere hver dag, men tv vil helst begynde kl. 14.30. DTU løser det ved at flytte kampen og ikke klokken: Hver uge spilles tv-kampen på en bane, hvor det er lavvande på det tidspunkt. I weekenden den 13. og 14. marts 2027 er det Dogger. Ugen efter er det en bane på den anden side af landet.
 
 ### Flodligaen (8 hold i 2027)
 

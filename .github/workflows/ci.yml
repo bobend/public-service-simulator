@@ -14,6 +14,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+
+      - name: Hent udviklingsværktøjer
+        run: npm ci
+
+      - name: Kontrollér formatering
+        run: npm run format:check
 
       - name: Kontrollér genererede filer, data og links
         run: node tools/build.mjs --check
@@ -26,3 +33,9 @@ jobs:
 
       - name: Kør enhedstests
         run: node --test tools/test.mjs
+
+      - name: Hent browser til røgtesten
+        run: npx playwright install --with-deps chromium
+
+      - name: Kør røgtest i browseren
+        run: node tools/roegtest.mjs

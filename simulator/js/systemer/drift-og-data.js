@@ -155,15 +155,17 @@ VIEW.vagttaarnet = () => {
     )
     .join('')}</section>
   <section class="kort"><div class="over"><h2>${esc(v.navn)}</h2>${maerke('Klasse ' + v.klasse)}</div><p>${esc(v.kort)}</p><dl><dt>Kan ramme</dt><dd>${rammer.length ? rammer.map(s => esc(s.navn)).join(', ') : 'Ingen andre systemer'}</dd><dt>Afhænger af</dt><dd>${v.deps.length ? v.deps.map(x => esc(SYS[x].navn)).join(', ') : 'Ingen andre systemer'}</dd></dl><div class="knapper">${S.nede[v.id] === undefined ? knap('ned', 'Tag systemet ned', { id: v.id }, 'fare') : knap('op', 'Genopret', { id: v.id }, 'primaer')}<a class="knap" href="#${v.id}">Åbn systemet</a></div>
-  <h2>${aabne.length} åbne sager</h2><ul class="liste">${
-    S.sager
-      .slice(0, 8)
-      .map(
-        s =>
-          `<li class="sag"><div><b>${esc(s.titel)}</b><span>${tidspunkt(s.t)}${s.lukket ? `. Lukket: ${esc(s.aarsag)}` : ''}</span></div>${s.lukket ? '' : knap('luk', 'Luk: fejl fundet', { id: s.id, a: 'Fejl fundet' }, 'lille') + knap('luk', 'Luk: lille ændring', { id: s.id, a: 'Nogen lavede en lille ændring' }, 'lille')}</li>`
-      )
-      .join('') || tom('Der er mistænkeligt stille.')
-  }</ul></section></div>`;
+  <h2>${aabne.length} åbne sager</h2>${
+    S.sager.length
+      ? `<ul class="liste">${S.sager
+          .slice(0, 8)
+          .map(
+            s =>
+              `<li class="sag"><div><b>${esc(s.titel)}</b><span>${tidspunkt(s.t)}${s.lukket ? `. Lukket: ${esc(s.aarsag)}` : ''}</span></div>${s.lukket ? '' : knap('luk', 'Luk: fejl fundet', { id: s.id, a: 'Fejl fundet' }, 'lille') + knap('luk', 'Luk: lille ændring', { id: s.id, a: 'Nogen lavede en lille ændring' }, 'lille')}</li>`
+          )
+          .join('')}</ul>`
+      : tom('Der er mistænkeligt stille.')
+  }</section></div>`;
 };
 GOER.ned = d => {
   if (d.id === 'vagttaarnet')

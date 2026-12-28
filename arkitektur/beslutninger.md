@@ -110,6 +110,43 @@ Beslutningerne er korte og kan ændres. En ny beslutning erstatter en gammel, me
 **Fravalgt:** En manual som dokument, der tegnes af hver for sig.
 **Konsekvens:** En fejl i kilden når alle flader på én gang. Derfor kontrolleres kontrast og mærker, før en ændring slipper igennem. Se [designmanualen](../wiki/designmanual.md).
 
+## B-19: Sendezonen har sit eget login
+
+**Valgt:** Masten, Sirenen og Bavnen har lokale brugere til vagthavende, redaktionschef og drift. De virker uden Portvagten.
+**Fravalgt:** Ét fælles login til alt.
+**Konsekvens:** Et nedbrud i Portvagten kan ikke låse beredskabet. Til gengæld skal de lokale brugere vedligeholdes og kontrolleres for sig. Se [sikkerhed og beredskab](sikkerhed-og-beredskab.md).
+
+## B-20: Rettelser i udgivne historier har to par øjne
+
+**Valgt:** En journalist foreslår rettelsen, og en redaktionschef godkender den. Redaktionschefen kan selv rette med det samme.
+**Fravalgt:** At enhver journalist retter direkte på alle flader.
+**Konsekvens:** En tastefejl i kernen når langt, så den skal ses af én mere. En hasterettelse kan vente på en redaktionschef.
+
+## Målinger fra Laboratoriet
+
+Fire beslutninger kan prøves i [Laboratoriet](arkitekturvalg.md): B-01, B-03, B-08 og B-09. Tabellen viser den samme aften med målarkitekturen og med ét valg ændret ad gangen. De øvrige beslutninger er endnu ikke målt og lever dermed ikke op til [princip 10](principper.md).
+
+| Måling | Mål | Kopi til hver flade | Direkte kald | Filer hver halve time | Manuel eksport | Særskilt digital plan |
+|---|---|---|---|---|---|---|
+| Arbejde, minutter | 298 | 519 | 326 | 298 | 298 | 298 |
+| Udgaver med forkert oplysning | 0 | 5 | 3 | 0 | 0 | 0 |
+| Udgaver trukket tilbage | 3 | 0 | 2 | 3 | 3 | 3 |
+| Udgaver ramt af én tastefejl | 6 | 1 | 6 | 6 | 6 | 6 |
+| Tabte hændelser | 0 | 0 | 3 | 0 | 0 | 0 |
+| Kvart i Syv on demand, minutter | 10 | 10 | 10 | 40 | 240 | 10 |
+| Sen ændring når Masten, minutter | 25 | 25 | 0 | 10 | 25 | 25 |
+| Klip fra Kvart i Syv | 6 | 6 | 6 | 6 | 0 | 6 |
+| Forkert klippede indslag | 1 | 1 | 1 | 1 | 0 | 1 |
+| Forkerte tider i guiden | 0 | 0 | 1 | 6 | 0 | 7 |
+| Planer, der ikke kan ændres | 2 | 2 | 2 | 2 | 2 | 1 |
+
+Minutter er antagelser, og pris og kompetencer måles ikke.
+
+- **B-01, hændelser:** Intet går tabt, og guiden passer. Prisen er, at en sen ændring venter, når Rørposten er nede. Direkte kald og filer når frem før.
+- **B-03, fælles plan:** Guiden følger med, når live trækker ud. Prisen er, at både flow og on demand står stille, når Tavlen er nede.
+- **B-08, fælles kerne:** Ingen forkerte udgaver og mindst arbejde. Prisen er tre udgaver, som mangler, til de er lavet om, og at én tastefejl når seks udgaver.
+- **B-09, on demand fra flow:** Kvart i Syv er klar efter ti minutter med seks klip. Prisen er, at et forkert mærke bliver til et forkert klip, som ingen har set på.
+
 ## Åbne beslutninger
 
 - Skal Bavnen eller varsling i DAB+ have førsteprioritet?

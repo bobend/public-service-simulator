@@ -168,9 +168,13 @@ const SCENARIER = [
     titel: 'Varsling til hele landet',
     om: 'To personer skal samarbejde om at afbryde alle kanaler.',
     trin: [
-      ['varsel', 'Opret en meddelelse', 'sirenen'],
-      ['beredskab.aktiveret.v1', 'Skift rolle, og frigiv den', 'sirenen'],
-      ['beredskab.afblaest.v1', 'Se Masten, og afblæs derefter varslingen', 'sirenen'],
+      ['varsel', 'Skift til vagthavende, og opret en meddelelse', 'sirenen'],
+      ['beredskab.aktiveret.v1', 'Skift til redaktionschef, og frigiv den', 'sirenen'],
+      [
+        'beredskab.afblaest.v1',
+        'Se Masten, og afblæs derefter varslingen som vagthavende',
+        'sirenen',
+      ],
     ],
   },
   {
@@ -224,8 +228,9 @@ const rute = () => {
 const nede = id =>
   S.nede[id] !== undefined &&
   (besked(`${SYS[id].navn} er nede. Genopret systemet i Vagttårnet.`, 'fejl'), true);
-function maa(roller, hvad) {
-  if (nede('portvagten')) return false;
+// sendezone: Masten, Sirenen og Bavnen har deres eget login, så beredskabet virker uden Portvagten
+function maa(roller, hvad, sendezone = false) {
+  if (!sendezone && nede('portvagten')) return false;
   if (roller.includes(S.rolle)) return true;
   besked(`${ROL[S.rolle].titel.split(',')[0]} har ikke adgang til at ${hvad}.`, 'fejl', roller[0]);
   return false;

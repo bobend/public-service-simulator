@@ -105,7 +105,7 @@ function afvikling() {
       ];
     },
     traek = r.find(x => x.ekstra),
-    sendt = JSON.stringify(S.mastPlan[k]) === JSON.stringify(planAf(r));
+    sendt = tiderSendt(k);
   const NY = {
     plan: ['Som planlagt', 'daempet'],
     forskudt: ['Senere', 'obs'],
@@ -153,7 +153,7 @@ GOER.strategi = d => {
   S.strategi[d.k] = d.v;
 };
 GOER.sendTider = d => {
-  if (!maa(['vagt'], 'ændre afviklingen')) return;
+  if (!maa(['vagt'], 'ændre afviklingen', true)) return;
   anvendAften(d.k);
   besked(
     valgt('plan') === 'faelles'
@@ -194,7 +194,7 @@ function stroemOd() {
     )
     .join(
       ''
-    )}${S.livestreams.map(l => `<div class="krav"><span>${esc(EVENT[l.event].navn)}, ${l.dag ? 'om ' + l.dag + ' dage' : 'kl. ' + klok(l.start)}</span>${maerke(live.includes(l) ? 'Sender nu' : 'Event', live.includes(l) ? 'daarlig' : 'obs')}</div>`).join('')}
+    )}${S.livestreams.map(l => `<div class="krav"><span>${esc(EVENT[l.event].navn)}, ${l.dag === dagNr() ? '' : dagEtiket(l.dag) + ' '}kl. ${klok(l.start)}</span>${maerke(live.includes(l) ? 'Sender nu' : 'Event', live.includes(l) ? 'daarlig' : 'obs')}</div>`).join('')}
   <h2 class="mere">Lavet af flow i dag</h2>${
     S.od.length
       ? `<ul class="liste">${[...vej, ...klar]
@@ -214,9 +214,9 @@ function stroemOd() {
 
 // --- Nøgleskabet ------------------------------------------------------------------------------
 const naarEvent = b =>
-  b.dag
-    ? `${dagEtiket(b.dag)} kl. ${klok(b.start)}`
-    : `I aften kl. ${klok(S.events[b.id].start ?? eventstart(b))}`;
+  eventdag(b) !== dagNr()
+    ? `${dagEtiket(eventdag(b))} kl. ${klok(b.start)}`
+    : `${eventstart(b) < 1080 ? 'I dag' : 'I aften'} kl. ${klok(S.events[b.id].start ?? eventstart(b))}`;
 VIEW.noegleskabet = () => {
   const f = ui('nskab', 'events');
   return (
@@ -249,7 +249,7 @@ function events() {
         ...U.ressourcer
           .filter(r => r.type === typ)
           .map(r => {
-            const o = optaget(r.id, b.dag, b.id);
+            const o = optaget(r.id, eventdag(b), b.id);
             return [r.id, `${r.navn}, ${tal(r.pris)} kr.${o ? ' (optaget)' : ''}`];
           }),
       ],
@@ -258,7 +258,7 @@ function events() {
     )}</label>${e.res[typ] ? `<p class="note">${esc(RES[e.res[typ]].kan)}</p>` : ''}`;
   const fladef = (k, n) =>
       `<label class="radio"><input type="checkbox" id="e-${k}" data-felt="eflade" data-id="${b.id}" data-k="${k}"${e[k] ? ' checked' : ''}${laas ? ' disabled' : ''}>${n}</label>`,
-    edag = dagOm(b.dag, 0),
+    edag = dagOm(eventdag(b), 0),
     bl = e.tv
       ? S.ugePlan[edag][e.tv].filter(
           (x, i, a) => x.s < eventstart(b) + b.len && slutTid(a, i) > eventstart(b)
@@ -296,14 +296,15 @@ GOER.godkendEvent = d => {
   if (!maa(['planlaegger'], 'godkende eventplaner')) return;
   const b = EVENT[d.id],
     e = S.events[d.id];
+  const dag = eventdag(b);
   e.start = eventstart(b);
-  if (b.dag === 0 && e.start > 1700)
-    return besked('Der er ikke plads i sendedagen længere.', 'fejl');
+  e.dag = dag;
   e.status = 'godkendt';
   udsend(
     'begivenhed.planlagt.v1',
     {
       event: b.id,
+      dag,
       start: e.start,
       flader: { tv: e.tv, radio: e.radio, stream: e.stream, liveblog: e.blog },
     },
@@ -312,12 +313,12 @@ GOER.godkendEvent = d => {
   besked(`${b.navn} er godkendt. Tavlen, Strømmen, Forsiden og Pulten har fået besked.`);
 };
 const ressourceplan = () =>
-  `<div class="rul"><table class="resplan"><thead><tr><th>Ressource</th>${[0, 1, 2, 3, 4, 5, 6].map(d => `<th>${d ? dagEtiket(d) : 'I dag'}</th>`).join('')}</tr></thead><tbody>${U.ressourcer
+  `<div class="rul"><table class="resplan"><thead><tr><th>Ressource</th>${[0, 1, 2, 3, 4, 5, 6].map(d => `<th>${d ? dagEtiket(dagNr() + d) : 'I dag'}</th>`).join('')}</tr></thead><tbody>${U.ressourcer
     .map(
       r =>
         `<tr><td><b>${esc(r.navn)}</b><span>${esc(r.kan)}</span></td>${[0, 1, 2, 3, 4, 5, 6]
           .map(d => {
-            const o = optaget(r.id, d);
+            const o = optaget(r.id, dagNr() + d);
             return `<td class="${o ? 'optaget' : ''}">${o ? esc(o) : ''}</td>`;
           })
           .join('')}</tr>`

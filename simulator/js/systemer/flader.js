@@ -52,8 +52,7 @@ const afsp = (titel, under, sc, id, farve) => {
 GOER.spil = d => {
   S.ui.spil = S.ui.spil === d.id ? '' : d.id;
 };
-const direkteEvents = () =>
-  S.blogs.filter(b => dagOm(b.dag, 0) === sendedag()).map(b => EVENT[b.event]);
+const direkteEvents = () => S.blogs.filter(b => b.dag === dagNr()).map(b => EVENT[b.event]);
 const eventLive = b =>
   paaSkaerm(S.events[b.id].tv || 'nu').p.id === b.prog || livenu().some(l => l.event === b.id);
 
@@ -132,9 +131,9 @@ Object.assign(SIDE, {
       sam = D.programmer.filter(
         p => modelFor(p.id) === 'samtidig' && U.programmodel[p.id] && tilgaengelig(p.id).nu
       ),
-      ls = S.livestreams.filter(l => dagOm(l.dag, 0) === sendedag());
+      ls = S.livestreams.filter(l => l.dag === dagNr());
     const hy = (t, l) => (l.length ? `<h2>${t}</h2><div class="w-hylde">${l.join('')}</div>` : '');
-    return `${banner()}<div class="w-hero">${sceneFor(x, k)}<div><span>Direkte på ${esc(k.navn)}</span><h1>${esc(titelFor(x))}</h1><p>${esc(x.tilstand === 'reserve' ? 'Vi vender tilbage. Nyd kartoflen imens.' : x.tilstand === 'varsling' ? S.beredskab.tekst : x.p.om)}</p><div class="w-frem"><i style="width:${((sendeminut() - x.s) / (x.slut - x.s)) * 100}%"></i></div></div></div>
+    return `${banner()}<div class="w-hero">${sceneFor(x, k)}<div><span>Direkte på ${esc(k.navn)}</span><h1>${esc(titelFor(x))}</h1><p>${esc(x.tilstand === 'reserve' ? 'Vi vender tilbage. Nyd kartoflen imens.' : x.tilstand === 'varsling' ? S.mastVarsel.tekst : x.p.om)}</p><div class="w-frem"><i style="width:${((sendeminut() - x.s) / (x.slut - x.s)) * 100}%"></i></div></div></div>
     <div class="w-chips">${D.kanaler
       .filter(q => q.type === 'tv')
       .map(

@@ -27,6 +27,7 @@ function pultDeling() {
   ${godk ? '' : `<p class="note obs">Kernen mangler en godkendelse. Udgaver kan laves, men ikke udgives. ${knap('godkend', 'Godkend kernen', { id: h.id }, 'lille')}</p>`}
   <div class="deling"><section class="kerne"><h2>Fælles kerne</h2><p class="vinkel">${esc(k.vinkel)}</p><h3>Fakta <small>version ${d.v}</small></h3>
   ${k.fakta.map(([id, n]) => `<div class="fakta"><label for="fk-${id}">${esc(n)}<input id="fk-${id}" value="${esc(ui('fk-' + h.id + id) ?? d.fakta[id])}" data-felt="ui" data-k="fk-${h.id}${id}"></label>${knap('ret', 'Ret', { id: h.id, f: id }, 'lille')}</div>`).join('')}
+  ${d.forslag ? `<p class="note obs">Rettelse venter: ${esc(k.fakta.find(f => f[0] === d.forslag.felt)[1])} bliver til "${esc(d.forslag.til)}" ${knap('godkendRet', 'Godkend rettelsen', { id: h.id }, 'lille primaer')} ${knap('afvisRet', 'Afvis', { id: h.id }, 'lille')}</p>` : ''}
   ${d.rettelser.length ? `<p class="note">Senest rettet kl. ${tidspunkt(d.rettelser[0].t)}: ${esc(d.rettelser[0].fra)} blev til ${esc(d.rettelser[0].til)}.</p>` : `<p class="note">Prøv at rette ${esc(k.fakta.find(f => f[0] === k.rettelse[0])[1].toLowerCase())} til ${esc(k.rettelse[1])}</p>`}
   ${S.citater[h.id]?.length ? `<h3>Kontrollerede citater</h3>${S.citater[h.id].map(c => `<p class="kcitat">"${esc(c)}"</p>`).join('')}` : ''}<h3>Materiale og rettigheder</h3><div class="rul"><table class="ret"><thead><tr><th>Materiale</th>${Object.values(
     FLADENAVN
@@ -77,6 +78,29 @@ GOER.ret = d => {
   if (!v || v === deling(d.id).fakta[d.f])
     return besked('Skriv den rigtige oplysning først.', 'fejl');
   if (!maa(['journalist', 'redaktoer'], 'rette kernen')) return;
+  if (S.rolle === 'journalist' && historie(d.id).status !== 'godkendelse') {
+    deling(d.id).forslag = { felt: d.f, til: v, t: S.t };
+    return besked(
+      'Rettelsen venter på en redaktionschef, fordi historien er godkendt.',
+      '',
+      'redaktoer'
+    );
+  }
+  udfoerRettelse(d.id, d.f, v);
+};
+GOER.godkendRet = d => {
+  if (!maa(['redaktoer'], 'godkende rettelser')) return;
+  const f = deling(d.id).forslag;
+  udfoerRettelse(d.id, f.felt, f.til);
+};
+GOER.afvisRet = d => {
+  if (!maa(['redaktoer', 'journalist'], 'afvise rettelser')) return;
+  delete S.ui['fk-' + d.id + deling(d.id).forslag.felt];
+  delete deling(d.id).forslag;
+};
+function udfoerRettelse(hid, felt, v) {
+  const d = { id: hid, f: felt };
+  delete deling(hid).forslag;
   delete S.ui['fk-' + d.id + d.f];
   retKerne(d.id, d.f, v);
   markér('rettet');
@@ -86,7 +110,7 @@ GOER.ret = d => {
       : 'Rettet i din egen kopi. De andre redaktioner har ikke fået besked.',
     valgt('indhold') === 'kerne' ? '' : 'fejl'
   );
-};
+}
 GOER.lavUdg = d => {
   const u = deling(d.id).udg[d.t],
     var_ = u?.status === 'udgivet' || u?.status === 'trukket';

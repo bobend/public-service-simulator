@@ -54,4 +54,4 @@ Hvordan tale, billede, lyde og skilte analyseres samlet, står i [medieanalyse](
 
 ## Anbefalinger
 
-Nikket rangerer programmer efter en åben formel: smag, public service-værdi, nyhed og variation. Rugbrødsreglen lægges på til sidst: Hver tredje plads går til et program med høj public service-værdi. Borgeren kan se begrundelsen og slå personalisering fra.
+Nikket rangerer programmer efter en åben formel: smag, public service-værdi og dansk produktion. Rugbrødsreglen lægges på til sidst: Hver tredje plads går til et program med høj public service-værdi. Borgeren kan se begrundelsen og slå personalisering fra.

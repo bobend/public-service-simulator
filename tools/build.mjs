@@ -89,6 +89,44 @@ for (const d of V.ugedage) {
   }
 }
 
+// Ugeplanen skal følge husets egne regler, ikke kun have den rigtige form
+const [simDato, simTid] = V.dps.simStart.split('T'),
+  [simT, simM] = simTid.split(':').map(Number),
+  simDag = V.ugedage.findIndex(d => d.nr === new Date(simDato + 'T12:00Z').getUTCDay());
+const tørt = (dag, min) => {
+  const { periode, start, toert } = V.tidevand,
+    t = dag * 1440 + min - (simT * 60 + simM);
+  return (((t - start) % periode) + periode) % periode < toert;
+};
+const kræverLavvande = (hvor, dag, fra, til) =>
+  krav(tørt(dag, fra) && tørt(dag, til), `${hvor}: tidevandskrocket ligger ikke ved lavvande`);
+V.ugedage.forEach((d, i) => {
+  for (const [k, plan] of Object.entries(V.ugeplan[d.id] || {})) {
+    const l = plan.split('|').map(x => {
+      const [tid, id] = x.split(' '),
+        [t, m] = tid.split(':').map(Number);
+      return { min: t * 60 + m, id };
+    });
+    l.forEach((x, n) => {
+      const p = prog[x.id],
+        hvor = `${d.id}/${k} kl. ${String(Math.floor(x.min / 60) % 24).padStart(2, '0')}.${String(x.min % 60).padStart(2, '0')} ${x.id}`;
+      if (!p) return;
+      if (k === 'pjat') krav(!p.alder, `${hvor}: aldersgrænse ${p.alder} på børnekanal`);
+      else krav(!(p.alder >= 15 && x.min < 1260), `${hvor}: aldersgrænse ${p.alder} før kl. 21`);
+      if (x.id === 'tidevandskrocket')
+        kræverLavvande(
+          hvor,
+          (i - simDag + V.ugedage.length) % V.ugedage.length,
+          x.min,
+          l[n + 1]?.min ?? 1800
+        );
+    });
+  }
+});
+U.begivenheder
+  .filter(b => b.prog === 'tidevandskrocket')
+  .forEach(b => kræverLavvande(b.id, b.dag, b.start, b.start + b.len + b.traek));
+
 const tjekId = (l, m, t) => l.forEach(x => krav(m[x], `${t}: ukendt id ${x}`));
 tjekId(
   [...Object.keys(U.programmodel), ...U.live, ...U.ankre, ...U.begivenheder.map(b => b.prog)],
@@ -159,6 +197,16 @@ blok(
         .map(p => [`**${p.navn}**`, tal(p.mandater), p.leder, p.rolle, p.maerkesag]),
       ['**I alt**', `**${tal(sum(V.partier, 'mandater'))}**`, '', '', ''],
     ]
+  )
+);
+blok(
+  'wiki/landet.md',
+  'partier-kort',
+  tabel(
+    ['Parti', 'Mandater', 'Mærkesag'],
+    [...V.partier]
+      .sort((a, b) => b.mandater - a.mandater)
+      .map(p => [p.navn, tal(p.mandater), p.maerkesag])
   )
 );
 const aftenTekst = (dag, kanal, fra = 1140, til = 1320) =>
