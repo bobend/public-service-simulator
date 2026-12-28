@@ -6,6 +6,9 @@ Verden følger den historie, vi kender, frem til én vinter. Derefter er det mes
 
 I vores verden frøs bælterne til, og den svenske hær gik over isen. I DPS' verden blev Storebælt ved med at være vand. Hæren stod en uge på Fyns kyst, hvor den ifølge samtidige kilder "saae paa Vandet, og Vandet saae igen". Freden blev sluttet i Nyborg, og Danmark beholdt Skåne, Halland og Blekinge. De udgør i dag Region Skåneland.
 
+![Samtidigt oliemaleri fra vinteren 1658: svenske tropper på Fyns mudrede kyst foran et åbent og isfrit Storebælt](billeder/begivenhed-1658-storebaelt.jpg)
+*Historiemaleri fra slutningen af 1600-tallet: Den svenske hær står fast på Fyns kyst i vinteren 1658 foran et åbent, isfrit Storebælt.*
+
 Tre ting følger af det: København ligger midt i landet i stedet for i kanten, Øresund er et indre farvand, og alle danskere har en holdning til, om skånsk skal tekstes.
 
 ## Tidslinje

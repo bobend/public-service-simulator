@@ -17,3 +17,5 @@ Alle broadcastere har materiale med ukendt ophav. Hylde 37 prøver af, om arkite
 - [Magasinet](../arkitektur/systemkatalog.md#magasinet) skal kunne bevare materiale, som ingen må afspille eller dele.
 - [Hjemmel](../arkitektur/systemkatalog.md#hjemmel) skal kunne svare "ved ikke" og ikke kun ja eller nej. "Ved ikke" betyder nej på alle flader.
 - AI-værktøjer må ikke bruge materialet til søgning eller træning, før der er en afklaring.
+
+Læs mere om bevaring, redaktionel research og samarbejdet med Det Kongelige Bibliotek i [arkiv og kulturarv](../arkitektur/arkiv-og-kulturarv.md).

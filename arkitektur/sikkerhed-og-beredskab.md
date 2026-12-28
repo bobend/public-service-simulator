@@ -25,7 +25,8 @@ Arkitekturen er tegnet efter kravene i NIS2 og GDPR og efter ISO 27001 som ledel
 | Overtagelse af sendefladen | Adskilt sendezone, to-personers frigivelse, signerede ændringer |
 | Løsepengevirus | Kopier, der ikke kan ændres, og øvet genopretning |
 | Falsk indhold i DPS' navn | Oprindelsesmærkning og offentlig verificering |
-| Kompromitteret leverandør | Mindst mulig adgang, overvågning og exitplan |
+| Kompromitteret leverandør | Mindst mulig adgang, overvågning, SBOM-krav og exitplan |
+| Kendte sårbarheder (CVE'er og 0-dage) | Fælles SBOM-register, automatisk opdatering, faste patch-frister (24 t. ved aktiv udnyttelse) og segmentering — se [DevEx, DevOps og cybersikkerhed](devex-devops-og-cybersikkerhed.md) |
 | Overbelastning ved store nyheder | Automatisk skalering og en let nødforside |
 
 ## Varsling med Sirenen

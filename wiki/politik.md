@@ -2,6 +2,9 @@
 
 Rigsdagen har 179 medlemmer og holder til på Christiansborg i København, som siden [1658](historie.md#den-våde-vinter-1658) ligger midt i landet. Hvert fjerde år er der rigsdagsvalg, og desuden vælges der syv regionsråd. Politisk debat handler om velfærd, økonomi, infrastruktur, færger, uddannelse — og hver torsdag kl. 19.20 om [næste uges vejr](vejrloven.md).
 
+![Christiansborg i København, hvor Rigsdagen mødes — set over kanalen på en overskyet eftermiddag i marts 2027](billeder/bygning-christiansborg-rigsdagen.jpg)
+*Christiansborg i København, marts 2027. Hver torsdag kl. 19.20 forhandles næste uges vejr for åben skærm i salen.*
+
 Alle partier og politikere er opdigtede.
 
 ## Partierne i Rigsdagen

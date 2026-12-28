@@ -19,6 +19,9 @@ Doggerhavn er øens største by. Nordgade ligger 40 centimeter højere end reste
 
 ## Radio Dogger
 
+![Doggerhavn ved stigende vand: huse på pæle og Radio Doggers røde kyststudie med sendemast i forgrunden](billeder/bygning-doggerhavn-studie.jpg)
+*Doggerhavn ved indgående tidevand, 2027. I forgrunden ses Radio Doggers redaktionshus med sendemast og bundprop.*
+
 Studiet ligger ved havnen og er landets eneste med bundprop. Når vandet stiger, skifter kanalen til fællessending. Skiftet sker automatisk efter tidevandstabellen.
 
 Radio Dogger har øens højeste tillid, fordi den altid slutter af sig selv. De mest hørte programmer er bådtrafikken og fødselsdagene. Der er få fødselsdage at læse op, så de får god tid.

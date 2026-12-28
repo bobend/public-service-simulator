@@ -1462,6 +1462,32 @@ pre code {
 .md pre {
   background: var(--flade);
 }
+.md img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+.mdbillede {
+  margin: 22px 0;
+  padding: 12px;
+  background: var(--flade);
+  border: 1px solid var(--linje);
+  border-radius: 10px;
+}
+.mdbillede img {
+  width: auto;
+  max-width: 100%;
+  max-height: 580px;
+  margin: 0 auto;
+  object-fit: contain;
+}
+.mdbillede figcaption {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--mat);
+}
 .mermaid {
   margin: 20px 0;
   padding: 16px;

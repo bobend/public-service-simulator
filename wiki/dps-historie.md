@@ -10,6 +10,9 @@ Den korte udgave: DPS begyndte med to stemmer og én kartoffel. Siden er der kom
 
 Radio og tv blev samlet i DPS, og Ballen fik hovedsædet. Den første sending blev forsinket af tåge på Kattegat. Teknikerne stillede et kamera foran det, der lå nærmest, og Pausekartoflen var født.
 
+![Sort-hvidt arkivfoto fra 1959: to DPS-teknikere i hvide kitler indstiller et studiekamera mod en enkelt samsøkartoffel på et bord](billeder/begivenhed-1959-pausekartoffel.jpg)
+*DPS' første studieopstilling i Ballen, 1959: To teknikere indstiller kamera 1 på en samsøkartoffel under tågeforsinkelsen på Kattegat — begyndelsen på Pausekartoflen.*
+
 Farve-tv kom i 1968. Seerne kunne nu se, at studiets grønne sofa var brun.
 
 ## 1987-2006: Flere kanaler og 37 bånd

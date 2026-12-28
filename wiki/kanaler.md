@@ -55,3 +55,6 @@ Se hele ugens rytme under [Ugens sendeplan](ugeplan.md).
 ## Pausekartoflen
 
 Når noget går galt, viser DPS Pausekartoflen: en direkte transmission af en samsøkartoffel i pænt lys. Den har været reservesignal siden 1959 og har en højere tillidsscore end de fleste institutioner. Kartoflen udskiftes hver mandag. Udskiftningen sendes ikke.
+
+![Arkivfoto fra 1959: to teknikere i Ballen opstiller det første tv-kamera mod Pausekartoflen](billeder/begivenhed-1959-pausekartoffel.jpg)
+*Fra arkivet, 1959: Opstillingen af den allerførste Pausekartoffel i Ballen under tågeforsinkelsen på Kattegat.*

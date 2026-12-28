@@ -2,6 +2,9 @@
 
 Danmark har 7,9 millioner indbyggere, et parlament der hedder Rigsdagen, krone som møntfod og stærke meninger om cykelstier. Hverdagen ligner den, vi kender: folk går på arbejde, betaler skat, henter børn og glemmer indkøbsposen.
 
+![Kort over Danmark og de syv regioner i 2027, inklusive Skåneland, Dogger i Nordsøen og DPS' hovedsæde i Ballen på Samsø](billeder/kort-danmark.jpg)
+*Administrativt kort over Kongeriget Danmark i 2027 med de syv regioner, den nordlige grænse ved Skåneland, tidevandsområdet ved Dogger og DPS' hovedsæde i Ballen på Samsø.*
+
 ## De syv regioner
 
 <!-- GENERERET:regioner -->

@@ -53,19 +53,22 @@ I simulatoren findes kortet i en klikbar udgave under **Systemkort**.
 | [Integration](integration.md) | Hvordan arbejder systemerne sammen? |
 | [Hændelseskatalog](haendelseskatalog.md) | Hvilke hændelser udveksles? |
 | [Medieflow](medieflow.md) | Hvordan kommer indhold fra idé til skærm og højttaler? |
-| [Indholdsmodel](indholdsmodel.md) | Hvordan bruges én historie i radio, tv, web og på sociale medier? |
-| [Planlægning](planlaegning.md) | Hvordan planlægges flow og on demand sammen? |
+| [Domænemodel](domaenemodel.md) | Hvordan hænger værker, serier, indslag, billeder, lyd, video, råmateriale, samsendinger, sendeplaner og nyheder sammen? |
+| [Indholdsmodel](indholdsmodel.md) | Hvordan bruges én historie i radio, tv, web, temasider og på sociale medier? |
+| [Planlægning](planlaegning.md) | Hvordan planlægges kanaler, samsendinger, flow og on demand sammen? |
 | [Live og events](live-og-events.md) | Hvordan blandes live og forproduceret, og hvordan planlægges events? |
 | [Tilgængelighed](tilgaengelighed.md) | Hvordan virker undertekster, synstolkning, tegnsprog og oplæsning? |
 | [Sendekæde og CDN](sendekaede.md) | Hvordan virker live-afvikling, continuity og medie-CDN? |
 | [Børn og digitale flader](boern.md) | Hvilke særlige krav gælder for DPS Pjat og Halvstor? |
 | [Transkoderplatformen](transkodning.md) | Hvordan bliver én fil til mange udgaver? |
 | [Medieanalyse](medieanalyse.md) | Hvordan bruges transkription og multimodal analyse? |
+| [Arkiv og kulturarv](arkiv-og-kulturarv.md) | Hvordan bruges arkivet til research, og hvordan udveksles historisk indhold med Det Kongelige Bibliotek? |
 | [Nødsendeplaner](noedsendeplaner.md) | Hvad sender vi, når det normale ikke virker? |
 | [Beredskabsnet på LoRa](beredskabsnet.md) | Hvordan kan et net til korte varsler bygges? |
 | [Arkitekturvalg](arkitekturvalg.md) | Hvilke valg kan prøves mod hinanden? |
 | [Data og AI](data-og-ai.md) | Hvordan bruger DPS data og AI ansvarligt? |
 | [Platform og drift](platform-og-drift.md) | Hvor kører det, og hvad sker der ved nedbrud? |
+| [DevEx, DevOps og cybersikkerhed](devex-devops-og-cybersikkerhed.md) | Hvordan holder DevEx, DevOps og cybersikkerhed DPS' systemer sikre og opdaterede mod CVE'er? |
 | [Sikkerhed og beredskab](sikkerhed-og-beredskab.md) | Hvordan beskyttes kilder, borgere og sendeflade? |
 | [Beslutninger](beslutninger.md) | Hvad har vi valgt, og hvad har vi valgt fra? |
 | [Køreplan](koereplan.md) | I hvilken rækkefølge bygges det? |

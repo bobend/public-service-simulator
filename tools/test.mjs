@@ -694,3 +694,22 @@ describe('Logoer og bevægelser', () => {
     `);
   });
 });
+
+describe('Billeder og nye arkitekturdokumenter', () => {
+  it('gengiver Markdown-billeder med relativ sti og billedtekst i dokumentvisningen', () => {
+    const { kør } = indlaesSimulator();
+    kør(`
+      const htmlWiki = md('![Danmark](billeder/kort-danmark.jpg)\\n*Kort over landet*', 'wiki/landet.md');
+      assert(htmlWiki.includes('<figure class="mdbillede">'));
+      assert(htmlWiki.includes('src="../wiki/billeder/kort-danmark.jpg"'));
+      assert(htmlWiki.includes('<figcaption>Kort over landet</figcaption>'));
+
+      const htmlArk = md('![DC Kalk](../wiki/billeder/bygning-moensted-dc-kalk.jpg)', 'arkitektur/arkiv-og-kulturarv.md');
+      assert(htmlArk.includes('src="../wiki/billeder/bygning-moensted-dc-kalk.jpg"'));
+
+      assert(D.docs['arkitektur/domaenemodel.md'], 'Mangler domaenemodel.md');
+      assert(D.docs['arkitektur/arkiv-og-kulturarv.md'], 'Mangler arkiv-og-kulturarv.md');
+      assert(D.docs['arkitektur/devex-devops-og-cybersikkerhed.md'], 'Mangler devex-devops-og-cybersikkerhed.md');
+    `);
+  });
+});

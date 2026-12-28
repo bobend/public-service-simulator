@@ -51,11 +51,32 @@ Reglerne for, hvem der må se hvad hvornår, kan udveksles i [SCTE 224](https://
 3. **Den fil, der har højest kvalitet, vinder.** Findes programmet som færdig fil, bruges den frem for optagelsen af flow.
 4. **Digital først kræver færdig fil.** Et liveprogram kan ikke være digitalt først. Det er forsøgt.
 
+## Kanaler og samsendinger
+
+Tavlen planlægger samtlige 15 lineære kanaler (4 tv, 4 landsdækkende radioer og 7 regionale radioer) side om side med de digitale udgivelsesflader. Når det samme program sendes på flere kanaler på én gang, planlægges det som en **samsending** frem for at blive oprettet to gange:
+
+- **Faste samsendinger:** *Morgenvagten* og *Kvart i Syv* har master-sendeplads på DPS Ét og samsendes samtidigt på DPS Nu med hver kanals egen grafik og continuity.
+- **Regional fællessending med opt-out:** De syv regionale radioer samsender DPS Strøm mellem kl. 18 og 06, men kan bryde ind lokalt ved regionale begivenheder. På Dogger styrer tidevandstabellen automatisk overgangen til fællessending ved højvande.
+- **Events og beredskab:** Store begivenheder samsendes ofte på tv, radio og ekstra livestream i Strømmen, mens nødsendeplan N4 samler alle 15 kanaler i én fælles nødudsendelse.
+
+Hjemmel kontrollerer rettigheder og tæller visninger for hver kanal i en samsending, og overtræk i Masten forskubber automatisk alle tilknyttede kanaler og guiden.
+
+## On demand-sendeplaner og katalogstyring
+
+Hvor den lineære sendeplan er en tidslinje med sendepladser, er **on demand-sendeplanen** en tidsstyret plan for kataloget på DPS Se, DPS Lyt, DPS Pjat og dps.example:
+
+- **Udgivelsesvinduer:** Hvert værk, hver sæson og hvert selvstændigt indslag får faste start- og sluttidspunkter (`tilgængelig_fra` / `tilgængelig_til`) samt geografisk afgrænsning ud fra kontrakten i Hjemmel.
+- **Sæson- og serieplanlægning:** Serier kan planlægges til samlet frigivelse eller ugentligt slip, f.eks. syv dage før lineær visning (*Digital først*).
+- **Kuraterede hylder og samlinger:** Redaktører planlægger forsider, emnehylder og børneuniverser med start- og slutdato, så forsideplaceringer og kampagner følger både nyhedsbilledet og katalogets åbningstider.
+- **Automatisk oprydning:** Når et rettighedsvindue udløber, eller en nyhedskerne rettes, afpublicerer Strømmen og Forsiden automatisk det berørte indhold.
+
 ## Hvad ligger hvor i kataloget?
 
 - **Produceret som fil:** drama, dokumentar, børn. Filen findes før udsendelsen.
 - **Afledt af flow:** nyheder, debat, vejrforlig. Filen opstår af udsendelsen.
 - **Kun digitalt:** ekstra kameraer, hele pressemøder, udvidede interview. Kommer aldrig på en kanal.
+
+Se hele sammenhængen mellem værker, serier, indslag, kanaler, samsendinger og sendeplaner i [domænemodelen](domaenemodel.md).
 
 ## Prøv det i simulatoren
 
