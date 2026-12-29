@@ -8,7 +8,7 @@ export const dps = {
   hovedsaede: 'Ballen, Samsø',
   medarbejdere: 3100,
   budgetMio: 3960,
-  domaene: 'dps.example',
+  domaene: 'dps.dk',
   simStart: '2027-03-11T17:55:00', // en torsdag, for torsdag er der vejrforlig
 };
 
@@ -115,7 +115,7 @@ export const kanaler = [
 ];
 
 export const flader = [
-  { id: 'web', navn: 'dps.example', kort: 'Nyheder, kultur og live-tv på nettet' },
+  { id: 'web', navn: 'dps.dk', kort: 'Nyheder, kultur og live-tv på nettet' },
   { id: 'app-nyt', navn: 'DPS Nyt', kort: 'Nyhedsapp med push og regionalt udsnit' },
   { id: 'app-se', navn: 'DPS Se', kort: 'Streaming af tv, direkte og on demand' },
   { id: 'app-lyt', navn: 'DPS Lyt', kort: 'Radio, podcast og koncerter' },
@@ -591,7 +591,7 @@ export const systemer = [
       'Redaktionel prioritering af forsiden',
       'Push med loft over antal pr. dag',
     ],
-    krog: 'Der må højst være to udråbstegn i døgnet på hele dps.example.',
+    krog: 'Der må højst være to udråbstegn i døgnet på hele dps.dk.',
   },
   {
     id: 'opslaget',

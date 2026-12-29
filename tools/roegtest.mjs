@@ -78,7 +78,7 @@ if (del !== 'forloeb') {
     krav(true, `${ruter.length} sider åbnet på ${navn} skærm`);
   }
   await p.setViewportSize({ width: 1440, height: 900 });
-  // Alle faner, sider på dps.example, historier og begivenheder
+  // Alle faner, sider på dps.dk, historier og begivenheder
   const FANER = [
     ['pulten', 'pulten', ['deling', 'koereplan']],
     ['tavlen', 'tavle', ['udgiv']],

@@ -27,7 +27,7 @@ DPS sender på tv, radio, web og apps. Indhold planlægges samlet, så et progra
 <!-- GENERERET:flader -->
 | Flade | Indhold |
 |---|---|
-| dps.example | Nyheder, kultur og live-tv på nettet |
+| dps.dk | Nyheder, kultur og live-tv på nettet |
 | DPS Nyt | Nyhedsapp med push og regionalt udsnit |
 | DPS Se | Streaming af tv, direkte og on demand |
 | DPS Lyt | Radio, podcast og koncerter |

@@ -61,7 +61,7 @@ Hvert medieaktiv er typet, versioneret og knyttet til rettigheder i [Hjemmel](sy
 |---|---|---|---|
 | **Video** | Master (IMF/MXF), arbejdskopi/proxy til klip og research, streamingpakker (CMAF til HLS/DASH), lodrette udgaver (9:16) til DPS Nyt og sociale medier | Opløsning, billedfrekvens, farverum, varighed, tidskode, tilknyttede lyd- og undertekstspor, C2PA-oprindelsesmærke | Teknisk kontrol i Værkstedet før udsendelse; adskillelse mellem færdig master og optaget flow |
 | **Lyd** | Flerspors-master (tale, effekt, musik på adskilte spor), færdigt udsendelsesmiks, ren lydudgave/podcast til DPS Lyt, synstolkningsspor | Lydniveau (EBU R 128), sprog/dialekt (f.eks. dansk, skånsk, doggersk), talere, musikliste (cue sheet) | Musikbrug i lyd og video indberettes automatisk til Tonekassen via Pladetasken og Hjemmel |
-| **Billeder** | Presse- og redaktionsfotos, stillbilleder fra produktion, billedserier (3–5 kort), programkort/thumbnails, grafik og kort | Fotograf/bureau, kreditering, billedtekst, alt-tekst til skærmlæsere, optagedato/sted, C2PA-mærke, beskæringspunkter (focal point) | Rettigheder tjekkes pr. flade — et bureaufoto kan være tilladt på dps.example og forbudt på sociale medier |
+| **Billeder** | Presse- og redaktionsfotos, stillbilleder fra produktion, billedserier (3–5 kort), programkort/thumbnails, grafik og kort | Fotograf/bureau, kreditering, billedtekst, alt-tekst til skærmlæsere, optagedato/sted, C2PA-mærke, beskæringspunkter (focal point) | Rettigheder tjekkes pr. flade — et bureaufoto kan være tilladt på dps.dk og forbudt på sociale medier |
 | **Tilgængelighedsspor** | Undertekster (EBU-TT-D og WebVTT), synstolkning (lydspor), tegnsprogsvideo, oplæst tekst | Sprog, spor-type (almindelig, for hørehæmmede, oversættelse), version bundet til bestemt videomaster | Må aldrig miste synkronisering ved genklip eller rettelse; se [tilgængelighed](tilgaengelighed.md) |
 
 ### Råmaterialets særlige livscyklus
@@ -87,7 +87,7 @@ Planlægningen i [Tavlen](systemkatalog.md#tavlen) og afviklingen i [Masten](sys
 | Begreb | Beskrivelse | Egenskaber i modellen |
 |---|---|---|
 | **Lineær kanal** | En kontinuerlig tidsstrøm med fast profil (4 tv-kanaler, 4 landsdækkende radioer, 7 regionale radioer). | `kanal_id`, type (tv, landsdækkende radio, regional radio), sendevindue, aldersgrænseregler (f.eks. børnekanal uden aldersgrænse og 15+-reglen efter kl. 21), standard-reserveplan og evt. ekstern tilstand (tidevandsflag for Radio Dogger). |
-| **Digital flade** | En app eller et website (dps.example, DPS Nyt, DPS Se, DPS Lyt, DPS Pjat), som præsenterer katalog, nyheder og livestreams. | `flade_id`, målgruppe (almen eller børn uden login/reklamer), understøttede formater, kuraterede forsidehylder og aldersfiltrering. |
+| **Digital flade** | En app eller et website (dps.dk, DPS Nyt, DPS Se, DPS Lyt, DPS Pjat), som præsenterer katalog, nyheder og livestreams. | `flade_id`, målgruppe (almen eller børn uden login/reklamer), understøttede formater, kuraterede forsidehylder og aldersfiltrering. |
 
 ### Lineære sendeplaner
 
@@ -121,7 +121,7 @@ Hjemmel tæller visninger og kontrollerer rettigheder **pr. kanal og flade** i e
 
 ### On demand-sendeplaner
 
-En **on demand-sendeplan** (udgivelsesplan i Tavlen) planlægger kataloget på DPS Se, DPS Lyt, DPS Pjat og dps.example som en ligeværdig plan ved siden af det lineære:
+En **on demand-sendeplan** (udgivelsesplan i Tavlen) planlægger kataloget på DPS Se, DPS Lyt, DPS Pjat og dps.dk som en ligeværdig plan ved siden af det lineære:
 
 | Komponent | Formål | Styringsregel |
 |---|---|---|
@@ -141,10 +141,10 @@ Nyhedsdomænet er beskrevet forretningsmæssigt i [indholdsmodellen](indholdsmod
 |---|---|---|
 | **Tip og kildepakke** | Indkommende oplysning, borgerhenvendelse, telegram eller indsendt foto/video i [Kilden](systemkatalog.md#kilden). | Har verificeringsstatus, kildebeskyttelsesniveau og C2PA-/oprindelsestjek. Kan fremmes til en historiekerne. |
 | **Historiekerne** | Det versionerede redaktionelle anker for en nyhed: vinkel, dokumenterede fakta, citater med tidskode fra råmateriale, kilder og rettigheder. | Ejes af én redaktion; kræver godkendelse af to par øjne. Alle afledte udgaver gemmer `kerne_version`. |
-| **Artikel** | Tekstbaseret nyhedsudgave til dps.example og DPS Nyt (nyhed, baggrund, interview, analyse, overblik). Opbygget af strukturerede indholdsblokke: rubrik, underrubrik, brødtekst, byline, citatblokke, faktabokse, indlejrede billeder, video-/lydindslag, grafer og synlig **rettelseslog**. | Opdaterer kernedata automatisk ved `kerne.rettet.v1` og viser tydelig rettelsestekst med tidspunkt for publikum. |
+| **Artikel** | Tekstbaseret nyhedsudgave til dps.dk og DPS Nyt (nyhed, baggrund, interview, analyse, overblik). Opbygget af strukturerede indholdsblokke: rubrik, underrubrik, brødtekst, byline, citatblokke, faktabokse, indlejrede billeder, video-/lydindslag, grafer og synlig **rettelseslog**. | Opdaterer kernedata automatisk ved `kerne.rettet.v1` og viser tydelig rettelsestekst med tidspunkt for publikum. |
 | **Temaside** | En længerelevende, redaktionelt kurateret samlingsside, som samler alle relevante vinkler på et større emne eller en tilbagevendende begivenhed (f.eks. *Vejrforliget 2027*, *Regionsvalg*, *Grønmarksbeslutningen*, *Flodligaen* eller *Stormfloden på Dogger*). | Binder **artikler**, **indslag**, **værker** (dokumentarer/debatprogrammer), **podcasts**, **tidslinjer**, **forklaringsbokse** og **historiske arkivklip** sammen. Har ansvarlig redaktør og livscyklus (`aktiv`, `hvilende`, `arkiveret`). |
 | **Liveblog** | Tidsstemplet løbende nyhedsstrøm til hurtige begivenheder (valg, pokalfinale, vejrforlig, beredskab). | Består af korte, selvstændigt redigerbare indlæg med tidspunkt, forfatter, billeder, lydklip eller indlejrede livestreams. Kan kobles til både et event i Nøgleskabet og en temaside. |
-| **Forside og sektioner** | Redaktionel prioritering af nyheder på dps.example og DPS Nyt (forside, regioner, indland, udland, politik, kultur, sport, vejr). | Kombinerer redaktionelt låste toppladser med regionale udsnit og regler fra Nikket; skifter automatisk til nødforside ved beredskab eller ekstrem belastning. |
+| **Forside og sektioner** | Redaktionel prioritering af nyheder på dps.dk og DPS Nyt (forside, regioner, indland, udland, politik, kultur, sport, vejr). | Kombinerer redaktionelt låste toppladser med regionale udsnit og regler fra Nikket; skifter automatisk til nødforside ved beredskab eller ekstrem belastning. |
 | **Push-varsel** | Kort nyhedsbesked (højst 110 tegn) til DPS Nyt, knyttet til en artikel eller liveblog. | Skal godkendes særskilt; adskilt skarpt fra myndighedsvarsler i Sirenen. |
 | **Børneudgave (Halvstor)** | Særskilt redaktionel nyhedsudgave til børn mellem 8 og 12 år med fast opbygning (*Hvad sker der?*, *Hvorfor?*, *Hvad betyder det for dig?*). | Eget udgivelsesflow uden kommentarer, login, reklamer eller voldsomme billeder; se [børn og digitale flader](boern.md). |
 | **SoMe-udgave** | Lodret video (maks. 60 sek.) eller billedserie (3–5 kort) udgivet gennem [Opslaget](systemkatalog.md#opslaget). | Særskilt rettighedskontrol pr. medieaktiv (billeder/musik/klip), og automatisk markering til tilbagetrækning ved rettelse i kernen. |

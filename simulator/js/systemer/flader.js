@@ -1,4 +1,4 @@
-// Det publikum møder: dps.example, apps og sociale medier. Alt hentes fra de andre systemer.
+// Det publikum møder: dps.dk, apps og sociale medier. Alt hentes fra de andre systemer.
 const hscene = h =>
   (/krocket|flodliga/i.test(h.titel) && 'krocket') ||
   { Politik: 'debat', Natur: 'mose', Erhverv: 'arkiv', Sport: 'sport', Udland: 'globus' }[
@@ -400,7 +400,7 @@ VIEW.flader = () => {
   if (e === 'web')
     return (
       top +
-      `<div class="browser"><div class="adr"><i></i><i></i><i></i><span>dps.example${side === 'forside' ? '' : '/' + side}</span></div><div class="sted${moerk}" id="sted"><nav class="w-top" aria-label="dps.example">${vis('forside', `${logo()}<span class="skjult">DPS, forside</span>`, {}, 'w-logo')}${[
+      `<div class="browser"><div class="adr"><i></i><i></i><i></i><span>dps.dk${side === 'forside' ? '' : '/' + side}</span></div><div class="sted${moerk}" id="sted"><nav class="w-top" aria-label="dps.dk">${vis('forside', `${logo()}<span class="skjult">DPS, forside</span>`, {}, 'w-logo')}${[
         ['nyheder', 'Nyheder'],
         ['se', 'Se'],
         ['guide', 'Tv-guide'],

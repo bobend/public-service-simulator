@@ -69,7 +69,7 @@ GOER.bestilTilg = d => {
   besked(`${TJ[d.t].navn} til ${PROG[d.id].titel} er bestilt.`);
 };
 
-// Afspilleren bruges både her og på dps.example. Figuren er et symbol og viser ikke rigtigt tegnsprog.
+// Afspilleren bruges både her og på dps.dk. Figuren er et symbol og viser ikke rigtigt tegnsprog.
 const tolkfigur = i =>
   `<svg class="tolkfigur" viewBox="0 0 80 90" role="img" aria-label="Symbol for tegnsprogstolk"><rect width="80" height="90" fill="#20485a"/><path d="M14 90q0-36 26-36t26 36z" fill="#12222c"/><circle cx="40" cy="34" r="14" fill="#e3b48f"/><path d="M26 32q0-18 14-18t14 18q-6-8-14-8t-14 8z" fill="#3b2418"/><g stroke="#e3b48f" stroke-width="7" stroke-linecap="round" fill="none">${['<path d="M20 76L28 58M60 76L52 60"/>', '<path d="M20 76L16 54M60 76L48 66"/>', '<path d="M20 76L34 66M60 76L66 52"/>'][i % 3]}</g></svg>`;
 const uddragFor = id =>

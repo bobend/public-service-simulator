@@ -26,7 +26,7 @@ De regionale radioer fik egne studier. I arkivet dukkede [Hylde 37](hylde-37.md)
 
 ## 2007-2023: Web, apps og en tegning på 14 meter
 
-dps.example blev åbnet, og DPS Se fulgte. Hver ny idé fik sit eget system. Til sidst kunne 212 systemer tale med hinanden, dog ikke altid om det samme.
+dps.dk blev åbnet, og DPS Se fulgte. Hver ny idé fik sit eget system. Til sidst kunne 212 systemer tale med hinanden, dog ikke altid om det samme.
 
 Undertekster blev i 2011 et krav til alle forproducerede programmer. Synstolkning begyndte som en forsøgsordning med *Toldboden* i 2019, hvor en synstolk brugte otte sekunder på at beskrive en kaffebønne. Seriens fans regner scenen for den bedste.
 

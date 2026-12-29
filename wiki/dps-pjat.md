@@ -1,6 +1,6 @@
 # DPS Pjat
 
-DPS Pjat er børnenes DPS. Det er en tv-kanal, en app og et hjørne af dps.example. Børneuniverset har to steder: **øen Pjat** til de små og **[Halvstor](halvstor.md)** til de store.
+DPS Pjat er børnenes DPS. Det er en tv-kanal, en app og et hjørne af dps.dk. Børneuniverset har to steder: **øen Pjat** til de små og **[Halvstor](halvstor.md)** til de store.
 
 | Sted | Alder | Hvad er der? |
 |---|---|---|
