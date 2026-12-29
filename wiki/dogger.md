@@ -34,6 +34,9 @@ Doggersk er en dansk dialekt med ord fra dem, der er drevet forbi. Den har 14 or
 
 Natten til den 4. november 1998 steg vandet hurtigere end ventet. Varslingen gik over telefonnettet, som var det første, der holdt op med at virke. Radio Dogger sendte fra OB-kutteren, til batteriet var fladt. Alle kom i sikkerhed.
 
+![Natfoto fra november 1998 i Doggerhavn: OB-kutteren med parabol ved kajen i stormflod og regn, mens beboere står i sikkerhed på de hævede gangbroer](billeder/begivenhed-1998-stormflod-dogger.jpg)
+*Doggerhavn, natten til den 4. november 1998. Radio Dogger holdt sendingen i gang fra OB-kutteren ved kajen, mens beboerne var i sikkerhed på de hævede huse og gangbroer.*
+
 Undersøgelsen bagefter var kort: Varslet må ikke bruge den forbindelse, som ulykken ødelægger. Sætningen er grunden til, at både [Sirenen](../arkitektur/systemkatalog.md#sirenen) og [Bavnen](../arkitektur/beredskabsnet.md) findes.
 
 ## Hvad Dogger prøver i arkitekturen

@@ -6,6 +6,9 @@ Den korte udgave: DPS begyndte med to stemmer og én kartoffel. Siden er der kom
 
 [Fælleslytningen i Ebeltoft](historie.md#tidslinje) gav landet sin første lov om radio: Kun formanden må røre ved knappen. I de følgende år kom foreninger, sendere og uenighed om bølgelængder. Tv begyndte i 1953 med et vejrkort og en mand, der stod foran det.
 
+![Sepiafarvet arkivfoto fra 1924 af borgere i Ebeltoft samlet omkring en tidlig tragtradio med formandens hånd tæt på knappen](billeder/begivenhed-1924-ebeltoft.jpg)
+*Fælleslytningen i Ebeltoft, 1924. Formanden sidder nærmest modtageren med hånden klar, så ingen andre rører ved indstillingsknappen.*
+
 ## 1959-1986: Én kanal, én mening om møbler
 
 Radio og tv blev samlet i DPS, og Ballen fik hovedsædet. Den første sending blev forsinket af tåge på Kattegat. Teknikerne stillede et kamera foran det, der lå nærmest, og Pausekartoflen var født.

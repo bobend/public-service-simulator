@@ -25,6 +25,9 @@ De fleste meddelelser handler om brand, giftig røg, forurenet drikkevand, storm
 
 Stormfloden på [Dogger](dogger.md#stormfloden-i-1998) i 1998 viste, at et varsel ikke må afhænge af den forbindelse, ulykken ødelægger. Derfor har DPS flere veje:
 
+![Natfoto fra stormfloden i Doggerhavn i november 1998 med OB-kutteren ved kajen og beboere på hævede gangbroer](billeder/begivenhed-1998-stormflod-dogger.jpg)
+*Fra stormfloden på Dogger i november 1998 — baggrunden for, at Sirenen og Bavnen har egne strøm- og sendeveje.*
+
 | Vej | Virker uden strøm i hjemmet | Virker uden mobilnet | Kan forklare |
 |---|---|---|---|
 | Radio på batteri | Ja | Ja | Ja |
