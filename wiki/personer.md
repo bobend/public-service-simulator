@@ -41,6 +41,16 @@ Alle personer er opdigtede. Siden samler dem, man møder i simulatoren og i ekse
 ![Portræt af Rikke Dahlbo i DC Kalk i Mønsted Kalkgruber med tablet og nøglen til døren ved ostelageret, 2027](billeder/person-rikke-dahlbo.jpg)
 *Rikke Dahlbo på runde i DC Kalk i Mønsted Kalkgruber, marts 2027 — med den omtalte nøgle i nøglesnoren.*
 
+### Yrsa Møllegaard — Publikumskontakt
+
+![Portræt af Yrsa Møllegaard ved sit skrivebord med håndskrevne lytterbreve, kuverter og tekop, 2027](billeder/person-yrsa-moellegaard.jpg)
+*Yrsa Møllegaard i Publikumskontakt, marts 2027. Dagens bunke af breve indeholder både ros, spørgsmål og klager uden spørgsmål.*
+
+### Eskild Rahbek — Tilgængelighedsredaktør
+
+![Portræt af Eskild Rahbek i redigeringsrummet med hovedtelefoner og undertekst- og synstolkningsspor på skærmen, 2027](billeder/person-eskild-rahbek.jpg)
+*Eskild Rahbek ved gennemgang af undertekster og synstolkning, marts 2027.*
+
 ## Andre, man hører om
 
 - **Bodil Mulvad**, arkivar i Mønsted. Fandt Hylde 37 i 1987 og kommer stadig forbi om torsdagen.
@@ -53,6 +63,26 @@ Alle personer er opdigtede. Siden samler dem, man møder i simulatoren og i ekse
 
 ![Arkivfoto fra 1987 af arkivar Bodil Mulvad i Mønsted Kalkgruber med en håndskrevet spolebåndæske foran arkivreolerne](billeder/person-bodil-mulvad.jpg)
 *Arkivfoto fra 1987: Bodil Mulvad i kalkgrubernes båndarkiv i Mønsted under gennemgangen af Hylde 37.*
+
+### Tage Rørmose i teknikrummet (ca. 2001)
+
+![Arkivfoto fra ca. 2001 af tekniker Tage Rørmose i ternet skjorte foran beige rack-skabe, patchpaneler og CRT-skærm](billeder/person-tage-roermose.jpg)
+*Arkivfoto fra ca. 2001: Tage Rørmose foran det gamle hovedrack, som kun han kendte genstartsproceduren til.*
+
+### Ellen Kjærsgaard-Lind — Borgervalgt i bestyrelsen
+
+![Portræt af bestyrelsesmedlem Ellen Kjærsgaard-Lind ved mødebordet med ringbind og farvekodede faneblade, 2027](billeder/person-ellen-kjaersgaard-lind.jpg)
+*Ellen Kjærsgaard-Lind før et bestyrelsesmøde, 2027 — samtlige bilag er læst og forsynet med faneblade.*
+
+### Kaj Ladefoged i radiostudiet (1996)
+
+![Arkivfoto fra 1996 af vært Kaj Ladefoged i tweedjakke ved mikrofonen i radiostudiet med søkort på bordet](billeder/person-kaj-ladefoged.jpg)
+*Arkivfoto fra 1996: Kaj Ladefoged under indlæsning af Farvandsudsigten på DPS Ord.*
+
+### Merete Sandvad — Leder af Radio Dogger
+
+![Portræt af Merete Sandvad i regnjakke på trædækket foran Radio Doggers røde kyststudie i Doggerhavn, 2027](billeder/person-merete-sandvad.jpg)
+*Merete Sandvad foran Radio Doggers studie ved lavvande i Doggerhavn, marts 2027.*
 
 ## Når der kommer nye til
 
