@@ -70,9 +70,20 @@ En udgave gemmer, hvilken version af kernen den bygger på. Det er hele tricket:
 
 En udsendelse, der allerede har været i luften, kan ikke rettes. Den får en rettelse i næste udsendelse og en note i arkivet.
 
+## Artikler, temasider og løbende dækning
+
+På de digitale flader samles udgaverne i flere redaktionelle former, som alle bygger på de samme id'er:
+
+- **Artikler:** Strukturerede nyhedsudgaver på dps.example og DPS Nyt med rubrik, brødtekst, byline, faktabokse, indlejrede billeder, video- og lydindslag samt automatisk opdatering og synlig rettelseslog ved rettelse i kernen.
+- **Temasider:** Kuraterede samlingssider om længerevarende sager eller begivenheder (f.eks. *Vejrforliget 2027*, *Regionsvalg*, *Grønmarksbeslutningen* eller *Flodligaen*). En temaside samler artikler, tv- og radioindslag, hele programmer/værker, tidslinjer, baggrundsforklaringer og udvalgte arkivklip på ét sted.
+- **Liveblogs og sektioner:** Tidsstemplede opdateringer under hurtige forløb (valg, sport, stormflod) samt redaktionelle forsider og regionale sektioner.
+- **Billeder, lyd, video og råmateriale:** Materiale kan bruges på tværs af artikler, indslag og udsendelser, når rettighederne i Hjemmel dækker fladen, og citater peger direkte tilbage til tidskoden i råmaterialet.
+
+Hele sammenhængen mellem værker, serier, indslag, billeder, lyd, video, råmateriale og nyheder er beskrevet i den samlede [domænemodel](domaenemodel.md).
+
 ## Id'er
 
-Historien, udgaven og mediefilen har hver sit id. Et tv-indslag i arkivet peger derfor stadig på historien ti år efter. Til udveksling med bureauer og andre medier kan kernen udtrykkes i IPTC's formater, herunder NewsML-G2, som også har en type til [planlægning af dækning](https://iptc.org/standards/newsml-g2).
+Historien, udgaven, indslaget og mediefilen har hver sit id (`dps:historie:*`, `dps:artikel:*`, `dps:indslag:*`, `dps:medie:*`, `dps:tema:*`). Et tv-indslag i arkivet peger derfor stadig på historien ti år efter. Til udveksling med bureauer og andre medier kan kernen udtrykkes i IPTC's formater, herunder NewsML-G2, som også har en type til [planlægning af dækning](https://iptc.org/standards/newsml-g2).
 
 Tanken om at organisere nyhedsarbejdet efter historier frem for udsendelser er velkendt i branchen, se for eksempel [denne gennemgang](https://www.tvtechnology.com/opinions/storycentric-workflow). DPS' model er vores egen forenkling.
 

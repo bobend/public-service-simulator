@@ -37,7 +37,7 @@ DC Kalk deler køling med et ostelager. Aftalen er god for begge parter, men ser
 
 ## Fælles platform
 
-Produktteams får en færdig vej til produktion: kodelager, byggelinje, containerplatform, hemmeligheder, overvågning og omkostningsoverblik. Infrastruktur beskrives som kode og ændres gennem samme godkendelse som anden kode.
+Produktteams får en færdig vej til produktion (gyldne stier): kodelager, byggelinje med SBOM og signering, containerplatform, automatiske afhængighedsopdateringer, hemmeligheder, overvågning og omkostningsoverblik. Infrastruktur beskrives som kode og ændres gennem samme godkendelse som anden kode. Læs mere om samspillet mellem DevEx, DevOps og CVE-håndtering i [DevEx, DevOps og cybersikkerhed](devex-devops-og-cybersikkerhed.md).
 
 ## Kritikalitet
 

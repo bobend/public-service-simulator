@@ -2,6 +2,9 @@
 
 Rigsdagen har 179 medlemmer og holder til på Christiansborg i København, som siden [1658](historie.md#den-våde-vinter-1658) ligger midt i landet. Hvert fjerde år er der rigsdagsvalg, og desuden vælges der syv regionsråd. Politisk debat handler om velfærd, økonomi, infrastruktur, færger, uddannelse — og hver torsdag kl. 19.20 om [næste uges vejr](vejrloven.md).
 
+![Christiansborg i København, hvor Rigsdagen mødes — set over kanalen på en overskyet eftermiddag i marts 2027](billeder/bygning-christiansborg-rigsdagen.jpg)
+*Christiansborg i København, marts 2027. Hver torsdag kl. 19.20 forhandles næste uges vejr for åben skærm i salen.*
+
 Alle partier og politikere er opdigtede.
 
 ## Partierne i Rigsdagen
@@ -31,12 +34,18 @@ Regeringsbærende midterparti med støtte fra skiftende flertal. Partiet er kend
 - **Statsminister og formand:** Kirsten Haldrup. Har aldrig sagt "ja" eller "nej" i et direkte interview uden først at foreslå et udvalg.
 - **Kultur- og medieminister:** Tove Skovbo. Underskriver [kontrakten med DPS](dps.md#kontrakten-med-staten) og har indført kravet om mindst én scene i dagslys pr. dramaserie.
 
+![Pressefoto af statsminister Kirsten Haldrup på talerstolen i Rigsdagen på Christiansborg, 2027](billeder/person-kirsten-haldrup.jpg)
+*Statsminister Kirsten Haldrup (Det Overskyede Midte) på talerstolen i Rigsdagen under forårets spørgetime, 2027.*
+
 ### Landbrugets Regnlaug (39 mandater)
 
 Står stærkt i Midtjylland, Syddanmark og det indre Skåneland. Partiet fører en pragmatisk erhvervs- og landbrugspolitik og sidder traditionelt på Vejrministeriet, fordi det tager nedbør mest alvorligt.
 
 - **Formand og vejrminister:** Søren Vesterbæk. Leder torsdagens forhandlinger og har en lille regnmåler på skrivebordet i ministeriet.
 - **Trafik- og ø-ordfører:** Claus Hesselbjerg. Kender samtlige færgeplaner i landet udenad, inklusive aflyste afgange.
+
+![Pressefoto af vejrminister Søren Vesterbæk ved sit skrivebord i Vejrministeriet med glasregnmåler og sagsmapper, 2027](billeder/person-soeren-vesterbaek.jpg)
+*Vejrminister Søren Vesterbæk (Landbrugets Regnlaug) på sit kontor i Vejrministeriet, marts 2027 — med den faste regnmåler stående klar til torsdagens forhandlinger.*
 
 ### Vindmøllelisten (31 mandater)
 

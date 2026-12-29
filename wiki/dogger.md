@@ -19,6 +19,9 @@ Doggerhavn er øens største by. Nordgade ligger 40 centimeter højere end reste
 
 ## Radio Dogger
 
+![Doggerhavn ved stigende vand: huse på pæle og Radio Doggers røde kyststudie med sendemast i forgrunden](billeder/bygning-doggerhavn-studie.jpg)
+*Doggerhavn ved indgående tidevand, 2027. I forgrunden ses Radio Doggers redaktionshus med sendemast og bundprop.*
+
 Studiet ligger ved havnen og er landets eneste med bundprop. Når vandet stiger, skifter kanalen til fællessending. Skiftet sker automatisk efter tidevandstabellen.
 
 Radio Dogger har øens højeste tillid, fordi den altid slutter af sig selv. De mest hørte programmer er bådtrafikken og fødselsdagene. Der er få fødselsdage at læse op, så de får god tid.
@@ -30,6 +33,9 @@ Doggersk er en dansk dialekt med ord fra dem, der er drevet forbi. Den har 14 or
 ## Stormfloden i 1998
 
 Natten til den 4. november 1998 steg vandet hurtigere end ventet. Varslingen gik over telefonnettet, som var det første, der holdt op med at virke. Radio Dogger sendte fra OB-kutteren, til batteriet var fladt. Alle kom i sikkerhed.
+
+![Natfoto fra november 1998 i Doggerhavn: OB-kutteren med parabol ved kajen i stormflod og regn, mens beboere står i sikkerhed på de hævede gangbroer](billeder/begivenhed-1998-stormflod-dogger.jpg)
+*Doggerhavn, natten til den 4. november 1998. Radio Dogger holdt sendingen i gang fra OB-kutteren ved kajen, mens beboerne var i sikkerhed på de hævede huse og gangbroer.*
 
 Undersøgelsen bagefter var kort: Varslet må ikke bruge den forbindelse, som ulykken ødelægger. Sætningen er grunden til, at både [Sirenen](../arkitektur/systemkatalog.md#sirenen) og [Bavnen](../arkitektur/beredskabsnet.md) findes.
 

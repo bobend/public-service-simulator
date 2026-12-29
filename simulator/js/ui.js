@@ -137,11 +137,21 @@ function md(tekst, fil) {
       ? `href="#${dokId(m)}"${anker ? ` data-anker="${anker}"` : ''}`
       : 'href="#overblik"';
   };
+  const stiTil = l => {
+    if (/^https?:/.test(l)) return l;
+    const del = [...mappe];
+    for (const x of l.split('/')) x === '..' ? del.pop() : x !== '.' && del.push(x);
+    return '../' + del.join('/');
+  };
   const inl = s => {
     const kode = [];
     return esc(s)
       .replace(/`([^`]+)`/g, (_, k) => `\u0001${kode.push(k) - 1}\u0001`)
       .replace(/&lt;br\/?&gt;/g, '<br>')
+      .replace(
+        /!\[([^\]]*)\]\(([^)]+)\)/g,
+        (_, t, l) => `<img src="${esc(stiTil(l))}" alt="${t}" loading="lazy">`
+      )
       .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, t, l) => `<a ${link(l)}>${t}</a>`)
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
       .replace(/\*(.+?)\*/g, '<em>$1</em>')
@@ -157,6 +167,13 @@ function md(tekst, fil) {
     else if ((m = l.match(/^<a id="([\w-]+)"/))) {
       ud.push(`<a id="x-${m[1]}"></a>`);
       i++;
+    } else if ((m = l.match(/^!\[([^\]]*)\]\(([^)]+)\)\s*$/))) {
+      i++;
+      const cap = L[i]?.match(/^\*([^*]+)\*\s*$/);
+      if (cap) i++;
+      ud.push(
+        `<figure class="mdbillede"><img src="${esc(stiTil(m[2]))}" alt="${esc(m[1])}" loading="lazy">${cap ? `<figcaption>${inl(cap[1])}</figcaption>` : ''}</figure>`
+      );
     } else if ((m = l.match(/^```(\w*)/))) {
       const k = [];
       while (++i < L.length && !/^```/.test(L[i])) k.push(L[i]);
@@ -198,7 +215,7 @@ function md(tekst, fil) {
       ud.push(`<blockquote>${inl(r.join(' '))}</blockquote>`);
     } else {
       const r = [];
-      while (L[i]?.trim() && !/^(#|\||[-*] |\d+\. |> |```|<!--)/.test(L[i])) r.push(L[i++]);
+      while (L[i]?.trim() && !/^(#|\||[-*] |\d+\. |> |```|<!--|!\[)/.test(L[i])) r.push(L[i++]);
       if (r.length)
         ud.push(
           `<p>${inl(r.join('\n')).replace(/\n/g, r.every(x => /^\*\*/.test(x)) ? '<br>' : ' ')}</p>`

@@ -41,6 +41,7 @@ Teams tager selv vagten for de systemer, de bygger. Arkitektur og integration ho
 
 - Rørposten forbinder alle systemer.
 - Vagttårnet viser drift på tværs, også fra DPS Produktion.
+- Platform, DevEx og cybersikkerhed holder alle 26 systemer opdaterede mod CVE’er gennem fælles byggelinjer, SBOM’er og faste patch-frister.
 - Hvert forretningssystem har en systemejer i den afdeling, der bruger det.
 
 ## Systemer, afdelingen ejer

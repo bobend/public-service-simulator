@@ -39,6 +39,9 @@ Fællesbidraget opkræves over skatten og går direkte til DPS uden at være med
 
 ## Hvor DPS holder til
 
+![DPS' hovedsæde i Ballen på Samsø ved Kattegat, 2027](billeder/bygning-ballen-hovedsaede.jpg)
+*DPS' hovedsæde i Ballen på Samsø, marts 2027. Placeringen blev valgt i 1959, fordi den var lige besværlig for alle.*
+
 - **Ballen, Samsø:** hovedsæde, nyhedsstudier og Sendeafviklingen
 - **Aarhus, København og Malmø:** store produktionshuse
 - **Syv regionale redaktioner:** se [Landet i dag](landet.md)
