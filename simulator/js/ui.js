@@ -137,11 +137,12 @@ function md(tekst, fil) {
       ? `href="#${dokId(m)}"${anker ? ` data-anker="${anker}"` : ''}`
       : 'href="#overblik"';
   };
+  // Kun simulator/ udgives, så billeder ligger dér, og stien skal være relativ til index.html
   const stiTil = l => {
     if (/^https?:/.test(l)) return l;
     const del = [...mappe];
     for (const x of l.split('/')) x === '..' ? del.pop() : x !== '.' && del.push(x);
-    return '../' + del.join('/');
+    return del.join('/').replace(/^simulator\//, '');
   };
   const inl = s => {
     const kode = [];

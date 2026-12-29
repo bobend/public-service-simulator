@@ -36,6 +36,7 @@ Den simulerede tid begynder torsdag den 11. marts 2027 kl. 17.55. Ét sekund sva
 | Udgaver, udgivelsesmodeller, events og arkitekturvalg | `data/udgivelse.mjs` |
 | Historier, tip, klager og musik ved start | `data/startindhold.mjs` |
 | Øvrige wiki- og arkitektursider | Markdown-filerne direkte |
+| Billeder til wiki og arkitektur | `simulator/billeder/`, så de følger med, når siden udgives |
 
 Kør derefter:
 

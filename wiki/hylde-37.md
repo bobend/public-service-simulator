@@ -2,7 +2,7 @@
 
 I 1987 fandt en arkivar 37 bånd uden papirer på Hylde 37 i DPS' arkiv i Mønsted Kalkgruber. Etiketterne er håndskrevne og beskriver mest vejret på optagedagen. Ingen ved, hvem der har rettighederne, og derfor må båndene ikke sendes.
 
-![Dokumentationsfoto fra 1987 af metalreolen mærket 37 i Mønsted Kalkgruber med spolebånd og U-matic-kassetter i slidte papæsker](billeder/begivenhed-1987-hylde-37.jpg)
+![Dokumentationsfoto fra 1987 af metalreolen mærket 37 i Mønsted Kalkgruber med spolebånd og U-matic-kassetter i slidte papæsker](../simulator/billeder/begivenhed-1987-hylde-37.jpg)
 *Hylde 37 i Mønsted Kalkgruber fotograferet kort efter fundet i 1987. Flere af de håndskrevne papæsker angiver kun dato og vindretning.*
 
 ## Reglerne

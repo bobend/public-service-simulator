@@ -739,6 +739,15 @@ for (const [f, t] of Object.entries({
     else if (anker && docs[mål] && !ankre(docs[mål]).has(anker))
       fejl.push(`${f}: mangler anker ${l}`);
   }
+for (const [f, t] of Object.entries(docs))
+  for (const [, l] of t.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g))
+    if (!/^https?:/.test(l))
+      krav(
+        relative(rod, resolve(rod, dirname(f), l))
+          .replaceAll('\\', '/')
+          .startsWith('simulator/'),
+        `${f}: ${l} skal ligge i simulator/billeder/, ellers mangler det på den udgivne side`
+      );
 
 // --- Simulator -------------------------------------------------------------
 skriv(

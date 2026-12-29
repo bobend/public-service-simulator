@@ -2,7 +2,7 @@
 
 DPS' arkiv i [Magasinet](systemkatalog.md#magasinet) rummer 28 petabyte radio, tv, billeder, artikler og udvalgt råmateriale tilbage til fælleslytningens begyndelse i 1924. Arkivet har to lige vigtige opgaver: Det er redaktionernes daglige hukommelse til research og genbrug, og det er en del af Danmarks fælles kulturarv, som bevares og udveksles med **Det Kongelige Bibliotek (KB)**.
 
-![DC Kalk og Magasinet i Mønsted Kalkgruber, hvor DPS' primære mediearkiv opbevares ved otte grader](../wiki/billeder/bygning-moensted-dc-kalk.jpg)
+![DC Kalk og Magasinet i Mønsted Kalkgruber, hvor DPS' primære mediearkiv opbevares ved otte grader](../simulator/billeder/bygning-moensted-dc-kalk.jpg)
 *Magasinet har sin primære fysiske opbevaring i DC Kalk i Mønsted Kalkgruber og spejles løbende til DC Klint i Höganäs.*
 
 ## 1. Arkivets lag og bevaringsprincipper
