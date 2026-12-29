@@ -42,7 +42,7 @@ Apps har ikke kanalmærker, fordi de samler flere kanaler. De er tegnet af de sa
 | **DPS Se** | Et øje, hvor pupillen er en afspilknap. | Øjet åbner sig, pupillen finder dig, og der blinkes én gang. |
 | **DPS Lyt** | Hovedtelefoner af halvcirkler med lyd imellem. | Bøjlen lægges ned, ørerne klapper ind, og lyden slår tre gange. |
 | **DPS Pjat** | Grinet fra kanalen kigger op af vandet ved øen Pjat. | Figuren dykker op, kigger til begge sider og griner. |
-| **dps.example** | Logoets D og et punktum. Det er hele adressen. | D folder sig ud, og punktummet triller på plads. |
+| **dps.dk** | Logoets D og et punktum. Det er hele adressen. | D folder sig ud, og punktummet triller på plads. |
 <!-- /GENERERET -->
 
 Filerne ligger i `design/app`. De er firkantede, fordi telefonen selv runder hjørnerne af. DPS Pjat har fået sin egen figur, der kigger op af vandet, så appen ikke forveksles med tv-kanalen.

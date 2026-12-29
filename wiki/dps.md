@@ -10,7 +10,7 @@ DPS er en selvstændig offentlig virksomhed, der skal oplyse, underholde og saml
 | Budget 2027 | 3.960 mio. kr. |
 | Tv-kanaler | 4 landsdækkende |
 | Radiokanaler | 4 landsdækkende og 7 regionale |
-| Digitale flader | dps.example og fire apps |
+| Digitale flader | dps.dk og fire apps |
 
 ## Formål
 

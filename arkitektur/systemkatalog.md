@@ -284,7 +284,7 @@ Web, apps og dialog.
 
 Ejer: [DPS Publikum og Flader](../wiki/afdelinger/publikum.md). Tilgang: Saml. Klasse: A, sendekritisk. Afhænger af: [Rørposten](#roerposten), [Portvagten](#portvagten), [Magasinet](#magasinet), [Nikket](#nikket).
 
-*Der må højst være to udråbstegn i døgnet på hele dps.example.*
+*Der må højst være to udråbstegn i døgnet på hele dps.dk.*
 
 <a id="opslaget"></a>
 

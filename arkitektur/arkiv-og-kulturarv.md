@@ -58,7 +58,7 @@ flowchart LR
   subgraph dps["DPS — Magasinet og Forsiden"]
     m[As-run udsendelser<br/>15 kanaler]
     v[Udvalgte egenproduktioner<br/>og digitaliserede bånd]
-    w[dps.example, artikler<br/>og temasider]
+    w[dps.dk, artikler<br/>og temasider]
     meta[EBUCore-metadata,<br/>undertekster og rettelser]
   end
   subgraph pak["Afleveringspakker — OAIS SIP"]
@@ -89,7 +89,7 @@ Udvekslingen bygger på internationale bevaringsstandarder efter **OAIS-referenc
 |---|---|---|---|
 | **Lineære udsendelser (as-run)** | Komplet optagelse af alle 15 kanaler (4 tv, 4 landsdækkende radioer, 7 regionale radioer) inkl. continuity og beredskabsafbrydelser | Bevaringsformat (MXF/FFV1 + PCM-lyd) med fuld as-run-sendeliste, EBUCore-metadata, undertekster (EBU-TT-D) og synstolkning | Dagligt, automatiseret om natten |
 | **Udvalgte masterværker** | Danske egenproduktioner, dokumentarer, koncerter, regionale nøgleværker og bevaringsværdige indslag i højeste kvalitet | Tabsfri master + METS/PREMIS-bevaringsmetadata og SHA-256-checksums | Ved færdiglevering i Magasinet |
-| **Web, nyheder og temasider** | Artikler, liveblogs, temasider og forsider fra dps.example, DPS Nyt og Halvstor (inklusiv synlige rettelseslogs) | WARC-pakker (Netarkivet) samt strukturerede JSON/NewsML-G2-metadata | Løbende høstning + øjebliksbilleder ved større begivenheder |
+| **Web, nyheder og temasider** | Artikler, liveblogs, temasider og forsider fra dps.dk, DPS Nyt og Halvstor (inklusiv synlige rettelseslogs) | WARC-pakker (Netarkivet) samt strukturerede JSON/NewsML-G2-metadata | Løbende høstning + øjebliksbilleder ved større begivenheder |
 | **Digitaliserede historiske bånd** | Ældre 16mm-film, 1/4"-lydbånd, U-matic og Betacam fra 1924–2000 efterhånden som de reddes og overføres i Mønsted | Ukomprimeret/tabsfri scanning (FFV1/DPX/BWF) med tilstandsrapport for det fysiske bånd | Løbende projektbatch |
 | **Rettelses- og bemærkningsposter** | Tilknyttede noter når en tidligere udsendelse har fået en efterfølgende rettelse eller ombudsafgørelse | PREMIS-hændelse koblet til oprindeligt `dps:vaerk:*`-id | Ved godkendt rettelse |
 

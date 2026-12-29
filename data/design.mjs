@@ -536,7 +536,7 @@ export const apps = {
     ]
   ),
   web: app(
-    'dps.example',
+    'dps.dk',
     FLOEDE,
     'Logoets D og et punktum. Det er hele adressen.',
     'D folder sig ud, og punktummet triller på plads.',

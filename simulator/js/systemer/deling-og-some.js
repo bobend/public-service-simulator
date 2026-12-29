@@ -170,7 +170,7 @@ const opslagKort = o =>
       : opslagTekst(o)
           .map((x, i) => `<div>${i ? '' : scene(hscene(o.h))}<strong>${esc(x)}</strong></div>`)
           .join('')
-  }</div><p>${esc(o.h.titel)}. ${S.forside.includes(o.hid) ? 'Læs hele historien på dps.example.' : ''}${o.u.rettet !== undefined ? ` <em>Rettet kl. ${tidspunkt(o.u.rettet)}.</em>` : ''}</p></article>`;
+  }</div><p>${esc(o.h.titel)}. ${S.forside.includes(o.hid) ? 'Læs hele historien på dps.dk.' : ''}${o.u.rettet !== undefined ? ` <em>Rettet kl. ${tidspunkt(o.u.rettet)}.</em>` : ''}</p></article>`;
 VIEW.opslaget = () => {
   const l = opslag(),
     ude = l.filter(o => o.u.status === 'udgivet');

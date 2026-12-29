@@ -63,7 +63,7 @@ Hjemmel kontrollerer rettigheder og tæller visninger for hver kanal i en samsen
 
 ## On demand-sendeplaner og katalogstyring
 
-Hvor den lineære sendeplan er en tidslinje med sendepladser, er **on demand-sendeplanen** en tidsstyret plan for kataloget på DPS Se, DPS Lyt, DPS Pjat og dps.example:
+Hvor den lineære sendeplan er en tidslinje med sendepladser, er **on demand-sendeplanen** en tidsstyret plan for kataloget på DPS Se, DPS Lyt, DPS Pjat og dps.dk:
 
 - **Udgivelsesvinduer:** Hvert værk, hver sæson og hvert selvstændigt indslag får faste start- og sluttidspunkter (`tilgængelig_fra` / `tilgængelig_til`) samt geografisk afgrænsning ud fra kontrakten i Hjemmel.
 - **Sæson- og serieplanlægning:** Serier kan planlægges til samlet frigivelse eller ugentligt slip, f.eks. syv dage før lineær visning (*Digital først*).

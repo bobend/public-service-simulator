@@ -8,7 +8,7 @@ export const udgavetyper = [
     id: 'web',
     navn: 'Artikel',
     flade: 'web',
-    hvor: 'dps.example og DPS Nyt',
+    hvor: 'dps.dk og DPS Nyt',
     ejer: 'Centralredaktionen',
     system: 'forsiden',
     min: 25,

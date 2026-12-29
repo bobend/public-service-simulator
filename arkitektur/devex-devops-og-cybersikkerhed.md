@@ -102,8 +102,8 @@ I broadcast-verdenen findes specialudstyr og købte produkter, hvor en producent
 ## 5. Kontinuerlig verifikation, SOC og øvelser
 
 - **24/7 sikkerhedsovervågning (SOC/SIEM):** Sikkerhedslogs fra Portvagten, cloud-platformen, DC Kalk, DC Klint og sendezonen samles i et separat, skrivebeskyttet loglager adskilt fra almindelig drift, så en angriber ikke kan slette sine spor.
-- **Løbende sikkerhedstest:** Årlige uafhængige penetrationstests af Publikumszonen (dps.example, apps, Nøglen) og Kildezonen samt målrettede red-team-øvelser mod samspillet mellem Arbejdszone og Sendezone.
-- **Ansvarlig offentliggørelse (`security.txt`):** Eksterne sikkerhedsforskere har en tydelig, krypteret indrapporteringsvej på dps.example med fast kvitteringsfrist.
+- **Løbende sikkerhedstest:** Årlige uafhængige penetrationstests af Publikumszonen (dps.dk, apps, Nøglen) og Kildezonen samt målrettede red-team-øvelser mod samspillet mellem Arbejdszone og Sendezone.
+- **Ansvarlig offentliggørelse (`security.txt`):** Eksterne sikkerhedsforskere har en tydelig, krypteret indrapporteringsvej på dps.dk med fast kvitteringsfrist.
 - **Måling uden syndebukke:** Cybersikkerhed offentliggør hver måned nøgletal pr. produktområde — tid til patch (MTTR), andel af tjenester på opdateret basisimage og antal overskredne CVE-frister — så teams kan få hjælp fra platform og DevEx, hvis noget bremser opdateringerne.
 
 Til statistikken hører, at kaffemaskinen i nødstudiet i gang F i Mønsted fortsat er det eneste udstyr i DPS med nul registrerede CVE'er siden 1998 — primært fordi den ikke har netadgang. Den årlige sikkerhedsgennemgang af DC Kalk kontrollerer dog fortsat både adgangskort, logfiler og låsen på døren til ostelageret.

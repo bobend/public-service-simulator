@@ -42,4 +42,4 @@ Et udpluk af de internationale sager, DPS Udland følger i ugen omkring den 11. 
 - **Verden rundt:** Fast ugentligt udlandsmagasin på DPS Ét og DPS Lup (mandag og tirsdag) samt som podcast i DPS Lyt.
 - **Kvart i Syv:** Dagligt udlandsindslag i køreplanen.
 - **DPS Ord:** Løbende rapporter direkte fra korrespondenterne i *Ordets morgen* og *Spørg en, der ved det*.
-- **dps.example og DPS Nyt:** Sektion for udland med samme krav til kildekontrol i [Kilden](../arkitektur/systemkatalog.md#kilden) som danske historier.
+- **dps.dk og DPS Nyt:** Sektion for udland med samme krav til kildekontrol i [Kilden](../arkitektur/systemkatalog.md#kilden) som danske historier.
