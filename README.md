@@ -20,6 +20,10 @@ Den simulerede tid begynder torsdag den 11. marts 2027 kl. 17.55. Ét sekund sva
 
 **Begynd her:** Vælg et af de 16 forløb på forsiden, for eksempel "Én historie, fire flader". Vil du prøve en arkitekturidé, så åbn **Laboratoriet**, hvor fire valg kan skiftes og måles mod hinanden.
 
+## Udgivelse på nettet
+
+`.github/workflows/pages.yml` udgiver mappen `simulator/` på GitHub Pages, hver gang `main` ændres. Udgivelsen stopper, hvis `node tools/build.mjs --check` fejler. Siden er offentlig, også når projektet er privat. Alt i `simulator/`, også wiki og arkitektur, kan derfor læses af alle med adressen.
+
 ## Ret i universet
 
 | Vil du ændre | Så ret i |
