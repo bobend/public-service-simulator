@@ -2,7 +2,7 @@
 
 Lov nummer 211 af 1974 giver Rigsdagen ansvar for vejret. Den blev vedtaget efter to regnfulde somre, hvor alle partier havde lovet noget andet. Loven har 14 paragraffer og ingen kendt virkning.
 
-![Pressefoto fra 1974 på Christiansborg: fire rigsdagspolitikere bøjet over et danmarkskort med sol- og regnsymboler under forhandlingerne om Vejrloven](billeder/begivenhed-1974-vejrloven.jpg)
+![Pressefoto fra 1974 på Christiansborg: fire rigsdagspolitikere bøjet over et danmarkskort med sol- og regnsymboler under forhandlingerne om Vejrloven](../simulator/billeder/begivenhed-1974-vejrloven.jpg)
 *Christiansborg, 1974: Udvalgsforhandlinger om det første vejrforlig efter vedtagelsen af lov nr. 211.*
 
 ## De vigtigste paragraffer

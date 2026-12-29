@@ -13,18 +13,18 @@ DPS Sport hører under [DPS Nyheder](afdelinger/nyheder.md) og dækker store nat
 
 ### Fodbold, håndbold og ringridning i billeder
 
-![Aftenlandskamp i fodbold under projektørlys på et fyldt dansk stadion](billeder/sport-fodbold.jpg)
+![Aftenlandskamp i fodbold under projektørlys på et fyldt dansk stadion](../simulator/billeder/sport-fodbold.jpg)
 *Landskamp i fodbold dækket af DPS Sport, forår 2027. Højdepunkter samles hver uge i Fodboldmagasinet og Søndagssporten.*
 
-![Pokalfinalen i håndbold fra Viborg med skud fra stregen og tv-kamera ved sidelinjen](billeder/sport-haandbold.jpg)
+![Pokalfinalen i håndbold fra Viborg med skud fra stregen og tv-kamera ved sidelinjen](../simulator/billeder/sport-haandbold.jpg)
 *Pokalfinalen i håndbold fra Viborg, marts 2027. Direkte på DPS Ét med 3-minutters kliprettigheder bagefter.*
 
-![Rytter med lanse i fuld galop mod messingringen ved den nationale ringriderliga](billeder/sport-ringridning.jpg)
+![Rytter med lanse i fuld galop mod messingringen ved den nationale ringriderliga](../simulator/billeder/sport-ringridning.jpg)
 *Den nationale ringriderliga i Syddanmark, sommeren 2026. Dækkes fast i Ringridning i fokus om søndagen.*
 
 ## Tidevandskrocket
 
-![Flodligaen i tidevandskrocket på våd sandbanke med trækøller, 8 cm sandvold, dommer i waders med målebæger og vandtæt tv-kamera](billeder/sport-tidevandskrocket.jpg)
+![Flodligaen i tidevandskrocket på våd sandbanke med trækøller, 8 cm sandvold, dommer i waders med målebæger og vandtæt tv-kamera](../simulator/billeder/sport-tidevandskrocket.jpg)
 *Flodligaen i tidevandskrocket ved indgående tidevand, marts 2027. Til højre måler dommeren vandstanden ved bue 9 med godkendt målebæger af rustfrit stål, mens DPS' kamerahold filmer fra lavt vand.*
 
 **Tidevandskrocket** er en dansk nationalsport, der opstod på [Dogger](dogger.md) i 1922, da en lokal kroketklub nægtede at flytte sin bane ind i landet efter en storm. Sporten spilles i dag organiseret fra Vadehavet over Samsø til Falsterbo i Skåneland og har sit eget forbund, Dansk Tidevandskrocket Union (DTU), med hovedkontor i Ribe.

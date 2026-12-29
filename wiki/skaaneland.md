@@ -24,5 +24,5 @@ Skåningerne har bedt om, at sjællandsk tekstes til gengæld. Sagen har ligget 
 
 DC Klint er datacenter nummer to. Minen har stabil temperatur, god plads og et skilt fra 1922, der forbyder åben ild. Reglen gælder stadig.
 
-![Indgangen til DC Klint i den nedlagte kulmine i Höganäs med emaljeskiltet Ild forbudt fra 1922](billeder/bygning-hoeganaes-dc-klint.jpg)
+![Indgangen til DC Klint i den nedlagte kulmine i Höganäs med emaljeskiltet Ild forbudt fra 1922](../simulator/billeder/bygning-hoeganaes-dc-klint.jpg)
 *DC Klint i Höganäs (2027): Den tidligere kulmine rummer DPS' spejlede datacenter og reserveafvikling.*
