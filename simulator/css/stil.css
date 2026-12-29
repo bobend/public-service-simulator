@@ -34,6 +34,7 @@
   --d-data: #5a3a66;
   --d-virk: #74590a;
   --d-fund: #3a3d44;
+  --maks: 1280px;
 }
 :root[data-theme='light'] {
   color-scheme: light;
@@ -245,7 +246,7 @@ main:focus {
   gap: 6px 14px;
   background: var(--gul);
   color: #2a0d14;
-  padding: 9px 28px;
+  padding: 9px max(28px, calc((100% - var(--maks)) / 2));
   position: sticky;
   top: 64px;
   z-index: 10;
@@ -384,7 +385,7 @@ legend {
 .hoved {
   background: var(--df);
   color: #fff;
-  padding: 26px 28px;
+  padding: 26px max(28px, calc((100% - var(--maks)) / 2));
   display: flex;
   flex-wrap: wrap;
   gap: 10px 30px;
@@ -402,7 +403,8 @@ legend {
 .ind,
 .r-overblik > .to {
   padding: 26px 28px 60px;
-  max-width: 1500px;
+  max-width: calc(var(--maks) + 56px);
+  margin-inline: auto;
 }
 .to {
   display: grid;
@@ -783,7 +785,7 @@ pre code {
 .hjem {
   background: var(--fyld);
   color: #fff;
-  padding: 28px 28px 32px;
+  padding: 28px max(28px, calc((100% - var(--maks)) / 2)) 32px;
 }
 .intro {
   display: grid;
@@ -833,13 +835,18 @@ pre code {
   background: #2a0d14;
   color: #fff;
   text-align: left;
+  width: 100%;
   height: 100%;
 }
 .v-ra .flise {
-  height: 92px;
+  height: auto;
+  aspect-ratio: 3.1/1;
+  min-height: 92px;
 }
 .v-lo .flise {
-  height: 74px;
+  height: auto;
+  aspect-ratio: 2.2/1;
+  min-height: 74px;
 }
 .flise .scene {
   position: absolute;
@@ -1306,7 +1313,7 @@ pre code {
   outline: 3px solid var(--ink);
 }
 .udfald {
-  padding: 60px 28px;
+  padding: 60px max(28px, calc((100% - var(--maks)) / 2));
   background: repeating-linear-gradient(135deg, var(--flade) 0 24px, var(--bg) 24px 48px);
   min-height: 50vh;
 }
@@ -1397,6 +1404,8 @@ pre code {
   grid-template-columns: 230px minmax(0, 1fr);
   gap: 44px;
   padding: 28px;
+  max-width: calc(var(--maks) + 56px);
+  margin-inline: auto;
 }
 .dok nav {
   position: sticky;
@@ -1603,6 +1612,7 @@ pre code {
   .ind,
   .hjem,
   .dok,
+  .udfald,
   .r-overblik > .to {
     padding-inline: 16px;
   }

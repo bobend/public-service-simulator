@@ -3,7 +3,7 @@
   display: flex;
   gap: 14px;
   justify-content: space-between;
-  padding: 8px 28px;
+  padding: 8px max(28px, calc((100% - var(--maks)) / 2));
   background: #2a0d14;
   color: #fff;
   font-size: 15px;
@@ -901,9 +901,6 @@ div.obox {
 .fuld #side {
   margin-left: 0;
 }
-.r-flader .ind {
-  max-width: none;
-}
 .browser {
   border-radius: 12px;
   overflow: hidden;
@@ -1461,7 +1458,7 @@ div.obox {
 }
 .telefoner {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
   gap: 26px;
   align-items: start;
 }
