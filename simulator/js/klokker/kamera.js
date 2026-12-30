@@ -35,7 +35,11 @@
     ur: {
       navn: 'Tårnuret',
       tid: 11,
-      f: u => [lerp(V(TX + 13, 52, -14), V(TX + 6, 57.5, -21), bloed(u)), V(TX, 57.2, TZ + 5), 31],
+      f: u => [
+        lerp(V(TX + 12.5, 52.8, -14.5), V(TX + 5.8, 56.8, -21.5), bloed(u)),
+        V(TX, 56.3, TZ + 5),
+        34,
+      ],
       folk: 0.12,
       naer: 0.75,
     },
@@ -43,9 +47,9 @@
       navn: 'Klokkestokværket',
       tid: 13,
       f: u => [
-        lerp(V(TX - 0.6, 74.9, TZ + 5.7), V(TX + 0.5, 74.5, TZ + 5.0), bloed(u)),
-        V(TX, 74.75, TZ),
-        58,
+        lerp(V(TX - 0.45, 74.3, TZ + 4.02), V(TX + 0.45, 74.08, TZ + 3.72), bloed(u)),
+        V(TX, 74.6, TZ - 0.35),
+        63,
       ],
       folk: 0.05,
       naer: 1,

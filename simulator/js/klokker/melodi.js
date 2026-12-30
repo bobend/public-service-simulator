@@ -10,13 +10,15 @@
     E: { hz: 329.63, vaegt: 1100 },
     T: { hz: 246.94, vaegt: 3000 },
   };
-  // Tonerne og antallet af slag er rigtige, men rækkefølgen er foreløbig. Den rigtige står hos
-  // Det Kgl. Bibliotek. Sæt efterproevet til true, når den er skrevet ind her.
+  // Noderne følger originaltrykket i Francis Becketts værk "Københavns Raadhus : opført 1893-1905"
+  // (1908, fig. 86, s. 64, Det Kgl. Bibliotek): Thomas Laubs kvarterslag og fuldslag samt
+  // P.E. Lange-Müllers vægtersang (kl. 12, 18 og 24).
   const STANDARD = {
-    efterproevet: false,
-    kvarter: ['E G A H', 'H A G E', 'E G A G', 'A H G E'],
-    vaegtersang: 'E G A H | A G A - | H A G A | G E G - | E G A H | A G A G | G A G E -',
-    slag: 1.05, // sekunder pr. tone
+    efterproevet: true,
+    kvarter: ['E A H G', 'E G A H', 'H A G A', 'A H G E'],
+    kvarter1: 'H A G E', // 1. kvarterslag (:15); :30 bruger 1+2, :45 bruger 2+3+4, :00 bruger alle 4
+    vaegtersang: 'H A H G A H E - H H A G A - - H G A H E A G E - A G A H G - E -',
+    slag: 0.95, // sekunder pr. tone
     timeslag: 3.2, // sekunder mellem de tunge slag
   };
   const laes = tekst => String(tekst).toUpperCase().replace(/B/g, 'H').split(/\s+/).filter(Boolean);
@@ -36,10 +38,18 @@
   function slagplan(time, minut, n = STANDARD) {
     const ud = [],
       hel = minut === 0,
-      antal = hel ? 4 : minut / 15;
+      del = hel
+        ? n.kvarter
+        : minut === 15
+          ? [n.kvarter1 || n.kvarter[0]]
+          : minut === 30
+            ? n.kvarter.slice(0, 2)
+            : n.kvarter1
+              ? n.kvarter.slice(1, 4)
+              : n.kvarter.slice(0, 3);
     let t = 0;
-    for (let i = 0; i < antal; i++) {
-      const f = frase(n.kvarter[i], t, n.slag, n.slag * 0.6);
+    for (const tekst of del) {
+      const f = frase(tekst, t, n.slag, n.slag * 0.85);
       ud.push(...f.ud);
       t = f.slut;
     }
