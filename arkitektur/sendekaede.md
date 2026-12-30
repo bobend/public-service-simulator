@@ -59,6 +59,8 @@ Når et liveprogram slutter for tidligt eller for sent, beregner Masten en ny ov
 
 Tallene er antagelser og bruges til at vise forholdet mellem leddene. Hos seere på nettet er det bufferen i afspilleren, der fylder mest, ikke netværket. Lav forsinkelse kræver kortere stykker, flere hentninger og giver mindre tid til at redde en dårlig forbindelse.
 
+Ét sted er selv 2,8 sekunder for meget: nytårsaften kl. 24. Der flytter DPS klokkerne ud i seerens egen enhed. Se [rettidige klokker](rettidig-tid.md).
+
 ## Medie-CDN
 
 ```mermaid

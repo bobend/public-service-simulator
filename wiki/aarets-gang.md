@@ -15,7 +15,7 @@
 | September | Ny sæson af drama og børneprogrammer. Finale i Flodligaen. | Transkodning i alle formater og OB-kutter på Dogger |
 | Oktober | Budgetforhandlinger | Husholdningen er langsom sidst på måneden |
 | November | Mindedag for stormfloden på Dogger. Anden prøve af Sirenen. | Øvelse i nødsendeplaner |
-| December | Julekalender. Risengrød i Studie 5. | Ingen ændringer i klasse A-systemer fra den 20. |
+| December | Julekalender. Risengrød i Studie 5. [Rådhusklokkerne](raadhusklokkerne.md) nytårsaften. | Ingen ændringer i klasse A-systemer fra den 20. |
 
 ## Valg af Pausekartoflen
 
