@@ -59,6 +59,7 @@ I simulatoren findes kortet i en klikbar udgave under **Systemkort**.
 | [Live og events](live-og-events.md) | Hvordan blandes live og forproduceret, og hvordan planlægges events? |
 | [Tilgængelighed](tilgaengelighed.md) | Hvordan virker undertekster, synstolkning, tegnsprog og oplæsning? |
 | [Sendekæde og CDN](sendekaede.md) | Hvordan virker live-afvikling, continuity og medie-CDN? |
+| [Rettidige klokker](rettidig-tid.md) | Hvordan rammer noget samme sekund hos alle, når sendekæden ikke kan? |
 | [Børn og digitale flader](boern.md) | Hvilke særlige krav gælder for DPS Pjat og Halvstor? |
 | [Transkoderplatformen](transkodning.md) | Hvordan bliver én fil til mange udgaver? |
 | [Medieanalyse](medieanalyse.md) | Hvordan bruges transkription og multimodal analyse? |

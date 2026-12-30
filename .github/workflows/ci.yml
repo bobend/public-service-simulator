@@ -27,7 +27,7 @@ jobs:
 
       - name: Kontrollér JavaScript-syntaks
         run: |
-          for f in simulator/js/*.js simulator/js/systemer/*.js; do
+          for f in simulator/js/*.js simulator/js/systemer/*.js simulator/js/klokker/*.js; do
             node --check "$f"
           done
 

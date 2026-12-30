@@ -32,6 +32,7 @@ Alle personer, tal, programmer og hændelser er opdigtede. Eventuelle sammenfald
 - [Halvstor](halvstor.md): nyheder til børn mellem 8 og 12 år
 - [Designmanual](designmanual.md): logo, kanalmærker og on air
 - [Alle skal kunne være med](tilgaengelighed.md): undertekster, synstolkning og tegnsprog
+- [Rådhusklokkerne til tiden](raadhusklokkerne.md): nytåret, der ikke venter på bufferen
 - [Året på DPS](aarets-gang.md)
 - [Et døgn på DPS](et-doegn.md): sådan hænger det hele sammen
 

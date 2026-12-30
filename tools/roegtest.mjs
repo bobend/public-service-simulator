@@ -21,7 +21,7 @@ p.on(
   'console',
   m =>
     m.type() === 'error' &&
-    !/ERR_|Failed to load|CORS/.test(m.text()) &&
+    !/ERR_|Failed to load|CORS|GL Driver/.test(m.text()) &&
     fejl.push('Konsol: ' + m.text())
 );
 await p.goto(side);
@@ -694,6 +694,25 @@ if (del !== 'sider') {
   await p.waitForTimeout(500);
   await p.reload();
   krav(await p.evaluate(() => S.t >= 4320), 'Tilstand overlever genindlæsning');
+}
+// Rådhusklokkerne: billedet bygges, og klokkerne starter i den valgte tid
+if (del !== 'forloeb') {
+  await p.setViewportSize({ width: 480, height: 270 });
+  await p.goto(side.replace('index.html', 'raadhusklokker.html') + '?kvalitet=lav&stille');
+  await p.waitForSelector('body.klar', { timeout: 60000 });
+  krav(await p.evaluate(() => !!KL.app.faa().by), 'Rådhuspladsen er bygget');
+  await p.fill('#fritid', '23.59.58');
+  await p.click('#fristart button');
+  await p.waitForSelector('body.koerer', { timeout: 60000 });
+  for (const id of await p.evaluate(() => Object.keys(KL.SKUD)))
+    await p.evaluate(n => {
+      KL.app.faa().kam.vaelg(n, 5);
+      KL.app.billede({ t: 6 });
+    }, id);
+  await p.waitForTimeout(3000);
+  await p.evaluate(() => KL.app.billede({ t: 9 }));
+  krav(/^00\.00\./.test(await p.textContent('#ur')), 'Uret er gået over midnat');
+  krav(await p.evaluate(() => KL.Lyd.planlagt.size > 0), 'Klokkerne slår');
 }
 await b.close();
 if (fejl.length) {

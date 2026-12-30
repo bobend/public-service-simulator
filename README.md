@@ -20,6 +20,12 @@ Den simulerede tid begynder torsdag den 11. marts 2027 kl. 17.55. Ét sekund sva
 
 **Begynd her:** Vælg et af de 16 forløb på forsiden, for eksempel "Én historie, fire flader". Vil du prøve en arkitekturidé, så åbn **Laboratoriet**, hvor fire valg kan skiftes og måles mod hinanden.
 
+## Rådhusklokkerne til tiden
+
+Åbn `simulator/raadhusklokker.html`, eller vælg **Rådhusklokkerne** i simulatorens menu. Siden viser Rådhuspladsen i 3D med klokker, mennesker og fyrværkeri. Klokkerne følger internettiden eller en starttid, du selv vælger. Læs om [klokkerne](wiki/raadhusklokkerne.md) og om [teknikken](arkitektur/rettidig-tid.md).
+
+Siden spørger Cloudflare og [Time.Now](https://time.now/) om tiden, når den ligger på nettet eller åbnes fra en fil. De ser dermed din ip-adresse. Uden svar bruges uret i din enhed, og det står på skærmen.
+
 ## Udgivelse på nettet
 
 `.github/workflows/pages.yml` udgiver mappen `simulator/` på GitHub Pages, hver gang `main` ændres. Udgivelsen stopper, hvis `node tools/build.mjs --check` fejler. Siden er offentlig, også når projektet er privat. Alt i `simulator/`, også wiki og arkitektur, kan derfor læses af alle med adressen.
@@ -57,6 +63,10 @@ Læs [skriveguiden](wiki/skriveguide.md), før du udvider verden.
 - Dækningen på Bavnen er en enkel sandsynlighedsmodel og ikke en radioberegning.
 - Logoet er ikke undersøgt i et varemærkeregister.
 - Rolleskift er en del af simulationen. Der er intet rigtigt login.
+- Rådhusklokkernes tonerækkefølge er foreløbig. Tonerne og antallet af slag er kontrolleret.
+- Rådhuspladsen er en 3D-model bygget efter beskrivelser. Den er ikke målt op, og klokkernes tonehøjde er skønnet efter deres vægt.
 - AI-forslag er faste eksempler. Simulatoren kalder ingen AI-tjeneste.
+
+3D-visningen bruger three.js under MIT-licens. Se `simulator/js/vendor/`.
 
 Skrifttyperne Familjen Grotesk og Instrument Sans er medtaget under SIL Open Font License. Se `simulator/fonts/`.

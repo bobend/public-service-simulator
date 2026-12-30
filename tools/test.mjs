@@ -13,6 +13,83 @@ const alleScripts = [...indexHtml.matchAll(/<script src="([^"]+)">/g)].map(
   m => 'simulator/' + m[1]
 );
 
+// Tid og klokker er selvstændige filer uden 3D og kan prøves alene
+function lavKlokker(lokaltid = Date.UTC(2026, 11, 31, 22, 59)) {
+  const w = {};
+  const s = vm.createContext({
+    window: w,
+    performance: { now: () => 5000 },
+    Date: class extends Date {
+      static now = () => lokaltid;
+    },
+    Intl,
+    location: { protocol: 'file:', pathname: '/' },
+    setTimeout,
+  });
+  for (const f of ['tid', 'melodi'])
+    vm.runInContext(readFileSync(resolve(rod, `simulator/js/klokker/${f}.js`), 'utf8'), s);
+  return w.KL;
+}
+describe('Rådhusklokker', () => {
+  it('regner om mellem internettid og dansk tid, også ved sommertid', () => {
+    const { Tid } = lavKlokker();
+    assert.equal(Tid.fraDansk(2027, 1, 1), Date.UTC(2026, 11, 31, 23));
+    assert.equal(Tid.fraDansk(2027, 7, 1, 12), Date.UTC(2027, 6, 1, 10));
+    assert.equal(Tid.dansk(Date.UTC(2027, 2, 28, 0, 59, 59)).time, 1);
+    assert.equal(Tid.dansk(Date.UTC(2027, 2, 28, 1)).time, 3);
+  });
+  it('finder tiden med en kilde, der kun svarer i hele sekunder', () => {
+    const { Tid } = lavKlokker(),
+      rigtig = 1e12 + 437; // forskellen mellem kildens tid og stopuret
+    const svar = Array.from({ length: 12 }, (_, i) => {
+      const t0 = i * 1083,
+        t1 = t0 + 40;
+      return Tid.interval(Math.floor((t0 + 20 + rigtig) / 1000) * 1000, 1000, t0, t1);
+    });
+    const r = Tid.snit(svar);
+    assert.ok(r.lo <= rigtig && rigtig <= r.hi);
+    assert.ok(r.hi - r.lo < 200, `usikkerhed ${r.hi - r.lo}`);
+  });
+  it('stoler på de kilder, der er enige', () => {
+    const { Tid } = lavKlokker();
+    const r = Tid.enighed([
+      { lo: 100, hi: 120 },
+      { lo: 110, hi: 900 },
+      { lo: 5000, hi: 5010 },
+    ]);
+    assert.deepEqual([r.lo, r.hi, r.antal], [110, 120, 2]);
+  });
+  it('slår 16, 12 og 26 slag ved midnat', () => {
+    const { Tid, Melodi } = lavKlokker(),
+      nat = Tid.fraDansk(2027, 1, 1),
+      k = Melodi.kvarter(nat, undefined, 'foerste');
+    assert.equal(k.slag.filter(s => s.k !== 'T' && !s.sang).length, 16);
+    assert.equal(k.slag.filter(s => s.k === 'T').length, 12);
+    assert.equal(k.slag.filter(s => s.sang).length, 26);
+    assert.equal(k.slag[0].epoke, nat);
+    assert.ok(k.slag.every((s, i) => !i || s.epoke > k.slag[i - 1].epoke));
+  });
+  it('kan lægge det første timeslag på timen', () => {
+    const { Tid, Melodi } = lavKlokker(),
+      nat = Tid.fraDansk(2027, 1, 1),
+      k = Melodi.kvarter(nat, undefined, 'timeslag');
+    assert.equal(k.slag.find(s => s.k === 'T').epoke, nat);
+    assert.ok(k.start < nat);
+  });
+  it('spiller kun vægtersangen kl. 12, 18 og 24', () => {
+    const { Melodi } = lavKlokker();
+    for (let t = 0; t < 24; t++)
+      assert.equal(
+        Melodi.slagplan(t, 0).slag.some(s => s.sang),
+        [0, 12, 18].includes(t),
+        `kl. ${t}`
+      );
+    assert.equal(Melodi.slagplan(15, 30).slag.length, 8);
+    assert.equal(Melodi.gyldig('H A G E - |'), true);
+    assert.equal(Melodi.gyldig('C D'), false);
+  });
+});
+
 function lavElement(id = '', tagName = 'DIV') {
   const attrs = new Map();
   const data = {};

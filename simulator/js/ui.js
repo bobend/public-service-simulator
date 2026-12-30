@@ -133,6 +133,7 @@ function md(tekst, fil) {
     const del = [...mappe];
     for (const x of sti.split('/')) x === '..' ? del.pop() : x !== '.' && del.push(x);
     const m = del.join('/');
+    if (/^simulator\/[\w-]+\.html$/.test(m)) return `href="${m.slice(10)}"`;
     return D.docs[m]
       ? `href="#${dokId(m)}"${anker ? ` data-anker="${anker}"` : ''}`
       : 'href="#overblik"';

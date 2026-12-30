@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rettidige rådhusklokker – DPS-simulator</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='22' fill='%238e1230'/%3E%3Cpath d='M38 20A40 40 0 0 1 38 100Z' fill='%23fff6e8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/klokker.css">
+</head>
+<body>
+<canvas id="billede" role="img" aria-label="Simuleret billede af Rådhuspladsen i København med rådhustårnet, mennesker og fyrværkeri"></canvas>
+
+<div id="grafik">
+  <div id="tidsskilt"><i aria-hidden="true"></i><span>Rådhuspladsen</span><b id="ur">00.00.00</b></div>
+  <svg id="logo" viewBox="0 0 236 120" role="img" aria-label="DPS"><path d="M0 0H18A60 60 0 0 1 18 120H0ZM86 0H114A38 38 0 0 1 114 76V120H86ZM236 0V56H190A28 28 0 0 1 190 0ZM160 64H206A28 28 0 0 1 206 120H160Z"/></svg>
+  <div id="tael" hidden></div>
+  <div id="skilt"><i aria-hidden="true"></i><div><b></b><span></span></div></div>
+  <div id="undertekst" hidden></div>
+</div>
+
+<main id="start">
+  <div class="kort">
+    <h1>Rådhusklokkerne til tiden</h1>
+    <p>En digital udsendelse når altid lidt for sent frem. Her går klokkerne efter internettiden i stedet for efter sendekæden.</p>
+    <button type="button" id="synkstart" class="primaer">Følg internettiden</button>
+    <p id="netstatus" role="status">Henter internettid</p>
+    <h2>Eller begynd, når du vil</h2>
+    <div class="valg">
+      <button type="button" data-start="23.59.30">Et halvt minut før midnat</button>
+      <button type="button" data-start="23.55.00">Fem minutter før</button>
+      <button type="button" data-start="00.00.40">Midt i klokkeslagene</button>
+      <button type="button" data-start="17.59.45">Aftenslaget kl. 18</button>
+    </div>
+    <form id="fristart"><label for="fritid">Nytårsaften kl.</label><input id="fritid" value="23.58.00" inputmode="numeric" autocomplete="off" size="8"><button type="submit">Begynd</button></form>
+    <p class="lille">Billedet er en simulation og ikke en optagelse. Det blinker, når fyrværkeriet går af. <label class="flueben"><input type="checkbox" data-valg="daemp"> Dæmp blink</label></p>
+    <p id="byg" role="status">Bygger Rådhuspladsen</p>
+  </div>
+</main>
+
+<div id="bar">
+  <span id="naeste"></span><span id="kilde"></span>
+  <button type="button" id="panelknap">Kamera og lyd</button>
+  <button type="button" id="lydknap" aria-pressed="false">Lyd fra</button>
+  <button type="button" id="fuldknap">Fuld skærm</button>
+</div>
+
+<dialog id="panel" aria-labelledby="paneltitel">
+  <header><h2 id="paneltitel">Kamera og lyd</h2><button type="button" id="lukpanel">Luk</button></header>
+  <section><h3>Kamera</h3><div id="kameraer"></div></section>
+  <section><h3>Lyd</h3>
+    <label>Klokker<input type="range" min="0" max="140" data-valg="klokker"><output data-enhed=" %"></output></label>
+    <label>Mennesker<input type="range" min="0" max="140" data-valg="folk"><output data-enhed=" %"></output></label>
+    <label>Fyrværkeri<input type="range" min="0" max="140" data-valg="fyrlyd"><output data-enhed=" %"></output></label>
+    <label>Forsinkelse i tv eller højttaler<input type="range" min="0" max="500" step="5" data-valg="anlaeg"><output data-enhed=" ms"></output></label>
+    <p class="lille">Trådløse højttalere er ofte 100 til 300 ms om at spille lyden. Sæt tallet her, så slår klokkerne så meget før.</p>
+  </section>
+  <section><h3>Klokkerne</h3>
+    <label class="blok">Hvad skal lyde præcis på timen?<select data-valg="anker"><option value="foerste">Den første klang</option><option value="timeslag">Det første timeslag</option></select></label>
+    <p class="lille">Traditionen siger den første klang. Klokkekyndige har argumenteret for det første timeslag, fordi klangene før er et forslag.</p>
+    <details><summary>Noder</summary>
+      <p class="lille">Klokkernes toner og antallet af slag er rigtige, men rækkefølgen er foreløbig. Skriv de rigtige noder her, så husker browseren dem.</p>
+      <form id="noder">
+        <label class="blok" for="n-k0">Første kvarter<input id="n-k0" autocomplete="off"></label>
+        <label class="blok" for="n-k1">Andet kvarter<input id="n-k1" autocomplete="off"></label>
+        <label class="blok" for="n-k2">Tredje kvarter<input id="n-k2" autocomplete="off"></label>
+        <label class="blok" for="n-k3">Fjerde kvarter<input id="n-k3" autocomplete="off"></label>
+        <label class="blok" for="n-sang">Vægtersang<textarea id="n-sang" rows="3"></textarea></label>
+        <label class="blok" for="n-slag">Sekunder pr. tone<input id="n-slag" inputmode="decimal" autocomplete="off"></label>
+        <label class="blok" for="n-timeslag">Sekunder mellem timeslag<input id="n-timeslag" inputmode="decimal" autocomplete="off"></label>
+        <p class="lille">Tonerne er H, A, G og E. En streg holder tonen et slag mere, og | er en pause. <span id="n-tal"></span>.</p>
+        <button type="submit">Gem noderne</button> <button type="button" id="n-std">Brug standard</button>
+      </form>
+    </details>
+  </section>
+  <section><h3>Billede</h3>
+    <label class="flueben"><input type="checkbox" data-valg="logo"> Logo</label>
+    <label class="flueben"><input type="checkbox" data-valg="tid"> Tid</label>
+    <label class="flueben"><input type="checkbox" data-valg="skilte"> Skilte og nedtælling</label>
+    <label class="flueben"><input type="checkbox" data-valg="tekst"> Undertekster til lyden</label>
+    <label class="flueben"><input type="checkbox" data-valg="daemp"> Dæmp blink</label>
+    <label class="blok">Fyrværkeri<select data-valg="fyr"><option value="auto">Følger uret</option><option value="sluk">Slukket</option><option value="lidt">Lidt</option><option value="fuld">Fuldt</option></select></label>
+    <label class="blok">Billedkvalitet<select data-valg="kvalitet"><option value="auto">Automatisk</option><option value="lav">Lav</option><option value="mellem">Mellem</option><option value="hoej">Høj</option></select></label>
+  </section>
+  <section><h3>Taster</h3><p class="lille">F: fuld skærm. M: lyd. G: al grafik. A: automatisk kamera. 1 til 9: kameraer. D: styr dronen selv.</p>
+    <button type="button" id="forfra">Vælg en anden starttid</button> <a href="index.html">Til DPS-simulatoren</a>
+    <p class="lille">Internettid: <a href="https://time.now/" rel="noopener">Time.Now</a>, Cloudflare og denne webserver. 3D: three.js.</p></section>
+</dialog>
+<div id="besked" role="status"></div>
+
+<script src="js/vendor/three.min.js"></script>
+<script src="js/klokker/tid.js"></script>
+<script src="js/klokker/melodi.js"></script>
+<script src="js/klokker/byen.js"></script>
+<script src="js/klokker/fyrvaerkeri.js"></script>
+<script src="js/klokker/folk.js"></script>
+<script src="js/klokker/lyd.js"></script>
+<script src="js/klokker/kamera.js"></script>
+<script src="js/klokker/app.js"></script>
+</body>
+</html>

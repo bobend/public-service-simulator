@@ -373,7 +373,7 @@ function tegnMenu() {
   const r = rute(),
     a = (id, n, x = '') =>
       `<a href="#${id}"${r === id || (id === 'wiki' && r.startsWith('d-wiki')) || (id === 'arkitektur' && r.startsWith('d-arkitektur')) ? ' aria-current="page"' : ''}>${esc(n)}${x}</a>`;
-  const mh = `<div>${a('overblik', 'Overblik')}${a('wiki', 'Wiki')}${a('arkitektur', 'Arkitektur')}${a('organisation', 'Organisation')}${a('systemkort', 'Systemkort')}${a('laboratorium', 'Laboratoriet', afviger().length ? '<i class="prik gul" title="Afviger fra målarkitekturen"></i>' : '')}${a('flader', 'Web og apps')}${a('design', 'Designmanual')}</div>${D.domaener
+  const mh = `<div>${a('overblik', 'Overblik')}${a('wiki', 'Wiki')}${a('arkitektur', 'Arkitektur')}${a('organisation', 'Organisation')}${a('systemkort', 'Systemkort')}${a('laboratorium', 'Laboratoriet', afviger().length ? '<i class="prik gul" title="Afviger fra målarkitekturen"></i>' : '')}${a('flader', 'Web og apps')}${a('design', 'Designmanual')}<a href="raadhusklokker.html">Rådhusklokkerne</a></div>${D.domaener
     .map(
       d =>
         `<div><h2>${esc(d.navn)}</h2>${D.systemer
