@@ -276,59 +276,398 @@
     });
     return tekstur(c, true, false);
   }
+  // Patineret kobber med stående false og vejrbidte ir-striber
+  function kobberflade() {
+    const S = 512,
+      r = terning(13);
+    const farve = laerred(S, S, g => {
+      g.fillStyle = '#4c675d';
+      g.fillRect(0, 0, S, S);
+      // Bløde lodrette ir- og regnstriber
+      for (let i = 0; i < 420; i++) {
+        const x = r() * S,
+          y = r() * S,
+          w = 2 + r() * 14,
+          h = 25 + r() * 140;
+        g.fillStyle = ['#6e8f83', '#31453e', '#5d7d72', '#263630', '#7ca194'][Math.floor(r() * 5)];
+        g.globalAlpha = 0.12 + r() * 0.24;
+        g.fillRect(x, y, w, h);
+      }
+      g.globalAlpha = 1;
+      // Stående kobberfalse (16 baner pr. flise)
+      const b = S / 16;
+      for (let i = 0; i < 16; i++) {
+        const x = i * b;
+        g.fillStyle = '#1e2c2788';
+        g.fillRect(x, 0, 3, S);
+        g.fillStyle = '#89b0a255';
+        g.fillRect(x + 3, 0, 2, S);
+      }
+      // Tværfalse
+      for (let y = 0; y < S; y += 128) {
+        g.fillStyle = '#1d2b2644';
+        g.fillRect(0, y, S, 2);
+      }
+      korn(g, S, S, r, 18);
+    });
+    const hoejde = laerred(S, S, g => {
+      g.fillStyle = '#707070';
+      g.fillRect(0, 0, S, S);
+      const b = S / 16;
+      for (let i = 0; i < 16; i++) {
+        const x = i * b;
+        g.fillStyle = '#d8d8d8';
+        g.fillRect(x + 1, 0, 3, S);
+        g.fillStyle = '#383838';
+        g.fillRect(x + 4, 0, 2, S);
+      }
+      korn(g, S, S, r, 22);
+    });
+    return { map: tekstur(farve), normalMap: normalkort(hoejde, 1.5) };
+  }
+
+  // Gammelt mørkt egetømmer til klokkestolen og ågene
+  function traeflade() {
+    const S = 512,
+      r = terning(41);
+    const farve = laerred(S, S, g => {
+      g.fillStyle = '#3c2718';
+      g.fillRect(0, 0, S, S);
+      for (let i = 0; i < 900; i++) {
+        const y = r() * S,
+          h = 1 + r() * 4;
+        g.fillStyle = ['#2a1a0f', '#4e3421', '#5a3d27', '#20130b', '#382315'][Math.floor(r() * 5)];
+        g.globalAlpha = 0.25 + r() * 0.45;
+        g.fillRect(0, y, S, h);
+      }
+      // Fine tørresprækker og årringe
+      g.globalAlpha = 0.35;
+      for (let i = 0; i < 45; i++) {
+        g.strokeStyle = i % 3 ? '#1a0f08' : '#65462d';
+        g.lineWidth = 0.8 + r() * 1.4;
+        g.beginPath();
+        let y = r() * S;
+        g.moveTo(0, y);
+        for (let x = 32; x <= S; x += 32) {
+          y += (r() - 0.5) * 4;
+          g.lineTo(x, y);
+        }
+        g.stroke();
+      }
+      g.globalAlpha = 1;
+      korn(g, S, S, r, 16);
+    });
+    const hoejde = laerred(S, S, g => {
+      g.fillStyle = '#7c7c7c';
+      g.fillRect(0, 0, S, S);
+      for (let i = 0; i < 600; i++) {
+        g.fillStyle = r() < 0.5 ? '#545454' : '#a4a4a4';
+        g.globalAlpha = 0.35;
+        g.fillRect(0, r() * S, S, 1 + r() * 3);
+      }
+      g.globalAlpha = 1;
+      korn(g, S, S, r, 24);
+    });
+    return { map: tekstur(farve), normalMap: normalkort(hoejde, 1.8) };
+  }
+
+  // Støbt klokkebronze med mørk patina, grønlig ir i fordybninger, blankslidt slagring
+  // og Martin Nyrops frise ("Rudolph Edelbrock i Gescher Westfalen støbte mig til Københavns Raadhus i Aaret 1898")
+  function klokkebronze() {
+    const B = 1024,
+      H = 512,
+      r = terning(1898);
+    const farve = laerred(B, H, g => {
+      // Lodret forløb: v=0 i top (krone/skulder på LatheGeometry afhænger af profilrækkefølge)
+      // Profilen går fra y=1 (top) til y=0 (munding) -> u rundt om, v=0 top -> v=1 bund i canvas
+      const gr = g.createLinearGradient(0, 0, 0, H);
+      gr.addColorStop(0.0, '#443726'); // mørk krone/skulder
+      gr.addColorStop(0.16, '#56422b');
+      gr.addColorStop(0.32, '#694e31'); // øvre frisezone
+      gr.addColorStop(0.62, '#5a432a'); // mørk patineret krop
+      gr.addColorStop(0.76, '#7b5a34'); // overgang mod slagring
+      gr.addColorStop(0.86, '#b4874b'); // blankslidt gylden slagring
+      gr.addColorStop(0.94, '#8b6538'); // mundingskant
+      gr.addColorStop(1.0, '#4f3b26');
+      g.fillStyle = gr;
+      g.fillRect(0, 0, B, H);
+
+      // Støbeujævnheder og mørk bronze-patina
+      for (let i = 0; i < 3200; i++) {
+        const x = r() * B,
+          y = r() * H;
+        g.fillStyle = ['#2c2116', '#7b5c39', '#495a4c', '#3d2e1e', '#9a7444'][Math.floor(r() * 5)];
+        g.globalAlpha = 0.08 + r() * 0.18;
+        g.beginPath();
+        g.ellipse(x, y, 2 + r() * 14, 1 + r() * 4, (r() - 0.5) * 0.25, 0, 7);
+        g.fill();
+      }
+      // Subtil grønlig ir-patina oppe ved skulderen og i støberiller
+      const ir = g.createLinearGradient(0, 0, 0, H * 0.45);
+      ir.addColorStop(0, 'rgba(72, 104, 88, 0.34)');
+      ir.addColorStop(0.5, 'rgba(68, 96, 82, 0.14)');
+      ir.addColorStop(1, 'rgba(68, 96, 82, 0)');
+      g.globalAlpha = 1;
+      g.fillStyle = ir;
+      g.fillRect(0, 0, B, H * 0.45);
+
+      // Vandrette drejede profilbånd og perlestave
+      const baand = (y, h, c) => {
+        g.fillStyle = c;
+        g.fillRect(0, y, B, h);
+      };
+      baand(H * 0.19, 5, '#302317');
+      baand(H * 0.205, 4, '#9a7547');
+      baand(H * 0.315, 5, '#302317');
+      baand(H * 0.33, 4, '#9a7547');
+      baand(H * 0.78, 4, '#3a2a19');
+      baand(H * 0.795, 5, '#c79a5a');
+
+      // Nyrops indskriftsfrise + Københavns byvåben (tre tårne over bølger)
+      g.fillStyle = '#a47e4c';
+      g.font = '700 17px Georgia, "Times New Roman", serif';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      const linje1 = 'RUDOLPH EDELBROCK I GESCHER · WESTFALEN · STØBTE MIG';
+      const linje2 = 'TIL KØBENHAVNS RAADHUS · I AARET 1898 · H · A · G · E';
+      for (const cx of [B * 0.25, B * 0.75]) {
+        g.fillText(linje1, cx, H * 0.246);
+        g.fillText(linje2, cx, H * 0.285);
+      }
+      // To ovale byvåben-medaljoner ved u=0 og u=0.5
+      for (const cx of [0, B * 0.5, B]) {
+        g.fillStyle = '#362719';
+        g.beginPath();
+        g.ellipse(cx, H * 0.265, 22, 30, 0, 0, 7);
+        g.fill();
+        g.strokeStyle = '#c59958';
+        g.lineWidth = 3;
+        g.stroke();
+        // Tre små tårne i medaljonen
+        g.fillStyle = '#caa060';
+        g.fillRect(cx - 11, H * 0.265 - 8, 5, 16);
+        g.fillRect(cx - 3, H * 0.265 - 14, 6, 22);
+        g.fillRect(cx + 6, H * 0.265 - 8, 5, 16);
+      }
+      korn(g, B, H, r, 14);
+    });
+
+    const ru = laerred(B, H, g => {
+      // Mørkere værdi = blankere metal, lysere = mere mat/patineret
+      const gr = g.createLinearGradient(0, 0, 0, H);
+      gr.addColorStop(0.0, '#b0b0b0'); // mat patineret top
+      gr.addColorStop(0.2, '#929292');
+      gr.addColorStop(0.55, '#787878');
+      gr.addColorStop(0.8, '#4e4e4e');
+      gr.addColorStop(0.87, '#2c2c2c'); // blankslidt slagring!
+      gr.addColorStop(0.95, '#484848');
+      gr.addColorStop(1.0, '#707070');
+      g.fillStyle = gr;
+      g.fillRect(0, 0, B, H);
+      for (let i = 0; i < 1800; i++) {
+        g.fillStyle = r() < 0.5 ? '#0003' : '#fff3';
+        g.fillRect(r() * B, r() * H, 4 + r() * 24, 1 + r() * 4);
+      }
+      korn(g, B, H, r, 16);
+    });
+
+    const hoejde = laerred(B, H, g => {
+      g.fillStyle = '#787878';
+      g.fillRect(0, 0, B, H);
+      // Støberiller og ophøjet frisetekst i relief
+      g.fillStyle = '#d4d4d4';
+      g.fillRect(0, H * 0.2, B, 5);
+      g.fillRect(0, H * 0.325, B, 5);
+      g.fillRect(0, H * 0.79, B, 6);
+      g.font = '700 17px Georgia, "Times New Roman", serif';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      const linje1 = 'RUDOLPH EDELBROCK I GESCHER · WESTFALEN · STØBTE MIG';
+      const linje2 = 'TIL KØBENHAVNS RAADHUS · I AARET 1898 · H · A · G · E';
+      for (const cx of [B * 0.25, B * 0.75]) {
+        g.fillText(linje1, cx, H * 0.246);
+        g.fillText(linje2, cx, H * 0.285);
+      }
+      for (const cx of [0, B * 0.5, B]) {
+        g.fillStyle = '#e0e0e0';
+        g.beginPath();
+        g.ellipse(cx, H * 0.265, 22, 30, 0, 0, 7);
+        g.fill();
+      }
+      korn(g, B, H, r, 22);
+    });
+
+    return {
+      map: tekstur(farve),
+      roughnessMap: tekstur(ru, false),
+      normalMap: normalkort(hoejde, 2.2),
+    };
+  }
+
+  // Rådhustårnets firkantede urskive: bagbelyst grønligt-gyldent katedralglas mellem blysprosser,
+  // forgyldte hjørneornamenter, ringe og fritstående forgyldte romertal
   function urskive() {
     const S = 1024,
       rom = ['XII', 'I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
     return laerred(S, S, g => {
+      // Mørk irret kobber-baggrund i hjørnerne uden om glasskiven
+      g.fillStyle = '#1f2b27';
+      g.fillRect(0, 0, S, S);
+      // Indre forgyldt hjørneramme og rankeornamenter i de fire svikler
+      g.strokeStyle = '#d4a14a';
+      g.lineWidth = 14;
+      g.strokeRect(20, 20, S - 40, S - 40);
+      g.strokeStyle = '#8b6528';
+      g.lineWidth = 4;
+      g.strokeRect(36, 36, S - 72, S - 72);
+
+      g.save();
       g.translate(S / 2, S / 2);
-      const v = g.createRadialGradient(0, 0, 40, 0, 0, S / 2);
-      v.addColorStop(0, '#fff3d4');
-      v.addColorStop(0.7, '#ffe3ae');
-      v.addColorStop(1, '#d9a866');
-      g.fillStyle = v;
+
+      // Forgyldte svikler/ranker i hvert hjørne (4-fold symmetri)
+      for (let q = 0; q < 4; q++) {
+        g.save();
+        g.rotate((q * Math.PI) / 2);
+        g.strokeStyle = '#e5b254';
+        g.fillStyle = '#d69f42';
+        g.lineWidth = 9;
+        g.lineCap = 'round';
+        // Hovedranke ind i hjørnet
+        g.beginPath();
+        g.moveTo(315, -455);
+        g.bezierCurveTo(410, -455, 455, -410, 455, -315);
+        g.stroke();
+        // Indre akantus-volutter
+        g.lineWidth = 7;
+        g.beginPath();
+        g.moveTo(360, -445);
+        g.bezierCurveTo(415, -415, 430, -370, 395, -350);
+        g.bezierCurveTo(368, -335, 355, -372, 382, -384);
+        g.stroke();
+        g.beginPath();
+        g.moveTo(445, -360);
+        g.bezierCurveTo(415, -415, 370, -430, 350, -395);
+        g.stroke();
+        // Hjørneroset
+        g.beginPath();
+        g.arc(434, -434, 18, 0, 7);
+        g.fill();
+        g.fillStyle = '#fff0b8';
+        g.beginPath();
+        g.arc(434, -434, 7, 0, 7);
+        g.fill();
+        g.restore();
+      }
+
+      // Bagbelyst grønligt-varmt katedralglas (Nyrops konstruktion i T-jern og blysprosser)
+      const R = 468;
+      g.save();
       g.beginPath();
-      g.arc(0, 0, S / 2, 0, 7);
-      g.fill();
-      // blyindfatning
-      g.strokeStyle = '#5b3d1d55';
-      g.lineWidth = 3;
-      for (const q of [110, 205, 300]) {
+      g.arc(0, 0, R, 0, 7);
+      g.clip();
+      const v = g.createRadialGradient(0, 0, 30, 0, 0, R);
+      v.addColorStop(0.0, '#fff4cf');
+      v.addColorStop(0.42, '#ebd89f');
+      v.addColorStop(0.74, '#b8b88e'); // grønligt katedralglas ved randen
+      v.addColorStop(0.94, '#6d7a64');
+      v.addColorStop(1.0, '#3e4c42');
+      g.fillStyle = v;
+      g.fillRect(-R, -R, R * 2, R * 2);
+
+      // Subtil variation i de enkelte glasfelter
+      const rn = terning(1903);
+      for (let i = 0; i < 12; i++) {
+        const a0 = (i * Math.PI) / 6,
+          a1 = ((i + 1) * Math.PI) / 6;
+        g.fillStyle = rn() < 0.5 ? 'rgba(255,244,200,0.08)' : 'rgba(25,45,38,0.09)';
+        g.beginPath();
+        g.moveTo(0, 0);
+        g.arc(0, 0, R, a0, a1);
+        g.closePath();
+        g.fill();
+      }
+
+      // Blysprosser og T-jern i rudenet og koncentriske ringe
+      g.strokeStyle = 'rgba(22, 26, 22, 0.52)';
+      g.lineWidth = 4;
+      for (const q of [125, 215, 295]) {
         g.beginPath();
         g.arc(0, 0, q, 0, 7);
         g.stroke();
       }
       for (let i = 0; i < 24; i++) {
+        const a = (i * Math.PI) / 12;
+        g.lineWidth = i % 2 === 0 ? 5 : 2.5;
         g.beginPath();
-        g.moveTo(Math.cos((i * Math.PI) / 12) * 60, Math.sin((i * Math.PI) / 12) * 60);
-        g.lineTo(Math.cos((i * Math.PI) / 12) * 500, Math.sin((i * Math.PI) / 12) * 500);
+        g.moveTo(Math.cos(a) * 65, Math.sin(a) * 65);
+        g.lineTo(Math.cos(a) * R, Math.sin(a) * R);
         g.stroke();
       }
-      g.strokeStyle = '#3a2410';
-      g.lineWidth = 9;
-      for (const q of [312, 452, 500]) {
+      g.restore();
+
+      // Mørk talring-baggrund for høj kontrast bag de forgyldte romertal
+      g.strokeStyle = 'rgba(18, 24, 22, 0.45)';
+      g.lineWidth = 124;
+      g.beginPath();
+      g.arc(0, 0, 366, 0, 7);
+      g.stroke();
+
+      // Forgyldte ringe omkring talbånd og minutkrans
+      for (const [rad, w, col] of [
+        [296, 12, '#2a1c0d'],
+        [296, 7, '#f2c15a'],
+        [434, 14, '#2a1c0d'],
+        [434, 8, '#f2c15a'],
+        [466, 16, '#2a1c0d'],
+        [466, 9, '#e4ae48'],
+      ]) {
+        g.strokeStyle = col;
+        g.lineWidth = w;
         g.beginPath();
-        g.arc(0, 0, q, 0, 7);
+        g.arc(0, 0, rad, 0, 7);
         g.stroke();
       }
+
+      // Minut- og femminutsmærker i guld med mørk kant
       for (let i = 0; i < 60; i++) {
         g.save();
         g.rotate((i * Math.PI) / 30);
-        g.fillStyle = '#3a2410';
-        g.fillRect(i % 5 ? -3 : -9, -496, i % 5 ? 6 : 18, 42);
+        const stor = i % 5 === 0;
+        g.fillStyle = '#201408';
+        g.fillRect(stor ? -8 : -3.5, -464, stor ? 16 : 7, 30);
+        g.fillStyle = stor ? '#ffd670' : '#d8a648';
+        g.fillRect(stor ? -5 : -2, -462, stor ? 10 : 4, 26);
         g.restore();
       }
-      g.fillStyle = '#331e0c';
+
+      // Forgyldte romertal med tydelig mørk kontur (som de rigtige fritstående bronzetal)
       g.textAlign = 'center';
       g.textBaseline = 'middle';
-      g.font = '700 104px Georgia, "Times New Roman", serif';
+      g.font = '700 100px Georgia, "Times New Roman", serif';
       rom.forEach((t, i) => {
         g.save();
         g.rotate((i * Math.PI) / 6);
-        g.translate(0, -381);
-        g.scale(t.length > 3 ? 0.7 : 0.86, 1.12);
-        g.fillText(t, 0, 6);
+        g.translate(0, -365);
+        g.scale(t.length > 3 ? 0.68 : 0.84, 1.12);
+        g.lineWidth = 10;
+        g.strokeStyle = '#1b1208';
+        g.strokeText(t, 0, 5);
+        g.fillStyle = '#ffd56e';
+        g.fillText(t, 0, 5);
         g.restore();
       });
+
+      // Indre solstråle-mønster bag 3D-midtsolen
+      g.strokeStyle = 'rgba(235, 182, 74, 0.45)';
+      g.lineWidth = 5;
+      for (let i = 0; i < 16; i++) {
+        const a = (i * Math.PI) / 8;
+        g.beginPath();
+        g.moveTo(Math.cos(a) * 48, Math.sin(a) * 48);
+        g.lineTo(Math.cos(a) * (i % 2 ? 112 : 145), Math.sin(a) * (i % 2 ? 112 : 145));
+        g.stroke();
+      }
+      g.restore();
     });
   }
 
@@ -355,7 +694,15 @@
       return s; }`;
   function opsaet(
     m,
-    { fod = 0, styrke = 0, afstand = 6, farve = [1, 0.62, 0.3], snavs = 0.35, ud = 1.3 } = {}
+    {
+      fod = 0,
+      styrke = 0,
+      afstand = 6,
+      farve = [1, 0.62, 0.3],
+      snavs = 0.35,
+      ud = 1.3,
+      diffus = 1,
+    } = {}
   ) {
     m.onBeforeCompile = s => {
       Object.assign(s.uniforms, BLITZ, {
@@ -403,10 +750,10 @@
               till+=uVaskF*uVask.y*max(dot(vn,L/r)+.10,0.)*exp(-ds*ds)*3.6/pow(r,.8)*(1.-smoothstep(16.,56.,hj)*.8); } }
           for(int i=0;i<${LAMPER.length};i++){ vec3 L=uLamper[i]-vVerd; float r2=dot(L,L);
             if(r2<1600.) till+=vec3(1.,.66,.36)*max(dot(vn,L)/sqrt(r2),0.)*16./(6.+r2)*(1.-r2/1600.); }
-          totalEmissiveRadiance+=diffuseColor.rgb*till;`
+          ${diffus === 1 ? 'totalEmissiveRadiance+=diffuseColor.rgb*till;' : `totalEmissiveRadiance+=diffuseColor.rgb*till*${diffus.toFixed(2)};`}`
         );
     };
-    m.customProgramCacheKey = () => `kl${snavs}`;
+    m.customProgramCacheKey = () => `kl${snavs}_${diffus}`;
     return m;
   }
 
@@ -520,14 +867,15 @@
       new T.Vector3(-31, 72.4, -51.6)
     );
 
-    const std = o => new T.MeshStandardMaterial({ roughness: 0.85, metalness: 0, ...o });
+    const std = o =>
+      new T.MeshStandardMaterial({ roughness: 0.85, metalness: 0, envMapIntensity: 0.25, ...o });
     const sten = murvaerk();
     for (const t of Object.values(sten)) t.repeat.set(1 / 2.4, 1 / 2.4);
-    mat.mur = opsaet(std({ ...sten, normalScale: new T.Vector2(1.3, 1.3) }), {
+    mat.mur = opsaet(std({ ...sten, normalScale: new T.Vector2(1.35, 1.35) }), {
       styrke: 3.6,
       afstand: 4.75,
     });
-    mat.taarnmur = opsaet(std({ ...sten, normalScale: new T.Vector2(1.1, 1.1) }), {
+    mat.taarnmur = opsaet(std({ ...sten, normalScale: new T.Vector2(1.15, 1.15) }), {
       fod: 21,
       styrke: 3.4,
       afstand: 4,
@@ -538,35 +886,86 @@
     for (const t of [...Object.values(kalk), ...Object.values(gran)]) t.repeat.set(0.5, 0.5);
     mat.kalk = opsaet(std(kalk), { styrke: 2.3, afstand: 4.75 });
     mat.taarnkalk = opsaet(std(kalk), { fod: 21, styrke: 3.2, afstand: 4, ud: 2.4 });
-    mat.granit = opsaet(std({ ...gran, roughness: 0.6 }), { styrke: 1.8, afstand: 4.75 });
-    mat.skifer = opsaet(std({ ...skifer(), roughness: 0.42 }), {});
-    const ir = stenflade(13, '#51695f', ['#7f9e92', '#2b3d37', '#668378', '#3a4a42'], 24);
-    mat.kobber = opsaet(std({ ...ir, roughness: 0.55, metalness: 0.25 }), {
-      fod: 60,
-      styrke: 0.9,
-      afstand: 5,
-      ud: 3,
-      farve: [1, 0.8, 0.55],
+    mat.granit = opsaet(std({ ...gran, roughness: 0.58, envMapIntensity: 0.45 }), {
+      styrke: 1.8,
+      afstand: 4.75,
     });
+    mat.skifer = opsaet(std({ ...skifer(), roughness: 0.42, envMapIntensity: 0.4 }), {});
+    const kobberTek = kobberflade();
+    for (const t of Object.values(kobberTek)) t.repeat.set(0.42, 0.42);
+    mat.kobber = opsaet(
+      std({
+        ...kobberTek,
+        roughness: 0.48,
+        metalness: 0.38,
+        envMapIntensity: 0.95,
+        normalScale: new T.Vector2(1.1, 1.1),
+      }),
+      {
+        fod: 60,
+        styrke: 0.85,
+        afstand: 5,
+        ud: 3,
+        farve: [1, 0.8, 0.55],
+        snavs: 0.22,
+        diffus: 0.72,
+      }
+    );
     mat.guld = opsaet(
       std({
-        color: '#ffc04d',
-        metalness: 1,
-        roughness: 0.28,
-        envMapIntensity: 1,
-        emissive: '#5a3200',
-        emissiveIntensity: 0.9,
+        color: '#f7bc4d',
+        metalness: 0.96,
+        roughness: 0.24,
+        envMapIntensity: 1.75,
+        emissive: '#4a2900',
+        emissiveIntensity: 0.65,
       }),
-      { styrke: 2, snavs: 0.1 }
+      { styrke: 1.6, snavs: 0.08, diffus: 0.42 }
     );
-    mat.bronze = opsaet(std({ color: '#6b4a2c', metalness: 0.9, roughness: 0.42 }), {
-      styrke: 1.2,
-      snavs: 0.5,
-    });
-    mat.trae = opsaet(std({ color: '#4d3320', roughness: 0.8 }), { snavs: 0.6 });
+    mat.bronze = opsaet(
+      std({ color: '#6b4d31', metalness: 0.88, roughness: 0.38, envMapIntensity: 1.4 }),
+      {
+        styrke: 1.1,
+        snavs: 0.32,
+        diffus: 0.48,
+      }
+    );
+    const egeTek = traeflade();
+    for (const t of Object.values(egeTek)) t.repeat.set(0.65, 0.65);
+    mat.trae = opsaet(
+      std({
+        ...egeTek,
+        roughness: 0.76,
+        metalness: 0.04,
+        envMapIntensity: 0.35,
+        normalScale: new T.Vector2(1.2, 1.2),
+      }),
+      { snavs: 0.32 }
+    );
+    mat.jern = opsaet(
+      std({
+        color: '#202226',
+        roughness: 0.42,
+        metalness: 0.86,
+        envMapIntensity: 1.15,
+      }),
+      { snavs: 0.2, diffus: 0.35 }
+    );
+    mat.messing = opsaet(
+      std({
+        color: '#c89b4b',
+        roughness: 0.3,
+        metalness: 0.92,
+        envMapIntensity: 1.55,
+      }),
+      { snavs: 0.12, diffus: 0.4 }
+    );
     const tegl = stenflade(15, '#5b3127', ['#7a4132', '#33201b', '#6b3a2c'], 40);
     mat.tegl = opsaet(std({ ...tegl, roughness: 0.85 }), {});
-    mat.sort = opsaet(std({ color: '#14161a', roughness: 0.5, metalness: 0.6 }), {});
+    mat.sort = opsaet(
+      std({ color: '#181a1f', roughness: 0.44, metalness: 0.72, envMapIntensity: 0.85 }),
+      { diffus: 0.55 }
+    );
     mat.moerk = new T.MeshBasicMaterial({ color: '#040405' });
     const bly = blyruder();
     mat.rude = std({
@@ -577,10 +976,14 @@
       emissiveIntensity: 1.5,
       roughness: 0.18,
       metalness: 0.2,
+      envMapIntensity: 0.6,
     });
-    mat.rudeslukket = opsaet(std({ color: '#0c1118', roughness: 0.12, metalness: 0.5 }), {
-      snavs: 0,
-    });
+    mat.rudeslukket = opsaet(
+      std({ color: '#0c1118', roughness: 0.12, metalness: 0.55, envMapIntensity: 1.1 }),
+      {
+        snavs: 0,
+      }
+    );
     const lampe = (f, s) => new T.MeshBasicMaterial({ color: new T.Color(f).multiplyScalar(s) });
     mat.lampe = lampe('#ffc98a', 4.5);
 
@@ -742,9 +1145,31 @@
       krone('mur', b, 0, H, z + 0.2, 0);
       til('mur', kasse(b, 0.9, 0.5), 0, H, z);
       til('mur', kasse(b, H - GH + 0.6, 6), 0, GH - 0.6, -2.3);
-      // Byvåben i guld mellem to tårne på kronen
-      til('mur', kasse(4.6, 3.4, 0.6), 0, H + 0.6, z);
-      til('guld', kasse(3.4, 2.3, 0.3), 0, H + 1.1, z + 0.35);
+      // Københavns byvåben i forgyldt kobber på murkronen (tre tårne over bølger i relief)
+      til('mur', kasse(5.4, 3.7, 0.75), 0, H + 0.55, z);
+      til('kalk', kasse(5.8, 0.28, 0.95), 0, H + 4.2, z);
+      // Buelagt våbenskjold med tre forgyldte tårne
+      til('kobber', kasse(4.1, 2.75, 0.22), 0, H + 1.0, z + 0.36);
+      til('guld', kasse(4.35, 0.2, 0.34), 0, H + 0.95, z + 0.4);
+      til('guld', kasse(4.35, 0.2, 0.34), 0, H + 3.65, z + 0.4);
+      for (const s of [-1, 1]) til('guld', kasse(0.22, 2.85, 0.34), s * 2.1, H + 0.98, z + 0.4);
+      // Bølgelinjer nederst og tre forgyldte tårne med spir
+      for (let i = 0; i < 3; i++)
+        til('guld', kasse(3.5, 0.14, 0.22), 0, H + 1.25 + i * 0.24, z + 0.48);
+      for (const [tx, th, rSp] of [
+        [-1.15, 1.35, 0.36],
+        [0, 1.8, 0.42],
+        [1.15, 1.35, 0.36],
+      ]) {
+        til(
+          'guld',
+          new T.CylinderGeometry(rSp * 0.88, rSp, th, 10),
+          tx,
+          H + 1.9 + th / 2,
+          z + 0.52
+        );
+        til('guld', new T.ConeGeometry(rSp * 1.05, 0.65, 10), tx, H + 1.9 + th + 0.32, z + 0.52);
+      }
       // Portal, trappe og balkon
       for (let i = 0; i < 5; i++)
         til('granit', kasse(9 - i * 0.9, 0.16, 3.4 - i * 0.6), 0, i * 0.16, z + 1);
@@ -757,8 +1182,11 @@
       for (let i = -5; i <= 5; i++) til('granit', kasse(0.22, 0.95, 0.22), i * 0.64, 12.5, z + 1.9);
       til('granit', kasse(7, 0.2, 0.35), 0, 13.4, z + 1.9);
       for (const s of [-1, 1]) til('granit', kasse(0.6, 1.1, 1.5), s * 2.6, 11, z + 0.7);
-      // Den forgyldte biskop i nichen
+      // Den forgyldte biskop Absalon i nichen med baldakin og varm belysning
       til('taarnmur', kasse(3, 6, 0.2), 0, 13.4, z - 1.05);
+      til('guld', new T.ConeGeometry(1.45, 1.35, 8), 0, 19.65, z - 0.15);
+      til('guld', new T.SphereGeometry(0.18, 10, 8), 0, 20.42, z - 0.15);
+      til('lampe', new T.SphereGeometry(0.14, 8, 6), 0, 18.85, z - 0.35);
       const st = [];
       st.push(
         new T.LatheGeometry(
@@ -780,7 +1208,7 @@
       st.push(new T.CylinderGeometry(0.16, 0.2, 1.3, 8).rotateZ(1.0).translate(0.6, 2.5, 0.2));
       til('guld', KL.saml(st), 0, 13.7, z - 0.25);
     }
-    // Hjørnekarnapper med halvkegler i kobber
+    // Hjørnekarnapper med patinerede kobberkegler og forgyldte spir
     for (const s of [-1, 1]) {
       const x = s * FB * 0.5;
       til('mur', new T.CylinderGeometry(2.9, 2.9, 15.4, 20, 1), x, 6.9 + 7.7, -0.6);
@@ -803,9 +1231,9 @@
             ry - Math.PI
           );
       }
-      til('skifer', new T.ConeGeometry(3.3, 7.4, 20), x, 25.8, -0.6);
-      til('guld', new T.SphereGeometry(0.35, 12, 8), x, 29.7, -0.6);
-      til('guld', new T.ConeGeometry(0.12, 2, 8), x, 30.8, -0.6);
+      til('kobber', new T.ConeGeometry(3.35, 7.6, 20), x, 25.9, -0.6);
+      til('guld', new T.SphereGeometry(0.36, 12, 8), x, 29.85, -0.6);
+      til('guld', new T.ConeGeometry(0.12, 2.1, 8), x, 31.0, -0.6);
     }
     // Seks vægtere på murkronen
     for (const x of [-29, -20.5, -12.5, 12.5, 20.5, 29]) {
@@ -887,12 +1315,18 @@
       }
       for (const [y, h, u] of [
         [24, 0.4, 0.25],
-        [50.4, 0.45, 0.4],
+        [50.2, 0.45, 0.42],
         [62.6, 0.5, 0.55],
         [70.4, 0.55, 0.9],
       ])
         baand('taarnkalk', TB + 0.6, y, h, u, X, Z, ry);
-      tandsnit('taarnkalk', TB + 0.4, X, 61.9, Z, ry, 0.8);
+      // Rudeformet mur- og kalkfrise over tårnuret (som på det rigtige rådhustårn)
+      for (let i = -4; i <= 4; i++) {
+        const d = new T.BoxGeometry(0.56, 0.56, 0.28).rotateZ(Math.PI / 4);
+        d.translate(i * 0.95, 61.55, 0.14);
+        til('taarnkalk', d, X, 0, Z, ry);
+      }
+      tandsnit('taarnkalk', TB + 0.4, X, 62.0, Z, ry, 0.8);
       tandsnit('taarnmur', TB + 0.8, X, 69.6, Z, ry, 0.8);
       krone(
         'taarnmur',
@@ -912,41 +1346,93 @@
           66.4,
           Z - Math.sin(ry) * (i - 0.5) * 1.9
         );
-      // Urskivens ramme
-      const kr = new T.RingGeometry(3.28, 3.85, 56);
-      til('taarnkalk', kr, X + Math.sin(ry) * 0.22, UR - 0.6, Z + Math.cos(ry) * 0.22, ry);
+
+      // Trebuede udsigtsbalkoner i mørk granit direkte under hver urskive (efter Nyrops tegning)
+      const by0 = UR - 6.4;
       til(
-        'guld',
-        new T.TorusGeometry(3.3, 0.13, 10, 64),
-        X + Math.sin(ry) * 0.3,
-        UR - 0.6,
-        Z + Math.cos(ry) * 0.3,
+        'granit',
+        kasse(6.6, 0.42, 1.35),
+        X + Math.sin(ry) * 0.65,
+        by0,
+        Z + Math.cos(ry) * 0.65,
         ry
       );
+      for (const cx of [-2.7, -0.9, 0.9, 2.7]) {
+        const kn = kasse(0.42, 0.85, 1.15);
+        kn.translate(cx, by0 - 0.85, 0.55);
+        til('granit', kn, X, 0, Z, ry);
+        const pj = kasse(0.38, 1.25, 0.36);
+        pj.translate(cx, by0 + 0.42, 1.1);
+        til('granit', pj, X, 0, Z, ry);
+      }
       til(
-        'guld',
-        new T.TorusGeometry(3.82, 0.07, 8, 64),
-        X + Math.sin(ry) * 0.26,
-        UR - 0.6,
-        Z + Math.cos(ry) * 0.26,
+        'granit',
+        kasse(6.8, 0.24, 0.42),
+        X + Math.sin(ry) * 1.12,
+        by0 + 1.62,
+        Z + Math.cos(ry) * 1.12,
         ry
       );
-      // Hjørnetårne
+      for (let i = -6; i <= 6; i++) {
+        const bal = kasse(0.14, 1.15, 0.18);
+        bal.translate(i * 0.48, by0 + 0.44, 1.12);
+        til('granit', bal, X, 0, Z, ry);
+      }
+
+      // Firkantet kobber- og guldramme omkring hver urskive (som Nyrops originale ramme)
+      const UB = 7.25,
+        UH = 7.55,
+        UC = UR - 0.45,
+        tR = 0.36;
+      const rammeSide = (w, h, d, dx, dy, dz, mm = 'kobber') => {
+        const b0 = kasse(w, h, d);
+        b0.translate(dx, dy, dz);
+        til(mm, b0, X, UC, Z, ry);
+      };
+      rammeSide(UB + 0.5, tR, 0.52, 0, UH / 2 - tR / 2, 0.26);
+      rammeSide(UB + 0.5, tR, 0.52, 0, -UH / 2 - tR / 2 + 0.2, 0.26);
+      rammeSide(tR, UH, 0.52, -UB / 2 - tR / 2 + 0.08, -UH / 2, 0.26);
+      rammeSide(tR, UH, 0.52, UB / 2 + tR / 2 - 0.08, -UH / 2, 0.26);
+      // Forgyldt indre kantliste og kobber-kam øverst på urrammen
+      rammeSide(UB - 0.04, 0.12, 0.34, 0, UH / 2 - 0.18, 0.34, 'guld');
+      rammeSide(UB - 0.04, 0.12, 0.34, 0, -UH / 2 + 0.06, 0.34, 'guld');
+      rammeSide(0.12, UH - 0.14, 0.34, -UB / 2 + 0.06, -UH / 2 + 0.07, 0.34, 'guld');
+      rammeSide(0.12, UH - 0.14, 0.34, UB / 2 - 0.06, -UH / 2 + 0.07, 0.34, 'guld');
+      for (let i = -3; i <= 3; i++) {
+        const t = new T.ConeGeometry(0.18, 0.52, 6);
+        t.translate(i * 1.05, UH / 2 + 0.42, 0.32);
+        til(i % 2 === 0 ? 'guld' : 'kobber', t, X, UC, Z, ry);
+      }
+      // Forgyldt 3D-ring omkring urskivens talbånd
+      til(
+        'guld',
+        new T.TorusGeometry(3.26, 0.08, 10, 64),
+        X + Math.sin(ry) * 0.32,
+        UC,
+        Z + Math.cos(ry) * 0.32,
+        ry
+      );
+
+      // Hjørnetårne med kobberspir
       const hx = TX + ((k < 2 ? 1 : -1) * (TB + 0.6)) / 2,
         hz = TZ + ((k % 3 ? -1 : 1) * (TB + 0.6)) / 2;
       til('taarnmur', new T.CylinderGeometry(1.05, 1.05, 5.4, 8), hx, 72.6, hz);
       til('taarnkalk', new T.CylinderGeometry(1.2, 0.4, 1.4, 8), hx, 69.4, hz);
-      til('kobber', new T.ConeGeometry(1.25, 3.6, 8), hx, 77.1, hz);
-      til('guld', new T.SphereGeometry(0.16, 8, 6), hx, 79, hz);
+      til('kobber', new T.ConeGeometry(1.25, 3.8, 8), hx, 77.2, hz);
+      til('guld', new T.SphereGeometry(0.18, 8, 6), hx, 79.2, hz);
     }
     til('skifer', kasse(TB - 0.4, 0.4, TB - 0.4), TX, 63.4, TZ);
-    // Åbent klokkestokværk i kobber, spir, forgyldt krone og hane
+
+    // Åbent klokkestokværk i patineret kobber, altaner, spir, forgyldt krone og vejrhane
     til('kobber', kasse(TB - 1.4, 0.8, TB - 1.4), TX, 71, TZ);
+    // Centralt cirkulært klokkelofts-hejsedæksel (Monierlaag) i støbejern på gulvet
+    til('jern', new T.CylinderGeometry(1.45, 1.5, 0.08, 28), TX, 71.82, TZ);
+    til('messing', new T.TorusGeometry(1.45, 0.045, 8, 32).rotateX(Math.PI / 2), TX, 71.86, TZ);
     for (const sx of [-1, 1])
       for (const sz of [-1, 1]) {
         til('kobber', kasse(1.1, 8, 1.1), TX + sx * 4.1, 71.4, TZ + sz * 4.1);
-        til('kobber', kasse(0.35, 8, 0.35), TX + sx * 1.35, 71.4, TZ + sz * 4.2);
-        til('kobber', kasse(0.35, 8, 0.35), TX + sx * 4.2, 71.4, TZ + sz * 1.35);
+        til('kobber', kasse(0.32, 8, 0.32), TX + sx * 1.38, 71.4, TZ + sz * 4.2);
+        til('kobber', kasse(0.32, 8, 0.32), TX + sx * 4.2, 71.4, TZ + sz * 1.38);
       }
     for (let k = 0; k < 4; k++) {
       const ry = (k * Math.PI) / 2;
@@ -969,8 +1455,27 @@
         g.translate(i * 2.7, 0, 4.15);
         til('kobber', g, TX, 78, TZ, ry);
       }
+      // Smedejernsgelænder i klokkestokværkets åbne buer
+      const gl = kasse(7.4, 0.08, 0.08);
+      gl.translate(0, 72.92, 4.28);
+      til('jern', gl, TX, 0, TZ, ry);
+      const gl2 = kasse(7.4, 0.06, 0.06);
+      gl2.translate(0, 72.02, 4.28);
+      til('jern', gl2, TX, 0, TZ, ry);
+      for (let bx = -3.4; bx <= 3.41; bx += 0.34) {
+        const st = new T.CylinderGeometry(0.018, 0.018, 0.9, 6);
+        st.translate(bx, 72.47, 4.28);
+        til('jern', st, TX, 0, TZ, ry);
+      }
+      // Fremspringende afrundet kobber-udsigtsaltan med forgyldt våbenskjold på hver side
+      const alt = new T.CylinderGeometry(1.7, 1.45, 1.35, 14, 1, false, -Math.PI / 2, Math.PI);
+      alt.translate(0, 71.7, 4.55);
+      til('kobber', alt, TX, 0, TZ, ry);
+      const skjold = new T.CylinderGeometry(0.45, 0.35, 0.16, 12).rotateX(Math.PI / 2);
+      skjold.translate(0, 71.75, 6.22);
+      til('guld', skjold, TX, 0, TZ, ry);
     }
-    til('kobber', kasse(10, 0.7, 10), TX, 79.6, TZ);
+    til('kobber', kasse(10.2, 0.72, 10.2), TX, 79.6, TZ);
     const spir = (y0, y1, a, b) =>
       til(
         'kobber',
@@ -979,33 +1484,44 @@
         (y0 + y1) / 2,
         TZ
       );
-    spir(80.3, 83.6, 7, 4.5);
-    spir(83.6, 97.5, 4.5, 0.95);
+    spir(80.3, 83.8, 7.2, 4.5);
+    spir(83.8, 97.6, 4.5, 0.92);
     for (let k = 0; k < 4; k++) {
-      const ry = (k * Math.PI) / 2,
-        g = new T.ConeGeometry(0.8, 2.6, 4).rotateY(Math.PI / 4).translate(0, 85.6, 2.9);
+      const ry = (k * Math.PI) / 2;
+      // Kvist med forgyldt spids på spirets nedre svajede tag
+      for (const dx of [-1.15, 1.15]) {
+        const kv = new T.ConeGeometry(0.55, 1.85, 4).rotateY(Math.PI / 4).translate(dx, 82.8, 4.15);
+        til('kobber', kv, TX, 0, TZ, ry);
+        const sp = new T.SphereGeometry(0.11, 8, 6).translate(dx, 83.82, 4.15);
+        til('guld', sp, TX, 0, TZ, ry);
+      }
+      // Øvre kvist på spiret
+      const g = new T.ConeGeometry(0.82, 2.7, 4).rotateY(Math.PI / 4).translate(0, 86.0, 2.85);
       til('kobber', g, TX, 0, TZ, ry);
-      const f = new T.CylinderGeometry(0.09, 0.09, 15, 6);
-      f.rotateX(-0.243).translate(0, 90.3, 1.9);
+      const gs = new T.SphereGeometry(0.14, 8, 6).translate(0, 87.48, 2.85);
+      til('guld', gs, TX, 0, TZ, ry);
+      // Markerede kobberribber langs spirets fire gratkanter
+      const f = new T.CylinderGeometry(0.09, 0.11, 15.2, 6);
+      f.rotateX(-0.243).translate(0, 90.4, 1.9);
       til('kobber', f, TX, 0, TZ, ry + Math.PI / 4);
     }
-    til('kobber', new T.CylinderGeometry(1.1, 0.9, 0.5, 12), TX, 97.6, TZ);
+    til('kobber', new T.CylinderGeometry(1.12, 0.92, 0.52, 12), TX, 97.7, TZ);
     for (let i = 0; i < 8; i++) {
       const a = (i * Math.PI) / 4;
       til(
         'guld',
-        new T.TorusGeometry(0.9, 0.08, 6, 12, Math.PI).rotateZ(-Math.PI / 2),
+        new T.TorusGeometry(0.92, 0.085, 6, 12, Math.PI).rotateZ(-Math.PI / 2),
         TX,
-        98.8,
+        98.9,
         TZ,
         a
       );
       til(
         'guld',
-        new T.ConeGeometry(0.12, 0.7, 6),
-        TX + Math.cos(a) * 1.05,
-        98.3,
-        TZ + Math.sin(a) * 1.05
+        new T.ConeGeometry(0.13, 0.72, 6),
+        TX + Math.cos(a) * 1.06,
+        98.4,
+        TZ + Math.sin(a) * 1.06
       );
     }
     til('guld', new T.CylinderGeometry(0.09, 0.14, 5, 8), TX, 101.6, TZ);
@@ -1037,130 +1553,366 @@
       );
     }
 
-    // --- Ure: fire lysende skiver med visere, der følger simulatorens tid ----------
+    // --- Ure: fire firkantede bagbelyste katedralglasskiver med 3D-midtsol og forgyldte visere ---
     const skive = tekstur(urskive(), true, false),
       visere = [],
-      visermat = std({ color: '#2b1808', roughness: 0.4, metalness: 0.5 });
+      visermat = std({
+        color: '#ffd56c',
+        roughness: 0.24,
+        metalness: 0.92,
+        envMapIntensity: 1.6,
+        emissive: '#784808',
+        emissiveIntensity: 0.85,
+      }),
+      viserbag = std({ color: '#1b1208', roughness: 0.6, metalness: 0.2 });
     const viser = (l, b, hale) => {
       const s = new T.Shape();
-      s.moveTo(-b * 0.5, -hale);
-      s.lineTo(b * 0.5, -hale);
-      s.lineTo(b * 0.42, l * 0.55);
-      s.lineTo(b * 1.05, l * 0.68);
+      s.moveTo(-b * 0.45, -hale);
+      s.lineTo(0, -hale * 1.28);
+      s.lineTo(b * 0.45, -hale);
+      s.lineTo(b * 0.36, l * 0.58);
+      s.lineTo(b * 1.05, l * 0.72);
+      s.lineTo(b * 0.28, l * 0.76);
       s.lineTo(0, l);
-      s.lineTo(-b * 1.05, l * 0.68);
-      s.lineTo(-b * 0.42, l * 0.55);
-      return new T.ExtrudeGeometry(s, { depth: 0.06, bevelEnabled: false });
+      s.lineTo(-b * 0.28, l * 0.76);
+      s.lineTo(-b * 1.05, l * 0.72);
+      s.lineTo(-b * 0.36, l * 0.58);
+      return new T.ExtrudeGeometry(s, { depth: 0.07, bevelEnabled: false });
     };
-    const vt = viser(2.05, 0.3, 0.55),
-      vm = viser(3.0, 0.2, 0.75);
+    const vt = viser(2.05, 0.28, 0.58),
+      vm = viser(2.96, 0.19, 0.76);
+    // 3D forgyldt midtsol (Nyrops kobberdrevne midtsol)
+    const midtsol = (() => {
+      const dele = [
+        new T.CylinderGeometry(0.42, 0.48, 0.22, 20).rotateX(Math.PI / 2),
+        new T.SphereGeometry(0.32, 14, 10).scale(1, 1, 0.45).translate(0, 0, 0.12),
+      ];
+      for (let i = 0; i < 16; i++) {
+        const a = (i * Math.PI) / 8,
+          len = i % 2 === 0 ? 0.52 : 0.34,
+          st = new T.ConeGeometry(0.085, len, 4);
+        st.translate(0, 0.44 + len / 2, 0.04);
+        st.rotateZ(a);
+        dele.push(st);
+      }
+      return KL.saml(dele);
+    })();
     for (let k = 0; k < 4; k++) {
       const g = new T.Group(),
         ry = (k * Math.PI) / 2;
       g.position.set(
         TX + Math.sin(ry) * (TB / 2 + 0.24),
-        UR - 0.6,
+        UR - 0.45,
         TZ + Math.cos(ry) * (TB / 2 + 0.24)
       );
       g.rotation.y = ry;
       const d = new T.Mesh(
-        new T.CircleGeometry(3.28, 64),
-        new T.MeshBasicMaterial({ map: skive, color: new T.Color(0.8, 0.72, 0.58) })
+        new T.PlaneGeometry(7.05, 7.25),
+        new T.MeshBasicMaterial({ map: skive, color: new T.Color(0.95, 0.9, 0.8) })
       );
-      const a = new T.Mesh(vt, visermat),
-        b = new T.Mesh(vm, visermat),
-        c = new T.Mesh(new T.CylinderGeometry(0.24, 0.24, 0.3, 16).rotateX(Math.PI / 2), mat.guld);
-      a.position.z = 0.1;
-      b.position.z = 0.2;
-      c.position.z = 0.2;
+      const a = new T.Group(),
+        b = new T.Group();
+      // Mørk bagside-kontur under hver forgyldt viser for skarp læsbarhed mod det bagbelyste glas
+      const ab = new T.Mesh(vt, viserbag),
+        af = new T.Mesh(vt, visermat);
+      ab.scale.set(1.22, 1.03, 0.6);
+      ab.position.z = -0.02;
+      a.add(ab, af);
+      const bb = new T.Mesh(vm, viserbag),
+        bf = new T.Mesh(vm, visermat);
+      bb.scale.set(1.28, 1.02, 0.6);
+      bb.position.z = -0.02;
+      b.add(bb, bf);
+      const c = new T.Mesh(midtsol, mat.guld);
+      a.position.z = 0.14;
+      b.position.z = 0.24;
+      c.position.z = 0.28;
       g.add(d, a, b, c);
       scene.add(g);
       visere.push([a, b]);
     }
 
-    // --- Klokkerne -------------------------------------------------------------------
+    // --- Klokkerne og klokkestolen --------------------------------------------------
     const klokker = {};
+    // Autentisk Edelbrock-klokkeprofil (højde 0 = munding, 1 = skulder/top)
     const profil = [
-      [0, 1],
-      [0.18, 0.99],
-      [0.3, 0.95],
-      [0.35, 0.86],
-      [0.38, 0.66],
-      [0.42, 0.44],
-      [0.5, 0.26],
-      [0.6, 0.12],
-      [0.645, 0.05],
-      [0.63, 0],
-      [0.58, 0.02],
-      [0.5, 0.14],
-      [0.4, 0.34],
-      [0.33, 0.6],
-      [0.28, 0.88],
-      [0, 0.92],
+      [0.0, 1.0],
+      [0.14, 0.995],
+      [0.24, 0.975],
+      [0.32, 0.93],
+      [0.355, 0.865],
+      [0.365, 0.825],
+      [0.362, 0.78],
+      [0.378, 0.68],
+      [0.405, 0.54],
+      [0.455, 0.39],
+      [0.53, 0.25],
+      [0.615, 0.135],
+      [0.665, 0.055],
+      [0.668, 0.015],
+      [0.635, 0.0],
+      [0.575, 0.025],
+      [0.515, 0.125],
+      [0.43, 0.29],
+      [0.355, 0.52],
+      [0.305, 0.76],
+      [0.25, 0.89],
+      [0.0, 0.925],
     ].map(q => new T.Vector2(...q));
+    // Opdater UV.y til selve højden y (0=munding -> 1=krone), så indskriften på klokkebronze() sidder retvendt
+    const klokkeGeo = new T.LatheGeometry(profil, 64);
+    {
+      const pos = klokkeGeo.attributes.position,
+        uv = klokkeGeo.attributes.uv;
+      for (let i = 0; i < pos.count; i++) uv.setY(i, Math.max(0, Math.min(1, pos.getY(i))));
+      uv.needsUpdate = true;
+    }
+    const bronzeTek = klokkebronze();
     const klokkemat = opsaet(
       std({
-        color: '#8f6b3e',
-        metalness: 1,
-        roughness: 0.34,
-        ...{
-          normalMap: stenflade(14, '#808080', ['#fff', '#000'], 30).normalMap,
-          normalScale: new T.Vector2(0.35, 0.35),
-        },
+        ...bronzeTek,
+        color: '#d4b484',
+        metalness: 0.88,
+        roughness: 0.62,
+        envMapIntensity: 1.75,
+        normalScale: new T.Vector2(1.4, 1.4),
       }),
-      { snavs: 0.55 }
+      { snavs: 0.14, diffus: 0.28 }
     );
     klokkemat.side = T.DoubleSide;
-    const haeng = (id, x, y, z, h) => {
+
+    // 6-bøylet støbt klokkekrone (krone + midttap) der fastgøres til egeåget
+    const kroneGeo = (() => {
+      const l = [new T.CylinderGeometry(0.08, 0.11, 0.17, 12).translate(0, 0.085, 0)];
+      for (let i = 0; i < 6; i++) {
+        const a = (i * Math.PI) / 3;
+        const b = new T.TorusGeometry(0.115, 0.026, 8, 16, Math.PI);
+        b.rotateY(a);
+        b.translate(Math.cos(a) * 0.085, 0.02, -Math.sin(a) * 0.085);
+        l.push(b);
+      }
+      return KL.saml(l);
+    })();
+
+    // Indre knebel i smedejern
+    const knebelGeo = KL.saml([
+      new T.CylinderGeometry(0.022, 0.028, 0.72, 10).translate(0, -0.36, 0),
+      new T.SphereGeometry(0.082, 12, 10).scale(1, 1.25, 1).translate(0, -0.78, 0),
+      new T.CylinderGeometry(0.026, 0.014, 0.15, 8).translate(0, -0.92, 0),
+    ]);
+
+    const BY = 75.85; // overkant af klokkestolens hovedbjælker
+    const haeng = (id, x, z, h, side = 1) => {
       const g = new T.Group();
-      g.position.set(TX + x, y, TZ + z);
-      g.rotation.y = x > 0 ? -Math.PI / 2 : Math.PI / 2; // hammeren ses fra siden
-      const k = new T.Mesh(new T.LatheGeometry(profil, 48), klokkemat);
-      k.scale.setScalar(h);
-      k.position.y = -h;
-      const ring = y2 => {
-        const t = new T.Mesh(
-          new T.TorusGeometry(0.392 * h, 0.012 * h, 6, 48).rotateX(Math.PI / 2),
-          klokkemat
+      g.position.set(TX + x, BY, TZ + z);
+      g.rotation.y = side > 0 ? Math.PI / 2 : -Math.PI / 2;
+
+      // Selve klokken + støbt 6-bøylet krone + profilbånd i en fælles gruppe, så den kan vibrere ved slag
+      const k = new T.Group();
+      const krop = new T.Mesh(klokkeGeo, klokkemat);
+      krop.scale.setScalar(h);
+      krop.position.y = -1.14 * h;
+      k.add(krop);
+
+      const kroneM = new T.Mesh(kroneGeo, klokkemat);
+      kroneM.scale.setScalar(h);
+      kroneM.position.y = -0.15 * h;
+      k.add(kroneM);
+
+      // Ophøjede støbte profilringe om skulder, frise og slagring
+      for (const [ry2, rad, tyk] of [
+        [-0.33 * h, 0.365 * h, 0.012 * h],
+        [-0.45 * h, 0.376 * h, 0.012 * h],
+        [-0.93 * h, 0.578 * h, 0.014 * h],
+      ]) {
+        const t = new T.Mesh(new T.TorusGeometry(rad, tyk, 8, 56).rotateX(Math.PI / 2), klokkemat);
+        t.position.y = ry2;
+        k.add(t);
+      }
+
+      // Indvendig knebel (hænger i klokkens krone)
+      const knebel = new T.Mesh(knebelGeo, mat.jern);
+      knebel.scale.setScalar(h);
+      knebel.position.y = -0.22 * h;
+      k.add(knebel);
+
+      // Udskåret egeåg (klokkeåg) med smedede jernbånd, bolte og akseltapper
+      const aagB = h * 1.18,
+        aagH = h * 0.28,
+        aagD = h * 0.26;
+      const aag = new T.Mesh(kasse(aagB, aagH, aagD), mat.trae);
+      aag.position.y = -0.02 * h;
+      k.add(aag);
+      const aagTop = new T.Mesh(kasse(aagB * 0.58, aagH * 0.42, aagD * 0.92), mat.trae);
+      aagTop.position.y = aagH - 0.02 * h;
+      k.add(aagTop);
+      // Smedejerns-spændebånd og møtrikker der holder kronen til åget
+      for (const bx of [-0.22 * h, 0, 0.22 * h]) {
+        const ba = new T.Mesh(kasse(0.055 * h, aagH + 0.14 * h, aagD + 0.05 * h), mat.jern);
+        ba.position.set(bx, -0.07 * h, 0);
+        k.add(ba);
+        const bolt = new T.Mesh(
+          new T.CylinderGeometry(0.032 * h, 0.032 * h, 0.05 * h, 6),
+          mat.messing
         );
-        t.position.y = y2;
-        t.scale.set(y2 > -0.4 * h ? 0.93 : 1.2, 1, y2 > -0.4 * h ? 0.93 : 1.2);
-        g.add(t);
-      };
-      ring(-0.18 * h);
-      ring(-0.235 * h);
-      ring(-0.7 * h);
-      const aag = new T.Mesh(kasse(h * 1.25, h * 0.24, h * 0.24), mat.trae);
-      aag.position.y = 0.05;
-      const arm = new T.Group(),
-        skaft = new T.Mesh(
-          new T.CylinderGeometry(0.03, 0.03, h * 0.8, 8).translate(0, -h * 0.4, 0),
-          mat.sort
-        ),
-        hoved = new T.Mesh(
-          new T.CylinderGeometry(h * 0.085, h * 0.085, h * 0.26, 16).rotateX(Math.PI / 2),
-          mat.sort
-        );
-      hoved.position.y = -h * 0.86;
-      arm.add(skaft, hoved);
-      arm.position.set(0, -0.05 * h, h * 0.82);
-      g.add(k, aag, arm);
+        bolt.position.set(bx, aagH + 0.09 * h, 0);
+        k.add(bolt);
+      }
+      // Akseltapper og støbejerns-lejer på hovedbjælken
+      const aksel = new T.Mesh(
+        new T.CylinderGeometry(0.042 * h, 0.042 * h, aagB + 0.34 * h, 10).rotateZ(Math.PI / 2),
+        mat.jern
+      );
+      aksel.position.y = 0.06 * h;
+      k.add(aksel);
+      for (const sx of [-1, 1]) {
+        const leje = new T.Mesh(kasse(0.13 * h, 0.11 * h, 0.2 * h), mat.jern);
+        leje.position.set(sx * (aagB * 0.5 + 0.11 * h), 0.01 * h, 0);
+        g.add(leje);
+      }
+
+      // Fastboltet smedejerns-slagstol og drejeleje til hammeren (forankret i tømmeret overfor!)
+      const pz = 0.85 * h,
+        py = -0.44 * h;
+      const stol = new T.Group();
+      // Lodret jernkonsol fra hovedbjælken ned til hammerens drejeleje + skråstiver
+      const konsol = new T.Mesh(kasse(0.09 * h, 0.56 * h, 0.09 * h), mat.jern);
+      konsol.position.set(0, -0.5 * h, pz);
+      stol.add(konsol);
+      const beslag = new T.Mesh(kasse(0.16 * h, 0.08 * h, pz + 0.24 * h), mat.jern);
+      beslag.position.set(0, 0.04 * h, pz * 0.5);
+      stol.add(beslag);
+      const skraa = new T.Mesh(
+        new T.CylinderGeometry(0.026 * h, 0.026 * h, 0.56 * h, 8).rotateX(0.75),
+        mat.jern
+      );
+      skraa.position.set(0, -0.2 * h, pz - 0.19 * h);
+      stol.add(skraa);
+      // Drejeleje-blok med messingbolt
+      const lejeBlok = new T.Mesh(kasse(0.22 * h, 0.14 * h, 0.14 * h), mat.jern);
+      lejeBlok.position.set(0, py - 0.07 * h, pz);
+      stol.add(lejeBlok);
+      const tap = new T.Mesh(
+        new T.CylinderGeometry(0.032 * h, 0.032 * h, 0.28 * h, 10).rotateZ(Math.PI / 2),
+        mat.messing
+      );
+      tap.position.set(0, py, pz);
+      stol.add(tap);
+
+      // Hammerarmen: drejer om aksen i (0, py, pz) og rammer præcist på slagringen
+      const arm = new T.Group();
+      arm.position.set(0, py, pz);
+      const skaft = new T.Mesh(
+        new T.CylinderGeometry(0.028 * h, 0.036 * h, 0.58 * h, 10)
+          .rotateX(-0.28)
+          .translate(0, -0.29 * h, -0.085 * h),
+        mat.jern
+      );
+      // Støbt hammerhoved i mørk bronze/stål med affaset slagflade
+      const hoved = new T.Mesh(
+        new T.CylinderGeometry(0.075 * h, 0.088 * h, 0.25 * h, 16).rotateX(Math.PI / 2),
+        mat.jern
+      );
+      hoved.position.set(0, -0.57 * h, -0.17 * h);
+      const slagflade = new T.Mesh(
+        new T.CylinderGeometry(0.068 * h, 0.076 * h, 0.04 * h, 16).rotateX(Math.PI / 2),
+        mat.messing
+      );
+      slagflade.position.set(0, -0.57 * h, -0.295 * h);
+      // Modvægtsarm bagud fra drejelejet
+      const bagarm = new T.Mesh(
+        new T.CylinderGeometry(0.022 * h, 0.026 * h, 0.28 * h, 8)
+          .rotateX(Math.PI / 2 - 0.18)
+          .translate(0, 0.03 * h, 0.14 * h),
+        mat.jern
+      );
+      const lod = new T.Mesh(
+        new T.CylinderGeometry(0.065 * h, 0.065 * h, 0.14 * h, 12).rotateZ(Math.PI / 2),
+        mat.jern
+      );
+      lod.position.set(0, 0.055 * h, 0.26 * h);
+      arm.add(skaft, hoved, slagflade, bagarm, lod);
+
+      // Lodret trækstang/wire fra modvægtsarmen ned gennem en messingbøsning i gulvet til urværket
+      const wireH = BY + py + 0.05 * h - 71.82;
+      const wire = new T.Mesh(new T.CylinderGeometry(0.009, 0.009, wireH, 6), mat.jern);
+      wire.position.set(0, py + 0.05 * h - wireH / 2, pz + 0.26 * h);
+      const boesning = new T.Mesh(new T.CylinderGeometry(0.045, 0.06, 0.09, 10), mat.messing);
+      boesning.position.set(0, -(BY - 71.84), pz + 0.26 * h);
+      stol.add(wire, boesning);
+
+      g.add(k, stol, arm);
       scene.add(g);
-      klokker[id] = { gruppe: g, arm, klokke: k, slag: -99 };
+      klokker[id] = { gruppe: g, arm, klokke: k, knebel, slag: -99 };
     };
-    haeng('T', 0, 75.7, 0, 1.95);
-    haeng('H', -2.35, 75.7, 1.5, 0.92);
-    haeng('A', 2.35, 75.7, 1.5, 1.04);
-    haeng('G', -2.6, 75.7, -1.9, 1.17);
-    haeng('E', 2.6, 75.7, -1.9, 1.38);
-    for (const z of [-1.9, 0, 1.5]) til('trae', kasse(9, 0.38, 0.34), TX, 75.85, TZ + z);
-    for (const x of [-4, 4]) til('trae', kasse(0.34, 0.4, 8.6), TX + x, 76.1, TZ);
-    for (const [x, z] of [
-      [-3.2, 3.6],
-      [3.2, 3.6],
-      [0, -3.6],
-    ])
-      til('lampe', new T.SphereGeometry(0.1, 8, 6), TX + x, 72.6, TZ + z);
+
+    // Alle fem klokker: stor timeklokke (T) i midten og fire kvarterklokker (H, A, G, E) omkring
+    haeng('T', 0, 0, 1.88, 1);
+    haeng('H', -2.18, 1.25, 0.94, -1);
+    haeng('A', 2.18, 1.25, 1.04, 1);
+    haeng('G', -2.35, -1.75, 1.16, -1);
+    haeng('E', 2.25, -1.75, 1.32, 1);
+
+    // Kraftig tømmer-klokkestol i gammelt egetømmer med bjælker, stolper, skråstivere og jernbeslag
+    for (const z of [-1.75, 0, 1.25]) {
+      til('trae', kasse(8.8, 0.36, 0.34), TX, BY - 0.16, TZ + z);
+      til('trae', kasse(8.8, 0.22, 0.26), TX, BY + 0.42, TZ + z);
+      // Jernbeslag ved bjælkeenderne
+      for (const sx of [-3.95, 3.95])
+        til('jern', kasse(0.42, 0.42, 0.38), TX + sx, BY - 0.19, TZ + z);
+    }
+    for (const x of [-3.85, -1.35, 1.35, 3.85])
+      til('trae', kasse(0.32, 0.38, 8.2), TX + x, BY + 0.16, TZ);
+    // Lodrette stolper i klokkestolen (stående i hjørnerne og langs siderne) med skråstivere
+    for (const sx of [-3.85, 3.85]) {
+      for (const sz of [-3.4, 3.4]) {
+        til('trae', kasse(0.32, 4.3, 0.32), TX + sx, 71.8, TZ + sz);
+        til('jern', kasse(0.38, 0.22, 0.38), TX + sx, 71.8, TZ + sz);
+      }
+      // Bundrem langs gulvet
+      til('trae', kasse(0.34, 0.26, 7.6), TX + sx, 71.8, TZ);
+      // Skråstivere fra stolper op under hovedbjælkerne
+      for (const sz of [-2.4, 2.4]) {
+        const stv = kasse(0.22, 1.85, 0.22);
+        stv.rotateX(sz > 0 ? 0.65 : -0.65);
+        til('trae', stv, TX + sx, 74.6, TZ + sz);
+      }
+    }
+
+    // DR/DPS's udendørs broadcast-mikrofon ved siden af den store klokke
+    {
+      const mx = TX - 1.55,
+        mz = TZ + 1.05;
+      til('jern', new T.CylinderGeometry(0.14, 0.18, 0.05, 12), mx, 71.83, mz);
+      til('jern', new T.CylinderGeometry(0.016, 0.02, 1.85, 8), mx, 72.75, mz);
+      const boom = new T.CylinderGeometry(0.011, 0.011, 0.72, 8);
+      boom.rotateZ(-0.62);
+      boom.rotateY(0.45);
+      til('jern', boom, mx + 0.18, 73.82, mz - 0.1);
+      const kaps = new T.CylinderGeometry(0.026, 0.026, 0.16, 10);
+      kaps.rotateZ(-0.62);
+      kaps.rotateY(0.45);
+      til('sort', kaps, mx + 0.38, 73.98, mz - 0.2);
+    }
+
+    // Synlige indkapslede bronze-projektører i klokkestokværket + ægte Three.js PBR-lys for ægte metalglans!
+    for (const [lx, ly, lz] of [
+      [-3.15, 72.02, 3.35],
+      [3.15, 72.02, 3.35],
+      [0, 72.02, -3.35],
+    ]) {
+      til('jern', new T.CylinderGeometry(0.18, 0.22, 0.22, 10), TX + lx, ly, TZ + lz);
+      til('lampe', new T.SphereGeometry(0.12, 10, 8), TX + lx, ly + 0.12, TZ + lz);
+    }
+    const klokkeLys1 = new T.PointLight('#ffbd72', 32, 16, 1.65);
+    klokkeLys1.position.set(TX - 2.9, 72.9, TZ + 3.2);
+    const klokkeLys2 = new T.PointLight('#ffba68', 32, 16, 1.65);
+    klokkeLys2.position.set(TX + 2.9, 72.9, TZ + 3.2);
+    const klokkeLys3 = new T.PointLight('#ffa24a', 26, 15, 1.65);
+    klokkeLys3.position.set(TX, 72.6, TZ - 3.1);
+    const klokkeMaane = new T.PointLight('#6a90d8', 11, 22, 1.4);
+    klokkeMaane.position.set(TX + 1.5, 77.6, TZ + 4.8);
+    scene.add(klokkeLys1, klokkeLys2, klokkeLys3, klokkeMaane);
 
     // --- Byen omkring pladsen ----------------------------------------------------------
     const stile = [
@@ -1446,28 +2198,44 @@
       til('lampe', new T.SphereGeometry(0.32, 12, 8), p.x, 8.35, p.z);
     }
     // Søjlen med lurblæserne
-    til('granit', kasse(3.4, 1.4, 3.4), -46, 0, 84);
-    til('kalk', new T.CylinderGeometry(0.85, 1.05, 15, 20), -46, 8.9, 84);
-    til('kalk', kasse(2.8, 0.7, 2.8), -46, 16.4, 84);
+    til('granit', kasse(3.8, 0.55, 3.8), -46, 0, 84);
+    til('granit', kasse(3.2, 1.1, 3.2), -46, 0.55, 84);
+    til('kalk', new T.CylinderGeometry(0.84, 1.06, 15, 20), -46, 9.1, 84);
+    til('kalk', new T.CylinderGeometry(1.45, 0.92, 0.75, 20), -46, 16.4, 84);
+    til('kalk', kasse(2.8, 0.55, 2.8), -46, 16.75, 84);
     for (const s of [-1, 1]) {
-      til('bronze', new T.CylinderGeometry(0.28, 0.42, 2.5, 10), -46 + s * 0.65, 18.3, 84);
-      til('bronze', new T.SphereGeometry(0.26, 10, 8), -46 + s * 0.65, 19.8, 84);
+      til('bronze', new T.CylinderGeometry(0.28, 0.42, 2.4, 10), -46 + s * 0.62, 18.5, 84);
+      til('bronze', new T.SphereGeometry(0.25, 10, 8), -46 + s * 0.62, 19.95, 84);
+      // Svingende bronselurer i opadgående bue med skiveklangstykke
+      const lur = new T.TorusGeometry(1.18, 0.065, 8, 22, 3.5).rotateZ(s > 0 ? 0.5 : -0.5);
+      til('bronze', lur, -46 + s * 0.78, 20.55, 84.25);
       til(
-        'bronze',
-        new T.TorusGeometry(1.1, 0.07, 6, 20, 3.6).rotateZ(0.6),
-        -46 + s * 0.8,
-        20.4,
-        84.3
+        'guld',
+        new T.CylinderGeometry(0.22, 0.08, 0.14, 12).rotateX(Math.PI / 2),
+        -46 + s * 1.45,
+        21.65,
+        84.4
       );
     }
-    // Dragespringvandet
-    til('granit', new T.CylinderGeometry(6.2, 6.5, 0.8, 40, 1, true), -18, 0.4, 52);
-    til('granit', new T.RingGeometry(5.4, 6.3, 40).rotateX(-Math.PI / 2), -18, 0.82, 52);
-    til('granit', new T.CylinderGeometry(5.4, 5.4, 0.8, 40, 1, true).scale(-1, 1, 1), -18, 0.4, 52);
-    til('rudeslukket', new T.CircleGeometry(5.5, 40).rotateX(-Math.PI / 2), -18, 0.55, 52);
-    til('bronze', new T.CylinderGeometry(0.5, 0.9, 3, 14), -18, 1.5, 52);
-    til('bronze', new T.CylinderGeometry(2.6, 0.7, 0.8, 24), -18, 3.2, 52);
-    til('bronze', new T.CylinderGeometry(0.2, 0.4, 2.2, 10), -18, 4.6, 52);
+    // Dragespringvandet (Thorvald Bindesbøll og Joakim Skovgaard)
+    til('granit', new T.CylinderGeometry(6.2, 6.55, 0.82, 40, 1, true), -18, 0.41, 52);
+    til('granit', new T.RingGeometry(5.35, 6.3, 40).rotateX(-Math.PI / 2), -18, 0.83, 52);
+    til(
+      'granit',
+      new T.CylinderGeometry(5.4, 5.4, 0.82, 40, 1, true).scale(-1, 1, 1),
+      -18,
+      0.41,
+      52
+    );
+    til('rudeslukket', new T.CircleGeometry(5.5, 40).rotateX(-Math.PI / 2), -18, 0.58, 52);
+    til('bronze', new T.CylinderGeometry(0.55, 0.98, 2.8, 16), -18, 1.45, 52);
+    til('bronze', new T.CylinderGeometry(2.75, 0.75, 0.85, 28), -18, 3.15, 52);
+    til('bronze', new T.TorusGeometry(2.72, 0.12, 8, 32).rotateX(Math.PI / 2), -18, 3.55, 52);
+    // Kæmpende tyr og drage i midten
+    til('bronze', new T.CylinderGeometry(0.45, 0.72, 1.4, 12), -18, 4.1, 52);
+    til('bronze', new T.SphereGeometry(0.68, 12, 10).scale(1.35, 0.85, 0.9), -18.2, 4.85, 52);
+    til('bronze', new T.TorusGeometry(0.95, 0.18, 8, 20, 4.2).rotateZ(0.45), -17.6, 5.25, 52.1);
+    til('bronze', new T.ConeGeometry(0.22, 1.35, 8).rotateZ(-0.55), -17.15, 6.1, 52.1);
     for (let i = 0; i < 6; i++)
       til(
         'bronze',
@@ -1567,6 +2335,43 @@
       til('granit', new T.CylinderGeometry(3.4, 3.6, 0.7, 24), JX, 0.35, JZ);
     }
 
+    // Bløde atmosfæriske lysglorier om gadelygter, portallamper, julestjerne og klokkestokværkets projektører
+    {
+      const gp = [],
+        gf = [],
+        gs = [];
+      const glorie = (x, y, z, col, rad) => {
+        gp.push(x, y, z);
+        gf.push(...col);
+        gs.push(rad);
+      };
+      for (const p of LAMPER.slice(0, 12)) glorie(p.x, 8.35, p.z, [1.0, 0.68, 0.34], 4.2);
+      glorie(-3.6, 4.6, 2.4, [1.0, 0.72, 0.38], 3.2);
+      glorie(3.6, 4.6, 2.4, [1.0, 0.72, 0.38], 3.2);
+      glorie(0, 18.85, 1.15, [1.0, 0.76, 0.4], 2.8);
+      glorie(JX, JH + 1.0, JZ, [1.0, 0.85, 0.52], 6.0);
+      glorie(TX - 3.15, 72.18, TZ + 3.35, [1.0, 0.66, 0.3], 2.4);
+      glorie(TX + 3.15, 72.18, TZ + 3.35, [1.0, 0.66, 0.3], 2.4);
+      glorie(TX, 72.18, TZ - 3.35, [1.0, 0.66, 0.3], 2.4);
+      const gg = new T.BufferGeometry();
+      gg.setAttribute('position', new T.Float32BufferAttribute(gp, 3));
+      gg.setAttribute('farve', new T.Float32BufferAttribute(gf, 3));
+      gg.setAttribute('str', new T.Float32BufferAttribute(gs, 1));
+      const gm = new T.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        blending: T.AdditiveBlending,
+        uniforms: { uPx: { value: 800 } },
+        vertexShader: `attribute vec3 farve; attribute float str; uniform float uPx; varying vec3 vF; void main(){
+          vec4 q=modelViewMatrix*vec4(position,1.); vF=farve*smoothstep(1.5,6.,-q.z);
+          gl_Position=projectionMatrix*q; gl_PointSize=clamp(uPx*str*1.15/-q.z,6.,140.); }`,
+        fragmentShader: `varying vec3 vF; void main(){ float d=length(gl_PointCoord-.5)*2.;
+          float a=exp(-d*d*5.2)*.42+exp(-d*d*18.)*.38; gl_FragColor=vec4(vF*a,1.); }`,
+      });
+      KL.punktstr.push(gm.uniforms.uPx);
+      scene.add(new T.Points(gg, gm));
+    }
+
     // Lys i det fjerne: gader, haven med forlystelser og biler på boulevarden
     {
       const p = [],
@@ -1636,7 +2441,7 @@
     // Jorden: våde fliser med spejling
     const bel = belaegning();
     for (const t of Object.values(bel)) t.repeat.set((R * 2) / 9.6, (R * 2) / 9.6);
-    const jordmat = std({ ...bel, roughness: 0.55, normalScale: new T.Vector2(0.8, 0.8) }),
+    const jordmat = std({ ...bel, roughness: 0.5, normalScale: new T.Vector2(0.85, 0.85) }),
       spejl = {
         uSpejl: { value: null },
         uSpejlM: { value: new T.Matrix4() },
@@ -1655,10 +2460,10 @@
         .replace(
           'totalEmissiveRadiance+=diffuseColor.rgb*till;',
           `totalEmissiveRadiance+=diffuseColor.rgb*till;
-          if(uSpejlS>0.){ float vaad=smoothstep(.42,.72,ks(vVerd*.16)*.65+ks(vVerd*.7)*.35);
+          if(uSpejlS>0.){ float vaad=smoothstep(.38,.70,ks(vVerd*.16)*.65+ks(vVerd*.7)*.35);
             vec4 q=uSpejlM*vec4(vVerd,1.); vec2 u=q.xy/q.w; vec3 se=normalize(cameraPosition-vVerd);
-            float fr=.04+.96*pow(1.-max(se.y,0.),4.); u+=vn.xz*mix(.05,.012,vaad);
-            totalEmissiveRadiance+=textureLod(uSpejl,u,mix(3.4,1.2,vaad)).rgb*fr*mix(.35,1.,vaad)*uSpejlS; }`
+            float fr=.05+.95*pow(1.-max(se.y,0.),3.8); u+=vn.xz*mix(.045,.011,vaad);
+            totalEmissiveRadiance+=textureLod(uSpejl,u,mix(3.2,1.1,vaad)).rgb*fr*mix(.38,1.08,vaad)*uSpejlS; }`
         );
     };
     const foer2 = jordmat.onBeforeCompile;
@@ -1667,9 +2472,10 @@
       s.fragmentShader = s.fragmentShader
         .replace(
           'vec3 vn=inverseTransformDirection(normal,viewMatrix);',
-          `vec2 jp=vVerd.xz; float fl=step(-49.,jp.x)*step(jp.x,51.)*step(-3.,jp.y)*step(jp.y,134.);
-          float have=step(82.,jp.x)*step(jp.x,330.)*step(-240.,jp.y)*step(jp.y,2.);
-          diffuseColor.rgb=mix(mix(vec3(.030,.031,.034)*(.7+.6*gr),vec3(.035,.032,.022),have),diffuseColor.rgb,fl);
+          `vec2 jp=vVerd.xz;
+          float fl=smoothstep(-52.,-48.,jp.x)*(1.-smoothstep(50.,53.,jp.x))*smoothstep(-5.,-2.,jp.y)*(1.-smoothstep(133.,137.,jp.y));
+          float have=smoothstep(80.,84.,jp.x)*(1.-smoothstep(326.,332.,jp.x))*smoothstep(-242.,-238.,jp.y)*(1.-smoothstep(0.,4.,jp.y));
+          diffuseColor.rgb=mix(mix(vec3(.032,.033,.038)*(.7+.6*gr),vec3(.032,.034,.024),have),diffuseColor.rgb,fl);
           float bl=step(51.,jp.x)*step(jp.x,81.); float str=max(step(abs(jp.x-58.5),.09),step(abs(jp.x-72.5),.09))*step(.45,fract(jp.y/9.))+step(abs(jp.x-65.5),.12);
           diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42),bl*min(str,1.)*(.5+.5*gr));
           vec3 vn=inverseTransformDirection(normal,viewMatrix);`
@@ -1686,7 +2492,7 @@
     jordmat.customProgramCacheKey = () => 'kljord';
     const jord = new T.Mesh(new T.PlaneGeometry(R * 2, R * 2).rotateX(-Math.PI / 2), jordmat);
     scene.add(jord);
-    // Himlen: lysskær fra byen, drivende skyer og enkelte stjerner
+    // Himlen: nordisk midnatsblå zenit, varmt københavnsk byskær ved horisonten, skyer og stjerner
     const himmel = new T.Mesh(
       new T.SphereGeometry(3000, 48, 24),
       new T.ShaderMaterial({
@@ -1697,21 +2503,21 @@
         fragmentShader: `varying vec3 vR; uniform float uTid; uniform vec3 uGloed; uniform vec4 uBlitzP[5]; uniform vec3 uBlitzF[5]; ${STOEJ}
           float fb(vec3 p){ float a=.5,s=0.; for(int i=0;i<5;i++){ s+=a*ks(p); p=p*2.03+7.1; a*=.5; } return s; }
           void main(){ vec3 d=normalize(vR); float h=max(d.y,0.);
-            vec3 c=mix(vec3(.030,.022,.020),vec3(.0035,.0055,.0125),smoothstep(0.,.55,h));
-            c+=vec3(.075,.038,.017)*exp(-h*7.5);
-            vec2 u=d.xz/(h+.12); float s=smoothstep(.42,.8,fb(vec3(u*1.1+uTid*.004,uTid*.006)))*smoothstep(.03,.22,h);
-            float st=step(.9985,kh(floor(d*260.)))*smoothstep(.12,.5,h)*(1.-s);
-            c+=st*vec3(.5,.55,.7);
-            vec3 skaer=vec3(.026,.017,.012)*(1.-h*.6)+uGloed*.10;
+            vec3 c=mix(vec3(.028,.022,.024),vec3(.0035,.0075,.0185),smoothstep(0.,.52,h));
+            c+=vec3(.082,.042,.018)*exp(-h*7.2);
+            vec2 u=d.xz/(h+.13); float s=smoothstep(.44,.82,fb(vec3(u*1.12+uTid*.004,uTid*.006)))*smoothstep(.03,.22,h);
+            float st=step(.9983,kh(floor(d*260.)))*smoothstep(.12,.5,h)*(1.-s);
+            c+=st*vec3(.58,.66,.88);
+            vec3 skaer=vec3(.028,.018,.014)*(1.-h*.58)+uGloed*.11;
             for(int i=0;i<5;i++){ vec3 q=normalize(uBlitzP[i].xyz-cameraPosition); skaer+=uBlitzF[i]*uBlitzP[i].w*.05*pow(max(dot(q,d),0.),10.); }
-            c+=s*skaer+uGloed*.02*exp(-h*3.); gl_FragColor=vec4(c,1.); }`,
+            c+=s*skaer+uGloed*.022*exp(-h*3.); gl_FragColor=vec4(c,1.); }`,
       })
     );
     himmel.frustumCulled = false;
     himmel.renderOrder = -10;
     scene.add(himmel);
-    scene.fog = new T.FogExp2('#1d120c', 0.0021);
-    scene.add(new T.HemisphereLight('#33456e', '#3a2414', 0.3));
+    scene.fog = new T.FogExp2('#151014', 0.0018);
+    scene.add(new T.HemisphereLight('#3b5285', '#3d2515', 0.36));
 
     return {
       scene,

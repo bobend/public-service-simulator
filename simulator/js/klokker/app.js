@@ -137,7 +137,7 @@
     konfetti = KL.Konfetti(by.scene, kval.konfetti);
     kam = KL.Kamera(kamera, laerred);
 
-    // Omgivelser til spejling i guld, bronze og ruder: mørk himmel med varme lys nær jorden
+    // Omgivelser til spejling i guld, klokkebronze og ruder: midnatsblå himmel, varme projektørglimt og bylys
     const m = new T.Scene();
     m.add(
       new T.Mesh(
@@ -147,15 +147,17 @@
           vertexShader:
             'varying vec3 v; void main(){ v=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
           fragmentShader: `varying vec3 v; void main(){ vec3 d=normalize(v); float a=atan(d.x,d.z);
-            vec3 c=mix(vec3(.16,.085,.04),vec3(.012,.018,.036),smoothstep(-.1,.45,d.y));
-            float l=pow(max(0.,sin(a*9.)*.5+.5),12.)*exp(-pow((d.y-.02)*9.,2.)); c+=vec3(1.,.62,.3)*l*3.4;
-            c+=vec3(1.,.7,.4)*pow(max(0.,dot(d,normalize(vec3(.3,-.8,.5)))),6.)*.9; gl_FragColor=vec4(c,1.); }`,
+            vec3 c=mix(vec3(.24,.13,.055),vec3(.025,.045,.095),smoothstep(-.15,.5,d.y));
+            float l=pow(max(0.,sin(a*6.)*.5+.5),10.)*exp(-pow((d.y+.04)*7.5,2.)); c+=vec3(1.,.68,.34)*l*4.6;
+            float l2=pow(max(0.,cos(a*3.+.6)*.5+.5),14.)*exp(-pow((d.y+.32)*5.,2.)); c+=vec3(1.,.74,.38)*l2*3.4;
+            c+=vec3(.45,.62,1.)*pow(max(0.,dot(d,normalize(vec3(.25,.85,.45)))),5.)*.75;
+            gl_FragColor=vec4(c,1.); }`,
         })
       )
     );
     const pm = new T.PMREMGenerator(renderer);
     by.scene.environment = pm.fromScene(m, 0.02).texture;
-    by.scene.environmentIntensity = 0.32;
+    by.scene.environmentIntensity = 0.85;
 
     const rt = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, samples: kval.msaa });
     komp = new T.EffectComposer(renderer, rt);
@@ -437,10 +439,14 @@
               ? Math.sin(Math.min(1, (0.5 - foer) / 0.36) * Math.PI * 0.5) *
                 (foer < 0.14 ? foer / 0.14 : 1)
               : 0,
-          hvil = efter < 0.35 ? 0.16 * Math.sin((efter / 0.35) * Math.PI) : 0;
+          hvil = efter < 0.35 ? 0.18 * Math.sin((efter / 0.35) * Math.PI) : 0;
         kl.arm.rotation.x =
-          -(0.03 + 0.5 * Math.max(traek, hvil)) + 0.03 * (foer < 0.02 || efter < 0.03 ? 1 : 0);
-        kl.klokke.rotation.x = efter < 4 ? Math.sin(efter * 9) * 0.006 * Math.exp(-efter * 1.4) : 0;
+          -(0.04 + 0.44 * Math.max(traek, hvil)) + 0.04 * (foer < 0.02 || efter < 0.03 ? 1 : 0);
+        kl.klokke.rotation.x =
+          efter < 4 ? Math.sin(efter * 8.5) * 0.008 * Math.exp(-efter * 1.3) : 0;
+        if (kl.knebel)
+          kl.knebel.rotation.x =
+            efter < 5 ? -Math.sin(efter * 5.2) * 0.055 * Math.exp(-efter * 0.9) : 0;
       }
       const sek = Math.floor(nu / 1000);
       if (sek !== sidstSek) {
@@ -727,7 +733,13 @@
         return besked(
           'En tone skal vare mellem 0,3 og 4 sekunder, og timeslagene skal have mellem 1 og 10 sekunder.'
         );
-      valg.noder = { kvarter: t.slice(0, 4), vaegtersang: t[4], slag: tl[0], timeslag: tl[1] };
+      valg.noder = {
+        kvarter: t.slice(0, 4),
+        kvarter1: null,
+        vaegtersang: t[4],
+        slag: tl[0],
+        timeslag: tl[1],
+      };
       gem();
       Lyd.stopKlokker();
       besked('Noderne er gemt i din browser.');

@@ -133,8 +133,8 @@
       const til = Math.atan2(-31 - x, -48 - z), // mod tårnet
         ry = til + (r() < 0.82 ? (r() - 0.5) * 1.1 : (r() - 0.5) * 6);
       A.set([x, z, ry, 0.88 + r() * 0.2], n * 4);
-      const tlf = r() < 0.17 ? 1 : 0,
-        stj = !tlf && r() < 0.012 ? 1 : 0;
+      const tlf = r() < 0.11 ? 1 : 0,
+        stj = !tlf && r() < 0.014 ? 1 : 0;
       B.set([r(), tlf, stj, r()], n * 4);
       if (stj && kast.length < 60) kast.push([x, z, ry, A[n * 4 + 3], r()]);
       c.set(jakker[Math.floor(r() * jakker.length)])
@@ -160,11 +160,11 @@
       uniforms: u,
       vertexShader: `
         attribute float del,haand; attribute vec4 iA,iB; attribute vec3 iJ,iH; uniform float uTid,uJubel;
-        varying vec3 vP,vN,vF; varying float vL,vAo;
+        varying vec3 vP,vN,vF; varying float vL,vAo,vSk;
         mat3 rx(float a){ float c=cos(a),s=sin(a); return mat3(1.,0.,0.,0.,c,s,0.,-s,c); }
         mat3 rz(float a){ float c=cos(a),s=sin(a); return mat3(c,s,0.,-s,c,0.,0.,0.,1.); }
         void main(){
-          vec3 p=position,n=normal; float f=iB.x*6.283; vL=0.;
+          vec3 p=position,n=normal; float f=iB.x*6.283; vL=0.; vSk=iB.w;
           float ivrig=smoothstep(iB.w,iB.w+.25,uJubel*1.15);
           vAo=mix(.16,1.,smoothstep(.5,1.65,p.y));
           vec3 hud=mix(vec3(.72,.5,.39),vec3(.30,.19,.13),smoothstep(.72,.95,fract(iB.x*7.3)))*mix(.85,1.1,iB.w);
@@ -191,9 +191,12 @@
           p*=iA.w; p.xz*=mix(1.,1.16,iB.w);
           float c=cos(iA.z),s=sin(iA.z); mat3 Y=mat3(c,0.,-s,0.,1.,0.,s,0.,c);
           p=Y*p; vN=Y*n; p.xz+=iA.xy; vP=p; gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }`,
-      fragmentShader: `varying vec3 vP,vN,vF; varying float vL,vAo; uniform vec3 uLamper[12]; uniform vec3 uTraeP; uniform float uTid; ${KL.STOEJ}${KL.BLITZGLSL}
+      fragmentShader: `varying vec3 vP,vN,vF; varying float vL,vAo,vSk; uniform vec3 uLamper[12]; uniform vec3 uTraeP; uniform float uTid; ${KL.STOEJ}${KL.BLITZGLSL}
         void main(){ vec3 n=normalize(vN),v=normalize(cameraPosition-vP);
-          if(vL>.5&&n.y<.5){ gl_FragColor=vec4(vec3(.55,.75,1.)*1.7,1.); return; }
+          if(vL>.5&&n.y<.5){
+            vec3 skF=mix(vec3(.95,.78,.58),vec3(.56,.74,1.),vSk);
+            gl_FragColor=vec4(skF*(.65+.55*fract(vSk*5.7)),1.); return;
+          }
           vec3 l=vec3(.034,.034,.044)*(.6+.4*n.y);
           for(int i=0;i<12;i++){ vec3 L=uLamper[i]-vP; float r2=dot(L,L); if(r2<1400.) l+=vec3(1.,.64,.34)*max(dot(n,L)/sqrt(r2)*.8+.2,0.)*24./(14.+r2)*(1.-r2/1400.); }
           vec3 J=uTraeP-vP; float j2=dot(J,J); l+=vec3(1.,.66,.3)*max(dot(n,J)/sqrt(j2)*.7+.3,0.)*13./(30.+j2);

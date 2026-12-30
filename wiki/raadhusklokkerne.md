@@ -14,7 +14,7 @@ Tårnet er 105,6 meter højt og har fem klokker. Fire klokker har tonerne H, A, 
 | Timeslagene | 12 | Klokken er 24 |
 | Vægtersang | 26 | P.E. Lange-Müller |
 
-> Rækkefølgen af tonerne i simulatoren er foreløbig og ikke Laubs og Lange-Müllers. Den skal rettes efter noderne, som findes hos [Det Kgl. Bibliotek](http://www2.kb.dk/kb/dept/nbo/ma/fokus/raadhus.htm).
+> Tonerne i simulatoren følger Thomas Laubs kvarter- og fuldslag samt P.E. Lange-Müllers vægtersang efter originaltrykket i Francis Becketts værk *Københavns Raadhus : opført 1893-1905* (1908, fig. 86, [Det Kgl. Bibliotek](https://www.kb.dk/e-mat/dod/130021863476-bw.pdf)).
 
 Vægtersangen lyder kl. 12, 18 og 24. De øvrige timer og kvarterer nøjes med Laubs melodier.
 

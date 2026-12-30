@@ -59,13 +59,21 @@ describe('Rådhusklokker', () => {
     ]);
     assert.deepEqual([r.lo, r.hi, r.antal], [110, 120, 2]);
   });
-  it('slår 16, 12 og 26 slag ved midnat', () => {
+  it('slår 16, 12 og 26 slag ved midnat med Laubs og Lange-Müllers noder', () => {
     const { Tid, Melodi } = lavKlokker(),
       nat = Tid.fraDansk(2027, 1, 1),
-      k = Melodi.kvarter(nat, undefined, 'foerste');
-    assert.equal(k.slag.filter(s => s.k !== 'T' && !s.sang).length, 16);
+      k = Melodi.kvarter(nat, undefined, 'foerste'),
+      forslag = k.slag.filter(s => s.k !== 'T' && !s.sang),
+      sang = k.slag.filter(s => s.sang);
+    assert.equal(Melodi.STANDARD.efterproevet, true);
+    assert.equal(forslag.length, 16);
+    assert.equal(forslag.map(s => s.k).join(' '), 'E A H G E G A H H A G A A H G E');
     assert.equal(k.slag.filter(s => s.k === 'T').length, 12);
-    assert.equal(k.slag.filter(s => s.sang).length, 26);
+    assert.equal(sang.length, 26);
+    assert.equal(
+      sang.map(s => s.k).join(' '),
+      'H A H G A H E H H A G A H G A H E A G E A G A H G E'
+    );
     assert.equal(k.slag[0].epoke, nat);
     assert.ok(k.slag.every((s, i) => !i || s.epoke > k.slag[i - 1].epoke));
   });
@@ -76,7 +84,7 @@ describe('Rådhusklokker', () => {
     assert.equal(k.slag.find(s => s.k === 'T').epoke, nat);
     assert.ok(k.start < nat);
   });
-  it('spiller kun vægtersangen kl. 12, 18 og 24', () => {
+  it('spiller kun vægtersangen kl. 12, 18 og 24 og har rigtige kvarterslag', () => {
     const { Melodi } = lavKlokker();
     for (let t = 0; t < 24; t++)
       assert.equal(
@@ -84,7 +92,24 @@ describe('Rådhusklokker', () => {
         [0, 12, 18].includes(t),
         `kl. ${t}`
       );
-    assert.equal(Melodi.slagplan(15, 30).slag.length, 8);
+    assert.equal(
+      Melodi.slagplan(15, 15)
+        .slag.map(s => s.k)
+        .join(' '),
+      'H A G E'
+    );
+    assert.equal(
+      Melodi.slagplan(15, 30)
+        .slag.map(s => s.k)
+        .join(' '),
+      'E A H G E G A H'
+    );
+    assert.equal(
+      Melodi.slagplan(15, 45)
+        .slag.map(s => s.k)
+        .join(' '),
+      'E G A H H A G A A H G E'
+    );
     assert.equal(Melodi.gyldig('H A G E - |'), true);
     assert.equal(Melodi.gyldig('C D'), false);
   });
