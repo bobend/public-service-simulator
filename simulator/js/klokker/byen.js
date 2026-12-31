@@ -247,36 +247,72 @@
     });
     return { map: tekstur(map), emissiveMap: tekstur(lys) };
   }
-  // Rådhusets blyindfattede ruder
+  // Rådhusets blyindfattede ruder (sømløs 1,6 x 1,6 meter flise, så rudestørrelsen er ens på alle vinduer)
   function blyruder() {
-    const c = laerred(256, 512, (g, B, H) => {
-      const r = terning(5),
-        v = g.createLinearGradient(0, 0, 0, H);
-      v.addColorStop(0, '#ffcf86');
-      v.addColorStop(0.45, '#f0a552');
-      v.addColorStop(1, '#8a4c1c');
-      g.fillStyle = v;
-      g.fillRect(0, 0, B, H);
-      for (let y = 0; y < 16; y++)
-        for (let x = 0; x < 8; x++) {
-          g.fillStyle = r() < 0.5 ? `rgba(0,0,0,${r() * 0.28})` : `rgba(255,240,205,${r() * 0.22})`;
-          g.fillRect(x * 32, y * 32, 32, 32);
+    const S = 512,
+      c = laerred(S, S, (g, B, H) => {
+        const r = terning(5),
+          celle = S / 8;
+        g.fillStyle = '#cf8438';
+        g.fillRect(0, 0, B, H);
+        for (let y = 0; y < 8; y++)
+          for (let x = 0; x < 8; x++) {
+            const varme = 24 + r() * 14,
+              lys = 34 + r() * 24,
+              maet = 64 + r() * 20;
+            g.fillStyle = `hsl(${varme} ${maet}% ${lys}%)`;
+            g.fillRect(x * celle, y * celle, celle, celle);
+            // Let ujævnhed i mundblæst glas
+            const v = g.createLinearGradient(
+              x * celle,
+              y * celle,
+              (x + 1) * celle,
+              (y + 1) * celle
+            );
+            v.addColorStop(0, `rgba(255,236,188,${0.05 + r() * 0.12})`);
+            v.addColorStop(1, `rgba(28,12,3,${0.12 + r() * 0.2})`);
+            g.fillStyle = v;
+            g.fillRect(x * celle, y * celle, celle, celle);
+          }
+        // Blysprosser (sømløst i kanterne)
+        g.fillStyle = '#140a04';
+        for (let i = 0; i < 8; i++) {
+          const p = i * celle;
+          g.fillRect(p - 2.5, 0, 5, H);
+          g.fillRect(0, p - 2.5, B, 5);
         }
-      g.strokeStyle = '#120a05';
-      g.lineWidth = 3;
-      for (let i = 0; i <= 8; i++) g.strokeRect(i * 32, -2, 0.1, H + 4);
-      for (let i = 0; i <= 16; i++) g.strokeRect(-2, i * 32, B + 4, 0.1);
-      const s = g.createLinearGradient(0, 0, B, 0);
-      s.addColorStop(0, '#000a');
-      s.addColorStop(0.22, '#0000');
-      s.addColorStop(0.78, '#0000');
-      s.addColorStop(1, '#000a');
-      g.fillStyle = s;
-      g.fillRect(0, 0, B, H);
-    });
-    return tekstur(c, true, false);
+        g.fillRect(B - 2.5, 0, 2.5, H);
+        g.fillRect(0, H - 2.5, B, 2.5);
+      });
+    return tekstur(c, true, true);
   }
-  // Patineret kobber med stående false og vejrbidte ir-striber
+  // Danske røde tegltage med skifter og skyggefuger (2,4 x 2,4 meter)
+  function tegltag() {
+    const S = 512,
+      r = terning(15),
+      l = [];
+    for (let y = 0; y < 14; y++) for (let x = 0; x < 12; x++) l.push([x, y, r(), r()]);
+    const mal = (g, f) => {
+      g.fillStyle = '#1e100d';
+      g.fillRect(0, 0, S, S);
+      const bw = S / 12,
+        bh = S / 14;
+      for (const [x, y, a, b] of l) {
+        g.fillStyle = f(a, b);
+        g.fillRect(x * bw + 1, y * bh + 1, bw - 2, bh - 3);
+      }
+    };
+    const c = laerred(S, S, g => {
+        mal(g, (a, b) => `hsl(${9 + a * 9} ${34 + b * 14}% ${21 + a * 10}%)`);
+        korn(g, S, S, r, 22);
+      }),
+      h = laerred(S, S, g => {
+        mal(g, a => `hsl(0 0% ${52 + a * 34}%)`);
+        korn(g, S, S, r, 18);
+      });
+    return { map: tekstur(c), normalMap: normalkort(h, 1.5) };
+  }
+  // Patineret kobber med stående false og vejrbidte ir-striber (4,0 x 4,0 meter, 8 baner à 50 cm)
   function kobberflade() {
     const S = 512,
       r = terning(13);
@@ -287,16 +323,16 @@
       for (let i = 0; i < 420; i++) {
         const x = r() * S,
           y = r() * S,
-          w = 2 + r() * 14,
-          h = 25 + r() * 140;
+          w = 3 + r() * 16,
+          h = 28 + r() * 150;
         g.fillStyle = ['#6e8f83', '#31453e', '#5d7d72', '#263630', '#7ca194'][Math.floor(r() * 5)];
-        g.globalAlpha = 0.12 + r() * 0.24;
+        g.globalAlpha = 0.12 + r() * 0.22;
         g.fillRect(x, y, w, h);
       }
       g.globalAlpha = 1;
-      // Stående kobberfalse (16 baner pr. flise)
-      const b = S / 16;
-      for (let i = 0; i < 16; i++) {
+      // Stående kobberfalse (8 baner pr. 4m flise = 50 cm banebredde)
+      const b = S / 8;
+      for (let i = 0; i < 8; i++) {
         const x = i * b;
         g.fillStyle = '#1e2c2788';
         g.fillRect(x, 0, 3, S);
@@ -313,8 +349,8 @@
     const hoejde = laerred(S, S, g => {
       g.fillStyle = '#707070';
       g.fillRect(0, 0, S, S);
-      const b = S / 16;
-      for (let i = 0; i < 16; i++) {
+      const b = S / 8;
+      for (let i = 0; i < 8; i++) {
         const x = i * b;
         g.fillStyle = '#d8d8d8';
         g.fillRect(x + 1, 0, 3, S);
@@ -323,7 +359,7 @@
       }
       korn(g, S, S, r, 22);
     });
-    return { map: tekstur(farve), normalMap: normalkort(hoejde, 1.5) };
+    return { map: tekstur(farve), normalMap: normalkort(hoejde, 1.4) };
   }
 
   // Gammelt mørkt egetømmer til klokkestolen og ågene
@@ -692,6 +728,22 @@
       for(int i=0;i<5;i++){ vec3 d=uBlitzP[i].xyz-p; float r2=dot(d,d);
         s+=uBlitzF[i]*uBlitzP[i].w*(max(dot(n,d)/sqrt(r2),0.)*.85+.15)/(1.+r2*.00012); }
       return s; }`;
+  // Fælles horisontfarve og højdedis, så fjerne bygninger, jord og himmel glider umærkeligt sammen
+  const HORISONTGLSL = `
+    vec3 horisont(float h, vec3 gloed){
+      float hh=max(h,0.);
+      return mix(vec3(.044,.030,.028),vec3(.003,.0075,.020),smoothstep(0.,.52,hh))
+        +vec3(.036,.020,.012)*exp(-hh*8.5)+gloed*.025*exp(-hh*3.);
+    }
+    vec3 dis(vec3 c, vec3 p){
+      vec3 toP=p-cameraPosition; float d=length(toP);
+      float hy=max(toP.y/max(d,1.),0.);
+      vec3 hf=horisont(hy,uGloed);
+      float lav=exp(-max(p.y,0.)*.015);
+      float f=1.-exp(-d*(.00072+.00052*lav));
+      float hor=smoothstep(520.,1460.,d);
+      return mix(c,hf,clamp(max(f,hor),0.,1.));
+    }`;
   function opsaet(
     m,
     {
@@ -702,6 +754,8 @@
       snavs = 0.35,
       ud = 1.3,
       diffus = 1,
+      vaskFald = 0,
+      byVar = 0,
     } = {}
   ) {
     m.onBeforeCompile = s => {
@@ -727,13 +781,14 @@
           `#include <common>
           varying vec3 vVerd; varying vec3 vVN;
           uniform vec4 uVask; uniform vec3 uVaskF; uniform vec3 uLamper[${LAMPER.length}];
-          ${STOEJ}${BLITZGLSL}`
+          ${STOEJ}${BLITZGLSL}${HORISONTGLSL}`
         )
         .replace(
           '#include <map_fragment>',
           `#include <map_fragment>
           float gr=ks(vVerd*vec3(.35,.09,.35))*.6+ks(vVerd*vec3(1.7,.5,1.7))*.4;
-          diffuseColor.rgb*=mix(1.,.45+gr*1.05,${snavs.toFixed(2)});`
+          diffuseColor.rgb*=mix(1.,.45+gr*1.05,${snavs.toFixed(2)});
+          ${byVar ? 'vec3 bv=floor(vec3(vVerd.x*.065,0.,vVerd.z*.065)); float bvh=kh(bv+11.3); diffuseColor.rgb*=vec3(.88+bvh*.24,.89+kh(bv+3.7)*.22,.90+kh(bv+7.1)*.20);' : ''}`
         )
         .replace(
           '#include <emissivemap_fragment>',
@@ -741,19 +796,22 @@
           vec3 vn=inverseTransformDirection(normal,viewMatrix);
           vec3 till=blitz(vVerd,vn);
           if(uVask.y>0.){
-            vec3 an=abs(vVN); float s=an.x>an.z?vVerd.z:vVerd.x;
-            vec3 tg=an.x>an.z?vec3(0,0,1):vec3(1,0,0); vec3 udn=normalize(vec3(vVN.x,0.,vVN.z)+1e-4);
-            float hj=vVerd.y-uVask.x; float c=floor(s/uVask.z);
-            if(hj>-1.) for(int i=-1;i<=1;i++){ float ls=(c+float(i)+.5)*uVask.z;
-              vec3 L=tg*(ls-s)+udn*uVask.w+vec3(0.,-1.-hj,0.); float r=length(L);
-              float ds=(ls-s)/(.75+hj*.17);
-              till+=uVaskF*uVask.y*max(dot(vn,L/r)+.10,0.)*exp(-ds*ds)*3.6/pow(r,.8)*(1.-smoothstep(16.,56.,hj)*.8); } }
+            float vf=${vaskFald ? 'smoothstep(230.,115.,length(vVerd.xz))' : '1.'};
+            if(vf>.001){
+              vec3 an=abs(vVN); float s=an.x>an.z?vVerd.z:vVerd.x;
+              vec3 tg=an.x>an.z?vec3(0,0,1):vec3(1,0,0); vec3 udn=normalize(vec3(vVN.x,0.,vVN.z)+1e-4);
+              float hj=vVerd.y-uVask.x; float c=floor(s/uVask.z);
+              if(hj>-1.) for(int i=-1;i<=1;i++){ float ls=(c+float(i)+.5)*uVask.z;
+                vec3 L=tg*(ls-s)+udn*uVask.w+vec3(0.,-1.-hj,0.); float r=length(L);
+                float ds=(ls-s)/(.75+hj*.17);
+                till+=uVaskF*uVask.y*vf*max(dot(vn,L/r)+.10,0.)*exp(-ds*ds)*3.6/pow(r,.8)*(1.-smoothstep(16.,56.,hj)*.8); } } }
           for(int i=0;i<${LAMPER.length};i++){ vec3 L=uLamper[i]-vVerd; float r2=dot(L,L);
             if(r2<1600.) till+=vec3(1.,.66,.36)*max(dot(vn,L)/sqrt(r2),0.)*16./(6.+r2)*(1.-r2/1600.); }
           ${diffus === 1 ? 'totalEmissiveRadiance+=diffuseColor.rgb*till;' : `totalEmissiveRadiance+=diffuseColor.rgb*till*${diffus.toFixed(2)};`}`
-        );
+        )
+        .replace('#include <fog_fragment>', `gl_FragColor.rgb=dis(gl_FragColor.rgb,vVerd);`);
     };
-    m.customProgramCacheKey = () => `kl${snavs}_${diffus}`;
+    m.customProgramCacheKey = () => `kl${snavs}_${diffus}_${vaskFald}_${byVar}`;
     return m;
   }
 
@@ -778,6 +836,100 @@
     side([-x, h, z], [x, h, z], [x, h, -z], [-x, h, -z], [0, 1, 0], b, d);
     return geo(p, n, uv);
   }
+  // Bygningskasse til byfacade() (4 fag à 3 m, 5 etager à 3,4 m): runder til hele fag og etager, så ingen vinduer skæres over
+  function bykasse(b, h, d, forskyd = 0) {
+    const p = [],
+      n = [],
+      uv = [],
+      fag = w => Math.max(1, Math.round(w / 3)) / 4,
+      et = Math.max(1, Math.round(h / 3.4)) / 5,
+      side = (a, B, C, D, N, u0, u1, v1) => {
+        p.push(...a, ...B, ...C, ...a, ...C, ...D);
+        for (let i = 0; i < 6; i++) n.push(...N);
+        uv.push(u0, 0, u1, 0, u1, v1, u0, 0, u1, v1, u0, v1);
+      },
+      x = b / 2,
+      z = d / 2,
+      ub = fag(b),
+      ud = fag(d);
+    side([-x, 0, z], [x, 0, z], [x, h, z], [-x, h, z], [0, 0, 1], forskyd, forskyd + ub, et);
+    side(
+      [x, 0, -z],
+      [-x, 0, -z],
+      [-x, h, -z],
+      [x, h, -z],
+      [0, 0, -1],
+      forskyd + 0.25,
+      forskyd + 0.25 + ub,
+      et
+    );
+    side(
+      [x, 0, z],
+      [x, 0, -z],
+      [x, h, -z],
+      [x, h, z],
+      [1, 0, 0],
+      forskyd + 0.5,
+      forskyd + 0.5 + ud,
+      et
+    );
+    side(
+      [-x, 0, -z],
+      [-x, 0, z],
+      [-x, h, z],
+      [-x, h, -z],
+      [-1, 0, 0],
+      forskyd + 0.75,
+      forskyd + 0.75 + ud,
+      et
+    );
+    side([-x, h, z], [x, h, z], [x, h, -z], [-x, h, -z], [0, 1, 0], 0, 0.01, 0.01);
+    return geo(p, n, uv);
+  }
+  // Cylinder og kegle med UV i rigtige meter (omkreds og skråhøjde), så mursten, sten og kobber har samme størrelse overalt
+  function cyl(rTop, rBund, h, seg = 16, aaben = false, start = 0, vinkel = Math.PI * 2) {
+    const g = new T.CylinderGeometry(rTop, rBund, h, seg, 1, aaben, start, vinkel),
+      pos = g.attributes.position,
+      nor = g.attributes.normal,
+      uv = g.attributes.uv,
+      omk = (rTop + rBund) * 0.5 * vinkel,
+      skraa = Math.hypot(h, rBund - rTop);
+    for (let i = 0; i < pos.count; i++) {
+      if (Math.abs(nor.getY(i)) > 0.92) uv.setXY(i, pos.getX(i), pos.getZ(i));
+      else uv.setXY(i, uv.getX(i) * omk, uv.getY(i) * skraa);
+    }
+    uv.needsUpdate = true;
+    return g;
+  }
+  function kegle(r, h, seg = 16, aaben = false) {
+    const g = new T.ConeGeometry(r, h, seg, 1, aaben),
+      pos = g.attributes.position,
+      nor = g.attributes.normal,
+      uv = g.attributes.uv,
+      omk = Math.PI * r * 1.15,
+      skraa = Math.hypot(r, h);
+    for (let i = 0; i < pos.count; i++) {
+      if (nor.getY(i) < -0.92) uv.setXY(i, pos.getX(i), pos.getZ(i));
+      else uv.setXY(i, uv.getX(i) * omk, uv.getY(i) * skraa);
+    }
+    uv.needsUpdate = true;
+    return g;
+  }
+  function ringUv(rInd, rUd, seg = 32) {
+    const g = new T.RingGeometry(rInd, rUd, seg),
+      pos = g.attributes.position,
+      uv = g.attributes.uv;
+    for (let i = 0; i < pos.count; i++) uv.setXY(i, pos.getX(i), pos.getY(i));
+    uv.needsUpdate = true;
+    return g;
+  }
+  function rudePlan(b, h, ox = 0, oy = 0) {
+    const g = new T.PlaneGeometry(b, h),
+      uv = g.attributes.uv;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * b + ox, uv.getY(i) * h + oy);
+    uv.needsUpdate = true;
+    return g;
+  }
   function geo(p, n, uv) {
     const g = new T.BufferGeometry();
     g.setAttribute('position', new T.Float32BufferAttribute(p, 3));
@@ -785,7 +937,7 @@
     g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
     return g;
   }
-  // Flade af punkter i rækkefølge mod uret. Bruges til tage.
+  // Flade af punkter i rækkefølge mod uret. UV er i meter (u = 1). Bruges til tage.
   function flade(pk, u = 1) {
     const a = new T.Vector3(...pk[0]),
       e1 = new T.Vector3(...pk[1]).sub(a),
@@ -807,8 +959,8 @@
       }
     return geo(p, N, uv);
   }
-  // Valmet tag: b x d ved foden, r er rygningens længde langs den længste side
-  function tag(b, d, h, u = 2, stejl = 0.5) {
+  // Valmet tag: b x d ved foden, r er rygningens længde langs den længste side. UV i meter (u = 1).
+  function tag(b, d, h, u = 1, stejl = 0.5) {
     const x = b / 2,
       z = d / 2,
       lx = b >= d ? Math.max(0, x - z * 2 * stejl) : 0,
@@ -890,9 +1042,11 @@
       styrke: 1.8,
       afstand: 4.75,
     });
-    mat.skifer = opsaet(std({ ...skifer(), roughness: 0.42, envMapIntensity: 0.4 }), {});
+    const skif = skifer();
+    for (const t of Object.values(skif)) t.repeat.set(1 / 2.4, 1 / 2.4);
+    mat.skifer = opsaet(std({ ...skif, roughness: 0.44, envMapIntensity: 0.38 }), {});
     const kobberTek = kobberflade();
-    for (const t of Object.values(kobberTek)) t.repeat.set(0.42, 0.42);
+    for (const t of Object.values(kobberTek)) t.repeat.set(1 / 4.0, 1 / 4.0);
     mat.kobber = opsaet(
       std({
         ...kobberTek,
@@ -931,7 +1085,7 @@
       }
     );
     const egeTek = traeflade();
-    for (const t of Object.values(egeTek)) t.repeat.set(0.65, 0.65);
+    for (const t of Object.values(egeTek)) t.repeat.set(1 / 1.6, 1 / 1.6);
     mat.trae = opsaet(
       std({
         ...egeTek,
@@ -960,24 +1114,32 @@
       }),
       { snavs: 0.12, diffus: 0.4 }
     );
-    const tegl = stenflade(15, '#5b3127', ['#7a4132', '#33201b', '#6b3a2c'], 40);
-    mat.tegl = opsaet(std({ ...tegl, roughness: 0.85 }), {});
+    const tegl = tegltag();
+    for (const t of Object.values(tegl)) t.repeat.set(1 / 2.4, 1 / 2.4);
+    mat.tegl = opsaet(
+      std({ ...tegl, roughness: 0.82, normalScale: new T.Vector2(1.15, 1.15) }),
+      {}
+    );
     mat.sort = opsaet(
       std({ color: '#181a1f', roughness: 0.44, metalness: 0.72, envMapIntensity: 0.85 }),
       { diffus: 0.55 }
     );
     mat.moerk = new T.MeshBasicMaterial({ color: '#040405' });
     const bly = blyruder();
-    mat.rude = std({
-      map: bly,
-      color: '#1a1a22',
-      emissiveMap: bly,
-      emissive: '#ffffff',
-      emissiveIntensity: 1.5,
-      roughness: 0.18,
-      metalness: 0.2,
-      envMapIntensity: 0.6,
-    });
+    bly.repeat.set(1 / 1.6, 1 / 1.6);
+    mat.rude = opsaet(
+      std({
+        map: bly,
+        color: '#1a1a22',
+        emissiveMap: bly,
+        emissive: '#ffffff',
+        emissiveIntensity: 1.4,
+        roughness: 0.18,
+        metalness: 0.2,
+        envMapIntensity: 0.6,
+      }),
+      { snavs: 0.08, diffus: 0.15 }
+    );
     mat.rudeslukket = opsaet(
       std({ color: '#0c1118', roughness: 0.12, metalness: 0.55, envMapIntensity: 1.1 }),
       {
@@ -1017,28 +1179,28 @@
         const taendt = art === 'taendt' || (art !== 'slukket' && r() < 0.72);
         plads(
           taendt ? 'rude' : 'rudeslukket',
-          new T.PlaneGeometry(bb, hh),
+          rudePlan(bb + 0.04, hh + 0.04, r() * 1.6, r() * 1.6),
           x,
           y + hh / 2,
-          -tyk + 0.18
+          -tyk + 0.16
         );
-        // Sålbænk, buesten og sprosser
-        plads(ramme, kasse(bb + 0.5, 0.22, 0.4), x, y - 0.22, 0.05);
+        // Sålbænk, buesten og sprosser (med tydelig dybdeforskel, så intet z-fighter)
+        plads(ramme, kasse(bb + 0.46, 0.22, 0.44), x, y - 0.22, 0.02);
         const ring = new T.Shape(),
           R = bb / 2;
         ring.absarc(0, 0, R + 0.24, 0, Math.PI, false);
         ring.absarc(0, 0, R, Math.PI, 0, true);
         plads(
           ramme,
-          new T.ExtrudeGeometry(ring, { depth: 0.12, bevelEnabled: false, curveSegments: 10 }),
+          new T.ExtrudeGeometry(ring, { depth: 0.15, bevelEnabled: false, curveSegments: 10 }),
           x,
           y + hh - R,
-          0
+          -0.03
         );
         if (bb > 1.3) {
-          plads(ramme, kasse(0.13, hh - 0.12, 0.2), x, y, -tyk + 0.3);
-          plads(ramme, kasse(bb, 0.13, 0.2), x, y + (hh - R) * 0.98, -tyk + 0.3);
-          if (hh > 3.4) plads(ramme, kasse(bb, 0.11, 0.18), x, y + hh * 0.38, -tyk + 0.3);
+          plads(ramme, kasse(0.13, hh - 0.16, 0.2), x, y + 0.02, -tyk + 0.3);
+          plads(ramme, kasse(bb - 0.06, 0.13, 0.16), x, y + (hh - R) * 0.98, -tyk + 0.3);
+          if (hh > 3.4) plads(ramme, kasse(bb - 0.06, 0.11, 0.16), x, y + hh * 0.38, -tyk + 0.3);
         }
       }
       const g = new T.ExtrudeGeometry(s, { depth: tyk, bevelEnabled: false });
@@ -1057,12 +1219,12 @@
           s = new T.Shape();
         s.moveTo(-w, 0);
         s.lineTo(w, 0);
-        s.lineTo(w, 1.75 * sk);
-        s.lineTo(0, 1.15 * sk);
-        s.lineTo(-w, 1.75 * sk);
+        s.lineTo(w, 1.55 * sk);
+        s.lineTo(0, 0.98 * sk);
+        s.lineTo(-w, 1.55 * sk);
         s.lineTo(-w, 0);
-        const g = new T.ExtrudeGeometry(s, { depth: 0.55, bevelEnabled: false });
-        g.translate(-b / 2 + (i + 0.5) * (b / n), 0, -0.4);
+        const g = new T.ExtrudeGeometry(s, { depth: 0.44, bevelEnabled: false });
+        g.translate(-b / 2 + (i + 0.5) * (b / n), 0, -0.22);
         til(m, g, X, Y, Z, ry);
       }
     }
@@ -1094,18 +1256,16 @@
     // Forfacaden: to fløje om et midterparti, der springer frem
     for (const s of [-1, 1]) {
       const b = 24.5,
-        x = s * (9.5 + b / 2);
+        x = s * (9.5 + b / 2),
+        bw = b - 0.16;
       mur('mur', b, GH, huller(b, 0, 4.75), x, 0, 0, 0);
-      baand('granit', b, 0, 1.7, 0.35, x, 0, 0);
-      baand('kalk', b, 6.4, 0.32, 0.2, x, 0, 0);
-      baand('kalk', b, 11.9, 0.45, 0.28, x, 0, 0);
-      baand('kalk', b, 9.2, 0.14, 0.07, x, 0, 0);
-      baand('kalk', b, 15.2, 0.14, 0.07, x, 0, 0);
-      baand('kalk', b, 4.2, 0.14, 0.07, x, 0, 0);
-      tandsnit('kalk', b, x, GH - 1.1, 0, 0);
-      baand('kalk', b, GH - 0.35, 0.4, 0.75, x, 0, 0);
-      krone('mur', b, x, GH, 0.25, 0);
-      til('mur', kasse(b, 0.9, 0.5), x, GH, 0);
+      baand('granit', bw, 0, 1.7, 0.35, x, 0, 0);
+      baand('kalk', bw, 6.4, 0.32, 0.2, x, 0, 0);
+      baand('kalk', bw, 11.9, 0.45, 0.28, x, 0, 0);
+      tandsnit('kalk', bw, x, GH - 1.1, 0, 0);
+      baand('kalk', bw, GH - 0.35, 0.4, 0.75, x, 0, 0);
+      til('mur', kasse(b - 0.12, 0.78, 0.5), x, GH + 0.05, 0);
+      krone('mur', b - 0.4, x, GH + 0.83, 0, 0);
     }
     {
       const b = 19,
@@ -1133,55 +1293,49 @@
         0,
         1.1
       );
-      for (const s of [-1, 1]) {
-        const g = mur; // siderne på fremspringet
-        g('mur', 1.6, H, [], s * 9.5, 0, 0.75, (s * Math.PI) / 2, 0.4);
-      }
+      // Siderne på fremspringet: lukker mellem fløjfacaden (z=0) og fremspringets bagkant (z=0.4), 2 cm tilbagetrukket for at undgå z-fighting
+      for (const s of [-1, 1]) til('mur', kasse(0.45, H, 0.44), s * 9.255, 0, 0.18);
       baand('granit', b, 0, 1.7, 0.4, 0, z, 0);
       baand('kalk', b, 6.6, 0.35, 0.25, 0, z, 0);
       baand('kalk', b, 11.9, 0.45, 0.3, 0, z, 0);
-      tandsnit('kalk', b, 0, H - 1.1, z, 0);
-      baand('kalk', b, H - 0.35, 0.4, 0.75, 0, z, 0);
-      krone('mur', b, 0, H, z + 0.2, 0);
-      til('mur', kasse(b, 0.9, 0.5), 0, H, z);
-      til('mur', kasse(b, H - GH + 0.6, 6), 0, GH - 0.6, -2.3);
+      tandsnit('kalk', b - 0.1, 0, H - 1.1, z, 0);
+      baand('kalk', b + 0.04, H - 0.35, 0.4, 0.75, 0, z, 0);
+      til('mur', kasse(b - 0.04, 0.78, 0.5), 0, H + 0.05, z);
+      krone('mur', b - 0.4, 0, H + 0.83, z, 0);
+      // Bagbygning og skifertag bag midterpartiet (uden flad murkant eller overlap med sider/murkrone)
+      til('mur', kasse(b - 0.44, H - GH + 0.05, 5.2), 0, GH, -2.2);
+      til('skifer', tag(b - 0.2, 5.8, 3.4), 0, H + 0.05, -2.1);
       // Københavns byvåben i forgyldt kobber på murkronen (tre tårne over bølger i relief)
-      til('mur', kasse(5.4, 3.7, 0.75), 0, H + 0.55, z);
-      til('kalk', kasse(5.8, 0.28, 0.95), 0, H + 4.2, z);
-      // Buelagt våbenskjold med tre forgyldte tårne
-      til('kobber', kasse(4.1, 2.75, 0.22), 0, H + 1.0, z + 0.36);
-      til('guld', kasse(4.35, 0.2, 0.34), 0, H + 0.95, z + 0.4);
-      til('guld', kasse(4.35, 0.2, 0.34), 0, H + 3.65, z + 0.4);
-      for (const s of [-1, 1]) til('guld', kasse(0.22, 2.85, 0.34), s * 2.1, H + 0.98, z + 0.4);
+      til('mur', kasse(5.4, 3.7, 0.72), 0, H + 0.83, z - 0.04);
+      til('kalk', kasse(5.8, 0.28, 0.94), 0, H + 4.53, z - 0.04);
+      // Våbenskjold med tre forgyldte tårne (rammens lodrette lister sidder mellem over- og underliste)
+      til('kobber', kasse(4.0, 2.65, 0.16), 0, H + 1.25, z + 0.36);
+      til('guld', kasse(4.4, 0.2, 0.28), 0, H + 1.15, z + 0.4);
+      til('guld', kasse(4.4, 0.2, 0.28), 0, H + 3.85, z + 0.4);
+      for (const s of [-1, 1]) til('guld', kasse(0.2, 2.5, 0.28), s * 2.1, H + 1.35, z + 0.4);
       // Bølgelinjer nederst og tre forgyldte tårne med spir
       for (let i = 0; i < 3; i++)
-        til('guld', kasse(3.5, 0.14, 0.22), 0, H + 1.25 + i * 0.24, z + 0.48);
+        til('guld', kasse(3.5, 0.14, 0.22), 0, H + 1.5 + i * 0.24, z + 0.48);
       for (const [tx, th, rSp] of [
         [-1.15, 1.35, 0.36],
         [0, 1.8, 0.42],
         [1.15, 1.35, 0.36],
       ]) {
-        til(
-          'guld',
-          new T.CylinderGeometry(rSp * 0.88, rSp, th, 10),
-          tx,
-          H + 1.9 + th / 2,
-          z + 0.52
-        );
-        til('guld', new T.ConeGeometry(rSp * 1.05, 0.65, 10), tx, H + 1.9 + th + 0.32, z + 0.52);
+        til('guld', cyl(rSp * 0.88, rSp, th, 10), tx, H + 2.15 + th / 2, z + 0.52);
+        til('guld', kegle(rSp * 1.05, 0.65, 10), tx, H + 2.15 + th + 0.32, z + 0.52);
       }
       // Portal, trappe og balkon
       for (let i = 0; i < 5; i++)
         til('granit', kasse(9 - i * 0.9, 0.16, 3.4 - i * 0.6), 0, i * 0.16, z + 1);
       for (const s of [-1, 1]) {
-        til('granit', new T.CylinderGeometry(0.34, 0.4, 4.4, 14), s * 2.5, 2.9, z + 0.5);
+        til('granit', cyl(0.34, 0.4, 4.4, 14), s * 2.5, 2.9, z + 0.5);
         til('granit', kasse(1, 0.5, 1), s * 2.5, 5.1, z + 0.5);
         til('lampe', new T.SphereGeometry(0.28, 12, 8), s * 3.6, 4.6, z + 0.9);
       }
-      til('granit', kasse(7, 0.45, 2.2), 0, 12.1, z + 1);
-      for (let i = -5; i <= 5; i++) til('granit', kasse(0.22, 0.95, 0.22), i * 0.64, 12.5, z + 1.9);
-      til('granit', kasse(7, 0.2, 0.35), 0, 13.4, z + 1.9);
-      for (const s of [-1, 1]) til('granit', kasse(0.6, 1.1, 1.5), s * 2.6, 11, z + 0.7);
+      til('granit', kasse(7, 0.45, 1.9), 0, 12.15, z + 1.25);
+      for (let i = -5; i <= 5; i++) til('granit', kasse(0.22, 0.8, 0.22), i * 0.64, 12.6, z + 1.95);
+      til('granit', kasse(7, 0.2, 0.35), 0, 13.4, z + 1.95);
+      for (const s of [-1, 1]) til('granit', kasse(0.6, 1.1, 1.4), s * 2.6, 11.05, z + 0.95);
       // Den forgyldte biskop Absalon i nichen med baldakin og varm belysning
       til('taarnmur', kasse(3, 6, 0.2), 0, 13.4, z - 1.05);
       til('guld', new T.ConeGeometry(1.45, 1.35, 8), 0, 19.65, z - 0.15);
@@ -1208,32 +1362,44 @@
       st.push(new T.CylinderGeometry(0.16, 0.2, 1.3, 8).rotateZ(1.0).translate(0.6, 2.5, 0.2));
       til('guld', KL.saml(st), 0, 13.7, z - 0.25);
     }
-    // Hjørnekarnapper med patinerede kobberkegler og forgyldte spir
+    // Hjørnekarnapper med korrekt murstensskala, kalkstensrammer om vinduerne og patinerede kobberkegler
     for (const s of [-1, 1]) {
-      const x = s * FB * 0.5;
-      til('mur', new T.CylinderGeometry(2.9, 2.9, 15.4, 20, 1), x, 6.9 + 7.7, -0.6);
-      til('kalk', new T.CylinderGeometry(3.05, 1.2, 2.2, 20), x, 5.9, -0.6);
-      for (const y of [7, 11.9, 17.9, 21.8])
-        til('kalk', new T.CylinderGeometry(3.1, 3.1, 0.35, 20), x, y, -0.6);
-      for (let i = 0; i < 7; i++) {
-        const a = -Math.PI / 2 + ((i - 3) * Math.PI) / 5.2,
-          ry = Math.PI / 2 - -a;
+      const x = s * FB * 0.5,
+        z0 = -0.6;
+      til('mur', cyl(2.9, 2.9, 15.4, 24), x, 6.9 + 7.7, z0);
+      til('kalk', cyl(3.05, 1.2, 2.2, 24), x, 5.8, z0);
+      for (const y of [7, 11.9, 17.9, 21.8]) til('kalk', cyl(3.12, 3.12, 0.35, 24), x, y, z0);
+      // Syv vinduer rettet ind efter cylinderens udadvendte facetter, med kalkstenssålbænk og indfatning
+      for (let i = -3; i <= 3; i++) {
+        const a = s * (Math.PI / 4) + i * (Math.PI / 6) + (Math.PI / 24) * s,
+          sa = Math.sin(a),
+          ca = Math.cos(a);
         for (const [y, h] of [
           [8.2, 2.6],
           [13.2, 3.8],
-        ])
+        ]) {
+          const rV = 2.94;
           til(
             r() < 0.7 ? 'rude' : 'rudeslukket',
-            new T.PlaneGeometry(1, h),
-            x + Math.sin(ry - Math.PI) * -2.93 * -1,
+            rudePlan(0.86, h - 0.16, r() * 1.6, r() * 1.6),
+            x + sa * rV,
             y + h / 2,
-            -0.6 + Math.cos(ry - Math.PI) * 2.93,
-            ry - Math.PI
+            z0 + ca * rV,
+            a
           );
+          // Sålbænk, overligger og sideposter i kalksten
+          til('kalk', kasse(1.06, 0.18, 0.24), x + sa * 2.91, y - 0.08, z0 + ca * 2.91, a);
+          til('kalk', kasse(1.06, 0.18, 0.22), x + sa * 2.91, y + h - 0.08, z0 + ca * 2.91, a);
+          for (const dx of [-0.46, 0.46]) {
+            const p = kasse(0.14, h - 0.18, 0.18);
+            p.translate(dx, 0, 0);
+            til('kalk', p, x + sa * 2.91, y + 0.1, z0 + ca * 2.91, a);
+          }
+        }
       }
-      til('kobber', new T.ConeGeometry(3.35, 7.6, 20), x, 25.9, -0.6);
-      til('guld', new T.SphereGeometry(0.36, 12, 8), x, 29.85, -0.6);
-      til('guld', new T.ConeGeometry(0.12, 2.1, 8), x, 31.0, -0.6);
+      til('kobber', kegle(3.38, 7.6, 24), x, 25.95, z0);
+      til('guld', new T.SphereGeometry(0.36, 12, 8), x, 29.85, z0);
+      til('guld', new T.ConeGeometry(0.12, 2.1, 8), x, 31.0, z0);
     }
     // Seks vægtere på murkronen
     for (const x of [-29, -20.5, -12.5, 12.5, 20.5, 29]) {
@@ -1253,86 +1419,103 @@
         new T.CylinderGeometry(0.04, 0.04, 4, 6).translate(0.62, 2, 0.2),
         new T.IcosahedronGeometry(0.2, 0).translate(0.62, 4.05, 0.2),
       ];
-      til('kalk', kasse(1.6, 1.3, 1), x, GH + 0.6, 0.2);
-      til('bronze', KL.saml(v), x, GH + 1.9, 0.2);
+      til('kalk', kasse(1.6, 1.3, 0.96), x, GH + 0.83, 0.08);
+      til('bronze', KL.saml(v), x, GH + 2.13, 0.08);
     }
     // Længdefløjene og tagene. Rådhuset er 105 meter dybt med to gårde.
     const DYB = 105;
     for (const s of [-1, 1]) {
-      const l = [];
+      const l = [],
+        sb = DYB - 1.5,
+        sz = -DYB / 2 - 0.05;
       for (let i = 0; i < 20; i++) {
-        const x = (i - 9.5) * 5;
+        const x = (i - 9.5) * 4.95;
         l.push([x - 0.9, 2.6, 1.2, 2.4], [x + 0.9, 2.6, 1.2, 2.4]);
         l.push([x - 0.9, 7.6, 1.2, 2.8], [x + 0.9, 7.6, 1.2, 2.8]);
         l.push([x, 13.4, 2.2, 3.8]);
       }
-      mur('mur', DYB, GH, l, s * FB * 0.5, 0, -DYB / 2, (s * Math.PI) / 2);
       const ry = (s * Math.PI) / 2;
+      mur('mur', sb, GH, l, s * FB * 0.5, 0, sz, ry);
       for (const [y, h, u] of [
         [6.4, 0.3, 0.2],
         [11.9, 0.4, 0.25],
         [GH - 0.35, 0.4, 0.7],
       ])
-        baand('kalk', DYB, y, h, u, s * FB * 0.5, -DYB / 2, ry);
-      baand('granit', DYB, 0, 1.6, 0.3, s * FB * 0.5, -DYB / 2, ry);
-      krone('mur', DYB, s * FB * 0.5, GH, -DYB / 2, ry, 2.8);
-      til('skifer', tag(15, DYB, 8.5), s * (FB / 2 - 7.8), GH + 0.2, -DYB / 2);
+        baand('kalk', sb - 0.1, y, h, u, s * FB * 0.5, sz, ry);
+      baand('granit', sb - 0.1, 0, 1.6, 0.3, s * FB * 0.5, sz, ry);
+      til('mur', kasse(sb - 0.1, 0.78, 0.5), s * FB * 0.5, GH + 0.05, sz, ry);
+      krone('mur', sb - 0.8, s * FB * 0.5, GH + 0.83, sz, ry, 2.8);
+      // Længdetagene ligger mellem tværtagene med lidt lavere kip, så tagflader aldrig z-fighter
+      til('skifer', tag(14.4, DYB - 15, 8.2), s * (FB / 2 - 7.8), GH + 0.2, -DYB / 2);
     }
-    for (const z of [-8, -49, -DYB + 7]) til('skifer', tag(FB - 1, 14.5, 9), 0, GH + 0.2, z);
-    til('mur', kasse(FB, GH, 0.6), 0, 0, -DYB);
+    for (const z of [-8, -49, -DYB + 7]) til('skifer', tag(FB - 1.2, 14.8, 9), 0, GH + 0.24, z);
+    til('mur', kasse(FB - 0.12, GH, 0.62), 0, 0, -DYB + 0.31);
     til('skifer', kasse(FB - 2, 0.4, DYB - 2), 0, GH - 3, -DYB / 2);
     // Glastaget over hallen er lyst indefra
-    til('rudeslukket', tag(36, 24, 4), 0, GH - 1, -28.5);
-    for (let i = 0; i < 26; i++) {
-      const x = -30 + r() * 60,
+    til('rudeslukket', tag(34, 24, 3.8), 0, GH - 1, -28.5);
+    for (let i = 0; i < 22; i++) {
+      const x = -28 + r() * 56,
         z = [-8, -49, -98][i % 3];
-      til('mur', kasse(1.2, 3.4 + r() * 2, 1), x, GH + 6.5, z + (r() - 0.5) * 4);
+      if (Math.abs(x + 31) < 8 || Math.abs(x - 30) < 7) continue;
+      til('mur', kasse(1.2, 4.4 + r() * 1.6, 1), x, GH + 5.6, z + (r() - 0.5) * 2.2);
     }
     // Duetårnet
     til('mur', kasse(8, 34, 8), 30, 0, -48);
-    krone('mur', 8, 30, 34, -44, 0, 1.6, 0.8);
-    til('kobber', new T.ConeGeometry(5.3, 11, 4).rotateY(Math.PI / 4), 30, 39.6, -48);
+    for (let k = 0; k < 4; k++) {
+      const ry = (k * Math.PI) / 2;
+      krone('mur', 7.4, 30 + Math.sin(ry) * 3.8, 34, -48 + Math.cos(ry) * 3.8, ry, 1.6, 0.8);
+    }
+    til('kobber', kegle(5.3, 11, 4).rotateY(Math.PI / 4), 30, 39.5, -48);
 
     // --- Rådhustårnet: 105,6 meter ------------------------------------------------
     const TX = -31,
       TZ = -48,
       TB = 11,
       UR = 57;
+    // Fire hjørnelisener (én samlet pille pr. hjørne i stedet for otte overlappende flader)
+    for (const sx of [-1, 1])
+      for (const sz of [-1, 1])
+        til(
+          'taarnmur',
+          kasse(1.68, 62, 1.68),
+          TX + sx * (TB / 2 - 0.64),
+          0,
+          TZ + sz * (TB / 2 - 0.64)
+        );
+    // Fire vandrette kalkstensbånd som samlede kasser om tårnet (nul z-fighting i hjørnerne)
+    for (const [y, h, u] of [
+      [24, 0.4, 0.28],
+      [50.2, 0.45, 0.44],
+      [62.6, 0.5, 0.58],
+      [70.4, 0.55, 0.92],
+    ])
+      til('taarnkalk', kasse(TB + u * 2, h, TB + u * 2), TX, y, TZ);
     for (let k = 0; k < 4; k++) {
       const ry = (k * Math.PI) / 2,
         X = TX + (Math.sin(ry) * TB) / 2,
         Z = TZ + (Math.cos(ry) * TB) / 2,
+        // Øst/vest-murene sidder stramt inden for nord/syd-murenes tykkelse (0,9 m), så hjørnerne ikke overlapper
+        wb = k % 2 === 0 ? TB : TB - 1.84,
         l = [];
       for (const y of [28, 36, 44])
         l.push([-1.7, y, 0.75, 2.5, 'slukket'], [1.7, y, 0.75, 2.5, 'slukket']);
       for (let i = -2; i <= 2; i++) l.push([i * 1.9, 64.6, 1.25, 4.6, 'aaben']);
-      mur('taarnmur', TB, 71, l, X, 0, Z, ry, 0.9);
-      // Lisener på hjørnerne og blændinger giver den lange mur liv
-      for (const s of [-1, 1]) {
-        const g = kasse(1.5, 62, 0.36);
-        g.translate((s * (TB - 1.4)) / 2, 0, 0.1);
-        til('taarnmur', g, X, 0, Z, ry);
-      }
-      for (const [y, h, u] of [
-        [24, 0.4, 0.25],
-        [50.2, 0.45, 0.42],
-        [62.6, 0.5, 0.55],
-        [70.4, 0.55, 0.9],
-      ])
-        baand('taarnkalk', TB + 0.6, y, h, u, X, Z, ry);
+      mur('taarnmur', wb, 71, l, X, 0, Z, ry, 0.9);
       // Rudeformet mur- og kalkfrise over tårnuret (som på det rigtige rådhustårn)
       for (let i = -4; i <= 4; i++) {
-        const d = new T.BoxGeometry(0.56, 0.56, 0.28).rotateZ(Math.PI / 4);
+        const d = kasse(0.54, 0.54, 0.26)
+          .translate(0, -0.27, 0)
+          .rotateZ(Math.PI / 4);
         d.translate(i * 0.95, 61.55, 0.14);
         til('taarnkalk', d, X, 0, Z, ry);
       }
-      tandsnit('taarnkalk', TB + 0.4, X, 62.0, Z, ry, 0.8);
-      tandsnit('taarnmur', TB + 0.8, X, 69.6, Z, ry, 0.8);
+      tandsnit('taarnkalk', TB - 0.4, X, 61.9, Z, ry, 0.8);
+      tandsnit('taarnmur', TB - 0.2, X, 69.65, Z, ry, 0.8);
       krone(
         'taarnmur',
-        TB + 1.2,
+        TB - 0.6,
         X + Math.sin(ry) * 0.55,
-        71,
+        70.95,
         Z + Math.cos(ry) * 0.55,
         ry,
         1.55,
@@ -1341,7 +1524,7 @@
       for (let i = -2; i <= 3; i++)
         til(
           'taarnkalk',
-          new T.CylinderGeometry(0.16, 0.16, 3.6, 8),
+          cyl(0.16, 0.16, 3.6, 8),
           X + Math.cos(ry) * (i - 0.5) * 1.9,
           66.4,
           Z - Math.sin(ry) * (i - 0.5) * 1.9
@@ -1351,18 +1534,18 @@
       const by0 = UR - 6.4;
       til(
         'granit',
-        kasse(6.6, 0.42, 1.35),
-        X + Math.sin(ry) * 0.65,
+        kasse(6.6, 0.42, 1.32),
+        X + Math.sin(ry) * 0.68,
         by0,
-        Z + Math.cos(ry) * 0.65,
+        Z + Math.cos(ry) * 0.68,
         ry
       );
       for (const cx of [-2.7, -0.9, 0.9, 2.7]) {
-        const kn = kasse(0.42, 0.85, 1.15);
-        kn.translate(cx, by0 - 0.85, 0.55);
+        const kn = kasse(0.42, 0.85, 1.12);
+        kn.translate(cx, by0 - 0.85, 0.58);
         til('granit', kn, X, 0, Z, ry);
-        const pj = kasse(0.38, 1.25, 0.36);
-        pj.translate(cx, by0 + 0.42, 1.1);
+        const pj = kasse(0.38, 1.2, 0.36);
+        pj.translate(cx, by0 + 0.42, 1.12);
         til('granit', pj, X, 0, Z, ry);
       }
       til(
@@ -1373,13 +1556,14 @@
         Z + Math.cos(ry) * 1.12,
         ry
       );
-      for (let i = -6; i <= 6; i++) {
-        const bal = kasse(0.14, 1.15, 0.18);
-        bal.translate(i * 0.48, by0 + 0.44, 1.12);
+      // Balustre placeres rent i mellemrummene mellem de fire piller
+      for (const bx of [-2.25, -1.8, -1.35, -0.45, 0, 0.45, 1.35, 1.8, 2.25]) {
+        const bal = kasse(0.14, 1.2, 0.18);
+        bal.translate(bx, by0 + 0.42, 1.12);
         til('granit', bal, X, 0, Z, ry);
       }
 
-      // Firkantet kobber- og guldramme omkring hver urskive (som Nyrops originale ramme)
+      // Firkantet kobber- og guldramme omkring hver urskive (lodrette sider passer stramt mellem top og bund)
       const UB = 7.25,
         UH = 7.55,
         UC = UR - 0.45,
@@ -1389,36 +1573,39 @@
         b0.translate(dx, dy, dz);
         til(mm, b0, X, UC, Z, ry);
       };
-      rammeSide(UB + 0.5, tR, 0.52, 0, UH / 2 - tR / 2, 0.26);
-      rammeSide(UB + 0.5, tR, 0.52, 0, -UH / 2 - tR / 2 + 0.2, 0.26);
-      rammeSide(tR, UH, 0.52, -UB / 2 - tR / 2 + 0.08, -UH / 2, 0.26);
-      rammeSide(tR, UH, 0.52, UB / 2 + tR / 2 - 0.08, -UH / 2, 0.26);
-      // Forgyldt indre kantliste og kobber-kam øverst på urrammen
-      rammeSide(UB - 0.04, 0.12, 0.34, 0, UH / 2 - 0.18, 0.34, 'guld');
-      rammeSide(UB - 0.04, 0.12, 0.34, 0, -UH / 2 + 0.06, 0.34, 'guld');
-      rammeSide(0.12, UH - 0.14, 0.34, -UB / 2 + 0.06, -UH / 2 + 0.07, 0.34, 'guld');
-      rammeSide(0.12, UH - 0.14, 0.34, UB / 2 - 0.06, -UH / 2 + 0.07, 0.34, 'guld');
+      // Ydre kobberramme (z: 0.02..0.50)
+      rammeSide(UB + 0.64, tR, 0.48, 0, UH / 2 - tR / 2, 0.26);
+      rammeSide(UB + 0.64, tR, 0.48, 0, -UH / 2 - tR / 2, 0.26);
+      rammeSide(tR, UH - tR, 0.48, -(UB + 0.64 - tR) / 2, -(UH - tR) / 2, 0.26);
+      rammeSide(tR, UH - tR, 0.48, (UB + 0.64 - tR) / 2, -(UH - tR) / 2, 0.26);
+      // Indre forgyldt kantliste (z: 0.24..0.44, foran urskiven ved z=0.22)
+      const giB = UB - 0.08,
+        giH = UH - tR;
+      rammeSide(giB, 0.12, 0.2, 0, giH / 2 - 0.12, 0.34, 'guld');
+      rammeSide(giB, 0.12, 0.2, 0, -giH / 2, 0.34, 'guld');
+      rammeSide(0.12, giH - 0.24, 0.2, -(giB - 0.12) / 2, -(giH - 0.24) / 2, 0.34, 'guld');
+      rammeSide(0.12, giH - 0.24, 0.2, (giB - 0.12) / 2, -(giH - 0.24) / 2, 0.34, 'guld');
       for (let i = -3; i <= 3; i++) {
-        const t = new T.ConeGeometry(0.18, 0.52, 6);
-        t.translate(i * 1.05, UH / 2 + 0.42, 0.32);
+        const t = kegle(0.18, 0.52, 6);
+        t.translate(i * 1.05, UH / 2 + 0.44, 0.3);
         til(i % 2 === 0 ? 'guld' : 'kobber', t, X, UC, Z, ry);
       }
       // Forgyldt 3D-ring omkring urskivens talbånd
       til(
         'guld',
-        new T.TorusGeometry(3.26, 0.08, 10, 64),
-        X + Math.sin(ry) * 0.32,
+        new T.TorusGeometry(3.22, 0.075, 10, 64),
+        X + Math.sin(ry) * 0.3,
         UC,
-        Z + Math.cos(ry) * 0.32,
+        Z + Math.cos(ry) * 0.3,
         ry
       );
 
-      // Hjørnetårne med kobberspir
+      // Hjørnetårne med korrekt murstens-, kalk- og kobberskala
       const hx = TX + ((k < 2 ? 1 : -1) * (TB + 0.6)) / 2,
         hz = TZ + ((k % 3 ? -1 : 1) * (TB + 0.6)) / 2;
-      til('taarnmur', new T.CylinderGeometry(1.05, 1.05, 5.4, 8), hx, 72.6, hz);
-      til('taarnkalk', new T.CylinderGeometry(1.2, 0.4, 1.4, 8), hx, 69.4, hz);
-      til('kobber', new T.ConeGeometry(1.25, 3.8, 8), hx, 77.2, hz);
+      til('taarnmur', cyl(1.05, 1.05, 5.4, 8), hx, 72.6, hz);
+      til('taarnkalk', cyl(1.2, 0.4, 1.4, 8), hx, 69.2, hz);
+      til('kobber', kegle(1.25, 3.8, 8), hx, 77.2, hz);
       til('guld', new T.SphereGeometry(0.18, 8, 6), hx, 79.2, hz);
     }
     til('skifer', kasse(TB - 0.4, 0.4, TB - 0.4), TX, 63.4, TZ);
@@ -1426,86 +1613,100 @@
     // Åbent klokkestokværk i patineret kobber, altaner, spir, forgyldt krone og vejrhane
     til('kobber', kasse(TB - 1.4, 0.8, TB - 1.4), TX, 71, TZ);
     // Centralt cirkulært klokkelofts-hejsedæksel (Monierlaag) i støbejern på gulvet
-    til('jern', new T.CylinderGeometry(1.45, 1.5, 0.08, 28), TX, 71.82, TZ);
-    til('messing', new T.TorusGeometry(1.45, 0.045, 8, 32).rotateX(Math.PI / 2), TX, 71.86, TZ);
+    til('jern', new T.CylinderGeometry(1.45, 1.5, 0.08, 28), TX, 71.84, TZ);
+    til('messing', new T.TorusGeometry(1.45, 0.045, 8, 32).rotateX(Math.PI / 2), TX, 71.88, TZ);
     for (const sx of [-1, 1])
       for (const sz of [-1, 1]) {
-        til('kobber', kasse(1.1, 8, 1.1), TX + sx * 4.1, 71.4, TZ + sz * 4.1);
-        til('kobber', kasse(0.32, 8, 0.32), TX + sx * 1.38, 71.4, TZ + sz * 4.2);
-        til('kobber', kasse(0.32, 8, 0.32), TX + sx * 4.2, 71.4, TZ + sz * 1.38);
+        til('kobber', kasse(1.1, 7.8, 1.1), TX + sx * 4.1, 71.8, TZ + sz * 4.1);
+        til('kobber', kasse(0.32, 7.8, 0.32), TX + sx * 1.38, 71.8, TZ + sz * 4.2);
+        til('kobber', kasse(0.32, 7.8, 0.32), TX + sx * 4.2, 71.8, TZ + sz * 1.38);
       }
     for (let k = 0; k < 4; k++) {
       const ry = (k * Math.PI) / 2;
-      for (const i of [-1, 0, 1]) {
-        const s = new T.Shape();
-        s.moveTo(-1.3, 0);
-        s.lineTo(1.3, 0);
-        s.lineTo(1.3, 1.7);
-        s.lineTo(-1.3, 1.7);
+      // Tre bueslag mellem pillerne (uden overlap ind i piller eller topgesims)
+      for (const [cx, br] of [
+        [-2.54, 2.0],
+        [0, 2.44],
+        [2.54, 2.0],
+      ]) {
+        const hw = br / 2,
+          rB = Math.min(hw - 0.06, 1.12),
+          s = new T.Shape();
+        s.moveTo(-hw, 0);
+        s.lineTo(hw, 0);
+        s.lineTo(hw, 1.6);
+        s.lineTo(-hw, 1.6);
         s.holes.push(
           (() => {
             const q = new T.Path();
-            q.moveTo(-1.15, 0);
-            q.lineTo(1.15, 0);
-            q.absarc(0, 0, 1.15, 0, Math.PI, false);
+            q.moveTo(-rB, 0);
+            q.lineTo(rB, 0);
+            q.absarc(0, 0, rB, 0, Math.PI, false);
             return q;
           })()
         );
-        const g = new T.ExtrudeGeometry(s, { depth: 0.3, bevelEnabled: false });
-        g.translate(i * 2.7, 0, 4.15);
+        const g = new T.ExtrudeGeometry(s, { depth: 0.24, bevelEnabled: false });
+        g.translate(cx, 0, 4.08);
         til('kobber', g, TX, 78, TZ, ry);
       }
-      // Smedejernsgelænder i klokkestokværkets åbne buer
-      const gl = kasse(7.4, 0.08, 0.08);
-      gl.translate(0, 72.92, 4.28);
-      til('jern', gl, TX, 0, TZ, ry);
-      const gl2 = kasse(7.4, 0.06, 0.06);
-      gl2.translate(0, 72.02, 4.28);
-      til('jern', gl2, TX, 0, TZ, ry);
-      for (let bx = -3.4; bx <= 3.41; bx += 0.34) {
-        const st = new T.CylinderGeometry(0.018, 0.018, 0.9, 6);
-        st.translate(bx, 72.47, 4.28);
-        til('jern', st, TX, 0, TZ, ry);
+      // Smedejernsgelænder i klokkestokværkets tre åbne fag (stopper ved pillerne)
+      for (const [x0, x1] of [
+        [-3.54, -1.54],
+        [-1.22, 1.22],
+        [1.54, 3.54],
+      ]) {
+        const mid = (x0 + x1) / 2,
+          len = x1 - x0;
+        const gl = kasse(len, 0.08, 0.08);
+        gl.translate(mid, 72.92, 4.28);
+        til('jern', gl, TX, 0, TZ, ry);
+        const gl2 = kasse(len, 0.06, 0.06);
+        gl2.translate(mid, 72.02, 4.28);
+        til('jern', gl2, TX, 0, TZ, ry);
+        const nSt = Math.max(2, Math.round(len / 0.34));
+        for (let i = 1; i < nSt; i++) {
+          const st = new T.CylinderGeometry(0.018, 0.018, 0.9, 6);
+          st.translate(x0 + (i / nSt) * len, 72.47, 4.28);
+          til('jern', st, TX, 0, TZ, ry);
+        }
       }
-      // Fremspringende afrundet kobber-udsigtsaltan med forgyldt våbenskjold på hver side
-      const alt = new T.CylinderGeometry(1.7, 1.45, 1.35, 14, 1, false, -Math.PI / 2, Math.PI);
-      alt.translate(0, 71.7, 4.55);
+      // Fremspringende afrundet kobber-udsigtsaltan i plan med klokkegulvet og forgyldt våbenskjold på hver side
+      const alt = cyl(1.7, 1.45, 1.35, 14, false, -Math.PI / 2, Math.PI);
+      alt.translate(0, 71.12, 4.55);
       til('kobber', alt, TX, 0, TZ, ry);
       const skjold = new T.CylinderGeometry(0.45, 0.35, 0.16, 12).rotateX(Math.PI / 2);
-      skjold.translate(0, 71.75, 6.22);
+      skjold.translate(0, 71.35, 6.22);
       til('guld', skjold, TX, 0, TZ, ry);
     }
     til('kobber', kasse(10.2, 0.72, 10.2), TX, 79.6, TZ);
     const spir = (y0, y1, a, b) =>
-      til(
-        'kobber',
-        new T.CylinderGeometry(b, a, y1 - y0, 4, 1).rotateY(Math.PI / 4),
-        TX,
-        (y0 + y1) / 2,
-        TZ
-      );
-    spir(80.3, 83.8, 7.2, 4.5);
-    spir(83.8, 97.6, 4.5, 0.92);
+      til('kobber', cyl(b, a, y1 - y0, 4).rotateY(Math.PI / 4), TX, (y0 + y1) / 2, TZ);
+    spir(80.32, 83.82, 7.2, 4.5);
+    spir(83.82, 97.6, 4.5, 0.92);
     for (let k = 0; k < 4; k++) {
       const ry = (k * Math.PI) / 2;
       // Kvist med forgyldt spids på spirets nedre svajede tag
       for (const dx of [-1.15, 1.15]) {
-        const kv = new T.ConeGeometry(0.55, 1.85, 4).rotateY(Math.PI / 4).translate(dx, 82.8, 4.15);
+        const kv = kegle(0.55, 1.85, 4)
+          .rotateY(Math.PI / 4)
+          .translate(dx, 82.8, 4.15);
         til('kobber', kv, TX, 0, TZ, ry);
         const sp = new T.SphereGeometry(0.11, 8, 6).translate(dx, 83.82, 4.15);
         til('guld', sp, TX, 0, TZ, ry);
       }
       // Øvre kvist på spiret
-      const g = new T.ConeGeometry(0.82, 2.7, 4).rotateY(Math.PI / 4).translate(0, 86.0, 2.85);
+      const g = kegle(0.82, 2.7, 4)
+        .rotateY(Math.PI / 4)
+        .translate(0, 86.0, 2.85);
       til('kobber', g, TX, 0, TZ, ry);
       const gs = new T.SphereGeometry(0.14, 8, 6).translate(0, 87.48, 2.85);
       til('guld', gs, TX, 0, TZ, ry);
       // Markerede kobberribber langs spirets fire gratkanter
-      const f = new T.CylinderGeometry(0.09, 0.11, 15.2, 6);
+      const f = cyl(0.09, 0.11, 15.2, 6);
       f.rotateX(-0.243).translate(0, 90.4, 1.9);
       til('kobber', f, TX, 0, TZ, ry + Math.PI / 4);
     }
-    til('kobber', new T.CylinderGeometry(1.12, 0.92, 0.52, 12), TX, 97.7, TZ);
+    til('kobber', cyl(1.12, 0.92, 0.52, 12), TX, 97.86, TZ);
     for (let i = 0; i < 8; i++) {
       const a = (i * Math.PI) / 4;
       til(
@@ -1601,13 +1802,13 @@
       const g = new T.Group(),
         ry = (k * Math.PI) / 2;
       g.position.set(
-        TX + Math.sin(ry) * (TB / 2 + 0.24),
+        TX + Math.sin(ry) * (TB / 2 + 0.22),
         UR - 0.45,
-        TZ + Math.cos(ry) * (TB / 2 + 0.24)
+        TZ + Math.cos(ry) * (TB / 2 + 0.22)
       );
       g.rotation.y = ry;
       const d = new T.Mesh(
-        new T.PlaneGeometry(7.05, 7.25),
+        new T.PlaneGeometry(7.05, 7.12),
         new T.MeshBasicMaterial({ map: skive, color: new T.Color(0.95, 0.9, 0.8) })
       );
       const a = new T.Group(),
@@ -1616,17 +1817,17 @@
       const ab = new T.Mesh(vt, viserbag),
         af = new T.Mesh(vt, visermat);
       ab.scale.set(1.22, 1.03, 0.6);
-      ab.position.z = -0.02;
+      ab.position.z = -0.025;
       a.add(ab, af);
       const bb = new T.Mesh(vm, viserbag),
         bf = new T.Mesh(vm, visermat);
       bb.scale.set(1.28, 1.02, 0.6);
-      bb.position.z = -0.02;
+      bb.position.z = -0.025;
       b.add(bb, bf);
       const c = new T.Mesh(midtsol, mat.guld);
-      a.position.z = 0.14;
-      b.position.z = 0.24;
-      c.position.z = 0.28;
+      a.position.z = 0.16;
+      b.position.z = 0.26;
+      c.position.z = 0.3;
       g.add(d, a, b, c);
       scene.add(g);
       visere.push([a, b]);
@@ -1855,27 +2056,27 @@
 
     // Kraftig tømmer-klokkestol i gammelt egetømmer med bjælker, stolper, skråstivere og jernbeslag
     for (const z of [-1.75, 0, 1.25]) {
-      til('trae', kasse(8.8, 0.36, 0.34), TX, BY - 0.16, TZ + z);
-      til('trae', kasse(8.8, 0.22, 0.26), TX, BY + 0.42, TZ + z);
-      // Jernbeslag ved bjælkeenderne
+      til('trae', kasse(8.8, 0.34, 0.34), TX, BY - 0.16, TZ + z);
+      til('trae', kasse(8.8, 0.22, 0.26), TX, BY + 0.48, TZ + z);
+      // Jernbeslag ved bjælkeenderne (slutter uden om bjælken)
       for (const sx of [-3.95, 3.95])
-        til('jern', kasse(0.42, 0.42, 0.38), TX + sx, BY - 0.19, TZ + z);
+        til('jern', kasse(0.42, 0.4, 0.4), TX + sx, BY - 0.19, TZ + z);
     }
     for (const x of [-3.85, -1.35, 1.35, 3.85])
-      til('trae', kasse(0.32, 0.38, 8.2), TX + x, BY + 0.16, TZ);
-    // Lodrette stolper i klokkestolen (stående i hjørnerne og langs siderne) med skråstivere
+      til('trae', kasse(0.32, 0.3, 8.2), TX + x, BY + 0.18, TZ);
+    // Lodrette stolper i klokkestolen (stående over jernfødder på bundremmen uden overlap i gulvplan)
     for (const sx of [-3.85, 3.85]) {
+      // Bundrem langs gulvet (1 cm over kobbergulvet ved 71,8)
+      til('trae', kasse(0.34, 0.24, 7.6), TX + sx, 71.81, TZ);
       for (const sz of [-3.4, 3.4]) {
-        til('trae', kasse(0.32, 4.3, 0.32), TX + sx, 71.8, TZ + sz);
-        til('jern', kasse(0.38, 0.22, 0.38), TX + sx, 71.8, TZ + sz);
+        til('jern', kasse(0.4, 0.28, 0.4), TX + sx, 71.805, TZ + sz);
+        til('trae', kasse(0.32, 3.6, 0.32), TX + sx, 72.085, TZ + sz);
       }
-      // Bundrem langs gulvet
-      til('trae', kasse(0.34, 0.26, 7.6), TX + sx, 71.8, TZ);
       // Skråstivere fra stolper op under hovedbjælkerne
       for (const sz of [-2.4, 2.4]) {
         const stv = kasse(0.22, 1.85, 0.22);
         stv.rotateX(sz > 0 ? 0.65 : -0.65);
-        til('trae', stv, TX + sx, 74.6, TZ + sz);
+        til('trae', stv, TX + sx, 74.55, TZ + sz);
       }
     }
 
@@ -1925,61 +2126,156 @@
     ];
     stile.forEach((s, i) => {
       mat['by' + i] = opsaet(
-        std({ ...s, emissive: '#fff', emissiveIntensity: 0.95, roughness: 0.8 }),
+        std({ ...s, emissive: '#fff', emissiveIntensity: 0.92, roughness: 0.8 }),
         {
-          styrke: 2.6,
+          styrke: 2.4,
           afstand: 9,
-          snavs: 0.5,
+          snavs: 0.44,
           ud: 3,
+          vaskFald: 1,
+          byVar: 1,
         }
       );
     });
-    mat.butik = new T.MeshBasicMaterial({
-      map: tekstur(
-        laerred(512, 128, (g, B, H) => {
-          const q = terning(77);
-          for (let i = 0; i < 8; i++) {
-            const h = [36, 40, 200, 30, 345, 45, 28, 180][i];
-            const v = g.createLinearGradient(0, 0, 0, H);
-            v.addColorStop(0, `hsl(${h} 60% 78%)`);
-            v.addColorStop(1, `hsl(${h} 45% 34%)`);
-            g.fillStyle = v;
-            g.fillRect(i * 64, 0, 64, H);
-            g.fillStyle = `hsl(${h} 40% 22%)`;
-            for (let j = 0; j < 5; j++)
-              g.fillRect(i * 64 + q() * 56, H - 20 - q() * 50, 4 + q() * 9, 80);
-            g.fillStyle = '#060606';
-            g.fillRect(i * 64, 0, 5, H);
-            g.fillRect(i * 64, 0, 64, 9);
-          }
-        })
-      ),
-    });
+    // Stueetage-butikker: 4 fag à 3 m (= 12 m x 4,4 m), så pillerne flugter med facaden ovenover
+    {
+      const B = 1024,
+        H = 384,
+        q = terning(77),
+        fag = B / 4;
+      const farve = laerred(B, H, g => {
+        g.fillStyle = '#3b3732';
+        g.fillRect(0, 0, B, H);
+        for (let i = 0; i < 4; i++) {
+          const x = i * fag;
+          // Mørk sokkel og granitpiller mellem butiksruderne
+          g.fillStyle = '#252220';
+          g.fillRect(x, 0, 26, H);
+          g.fillRect(x + fag - 26, 0, 26, H);
+          g.fillRect(x, 0, fag, 38);
+          g.fillRect(x, H - 34, fag, 34);
+          // Mørk træ- eller bronzeramme omkring udstillingsvinduet
+          g.fillStyle = '#121010';
+          g.fillRect(x + 26, 38, fag - 52, H - 72);
+          g.fillStyle = '#1b1a1c';
+          g.fillRect(x + 34, 46, fag - 68, H - 88);
+        }
+        korn(g, B, H, q, 18);
+      });
+      const lys = laerred(B, H, g => {
+        g.fillStyle = '#000';
+        g.fillRect(0, 0, B, H);
+        for (let i = 0; i < 4; i++) {
+          const x = i * fag,
+            taendt = i !== 2 || q() < 0.7;
+          if (!taendt) continue;
+          const h = [33, 38, 28, 42][i],
+            maet = [68, 56, 62, 52][i],
+            v = g.createLinearGradient(0, 46, 0, H - 42);
+          v.addColorStop(0, `hsl(${h} ${maet}% 66%)`);
+          v.addColorStop(0.55, `hsl(${h - 3} ${maet}% 38%)`);
+          v.addColorStop(1, `hsl(${h - 6} ${maet - 10}% 16%)`);
+          g.fillStyle = v;
+          g.fillRect(x + 36, 48, fag - 72, H - 92);
+          // Diskrete udstillings-silhuetter i vinduet
+          g.fillStyle = 'rgba(18, 12, 8, 0.45)';
+          for (let j = 0; j < 4; j++)
+            g.fillRect(x + 48 + q() * (fag - 110), H - 56 - q() * 110, 12 + q() * 24, 140);
+          // Sprosse og overvindue
+          g.fillStyle = '#000';
+          g.fillRect(x + 34, 110, fag - 68, 8);
+          g.fillRect(x + fag / 2 - 4, 46, 8, H - 88);
+        }
+      });
+      mat.butik = opsaet(
+        std({
+          map: tekstur(farve),
+          emissiveMap: tekstur(lys),
+          emissive: '#fff4e0',
+          emissiveIntensity: 1.05,
+          roughness: 0.36,
+          metalness: 0.18,
+          envMapIntensity: 0.55,
+        }),
+        { styrke: 1.1, afstand: 9, snavs: 0.22, vaskFald: 1 }
+      );
+    }
+    // Stueetage-kasse med samme 3-meters fagdeling som bykasse()
+    const butikkasse = (b, h, d) => {
+      const p = [],
+        n = [],
+        uv = [],
+        fag = w => Math.max(1, Math.round(w / 3)) / 4,
+        side = (a, B, C, D, N, u1) => {
+          p.push(...a, ...B, ...C, ...a, ...C, ...D);
+          for (let i = 0; i < 6; i++) n.push(...N);
+          uv.push(0, 0, u1, 0, u1, 1, 0, 0, u1, 1, 0, 1);
+        },
+        x = b / 2,
+        z = d / 2,
+        ub = fag(b),
+        ud = fag(d);
+      side([-x, 0, z], [x, 0, z], [x, h, z], [-x, h, z], [0, 0, 1], ub);
+      side([x, 0, -z], [-x, 0, -z], [-x, h, -z], [x, h, -z], [0, 0, -1], ub);
+      side([x, 0, z], [x, 0, -z], [x, h, -z], [x, h, z], [1, 0, 0], ud);
+      side([-x, 0, -z], [-x, 0, z], [-x, h, z], [-x, h, -z], [-1, 0, 0], ud);
+      return geo(p, n, uv);
+    };
     const hus = (x, z, b, d, h, stil, th = 5 + r() * 3, butik = false) => {
-      const y = butik ? 4.4 : 0;
+      const y = butik ? 4.52 : 0;
       if (butik) {
-        til('butik', kasse(b - 0.3, 4.4, d - 0.3, 24, 4.4), x, 0, z);
-        til('sort', kasse(b + 1.2, 0.3, d + 1.2), x, 4.3, z);
+        til('butik', butikkasse(b - 0.24, 4.28, d - 0.24), x, 0, z);
+        til('sort', kasse(b + 0.9, 0.26, d + 0.9), x, 4.26, z);
       }
-      til('by' + stil, kasse(b, h - y, d, 12, 17), x, y, z);
+      til('by' + stil, bykasse(b, h - y, d, Math.floor(r() * 4) * 0.25), x, y, z);
       til('kalk', kasse(b + 0.7, 0.5, d + 0.7), x, h, z);
-      til(r() < 0.3 ? 'kobber' : 'skifer', tag(b + 0.2, d + 0.2, th, 2.4, 0.7), x, h + 0.5, z);
+      til(r() < 0.3 ? 'kobber' : 'skifer', tag(b + 0.2, d + 0.2, th, 1, 0.7), x, h + 0.5, z);
       for (let i = 0; i < b / 11; i++)
         til(
           'mur',
-          kasse(1.1, 2 + r() * 1.6, 0.8),
+          kasse(1.1, 2.4 + r() * 1.6, 0.8),
           x + (r() - 0.5) * (b - 6),
-          h + th * 0.75,
+          h + th * 0.65,
           z + (r() - 0.5) * 3
         );
     };
-    // Øst for pladsen: hotel med tårn
+    // Øst for pladsen: hotel med slankt murstenstårn og kobberspir (Palace Hotel)
     hus(-78, 26, 26, 44, 25, 0, 6, true);
-    til('by5', kasse(9, 46, 9, 12, 17), -69, 0, 16);
-    krone('kalk', 9, -69, 46, 20.5, 0, 1.6, 0.7);
-    til('kobber', new T.CylinderGeometry(3.4, 5, 5, 8), -69, 49, 16);
-    til('kobber', new T.CylinderGeometry(0.1, 3.4, 12, 8), -69, 57.5, 16);
-    til('guld', new T.SphereGeometry(0.6, 12, 8), -69, 64, 16);
+    {
+      const px = -68.5,
+        pz = 16,
+        pb = 8.4;
+      til('mur', kasse(pb, 46, pb), px, 0, pz);
+      for (const y of [25.6, 36.5, 45.4]) til('kalk', kasse(pb + 0.7, 0.5, pb + 0.7), px, y, pz);
+      for (let k = 0; k < 4; k++) {
+        const ry = (k * Math.PI) / 2,
+          sx = Math.sin(ry),
+          cz = Math.cos(ry);
+        krone(
+          'kalk',
+          pb - 0.4,
+          px + sx * (pb / 2 - 0.1),
+          46,
+          pz + cz * (pb / 2 - 0.1),
+          ry,
+          1.6,
+          0.7
+        );
+        // Smalle tårnvinduer på alle fire sider (uden gentagne lejlighedsfacader)
+        for (const y of [28.5, 33.2, 39.2])
+          for (const dx of [-1.8, 0, 1.8]) {
+            const w = rudePlan(0.92, 2.4, r() * 1.6, r() * 1.6);
+            w.translate(dx, y, pb / 2 + 0.04);
+            til(r() < 0.55 ? 'rude' : 'rudeslukket', w, px, 0, pz, ry);
+            const ram = kasse(1.14, 0.16, 0.16);
+            ram.translate(dx, y - 1.28, pb / 2 + 0.04);
+            til('kalk', ram, px, 0, pz, ry);
+          }
+      }
+      til('kobber', cyl(3.1, 4.7, 5.2, 8), px, 48.6, pz);
+      til('kobber', kegle(3.1, 13.5, 8), px, 57.95, pz);
+      til('guld', new T.SphereGeometry(0.55, 12, 8), px, 64.9, pz);
+    }
     hus(-78, 66, 26, 32, 23, 1, 6, true);
     hus(-78, 101, 26, 34, 27, 3, 6, true);
     // Nord: avis- og kontorhuse med lysreklamer
@@ -1989,7 +2285,7 @@
     // Vest: på den anden side af boulevarden
     hus(98, 46, 34, 60, 26, 4, 2, true);
     hus(98, 112, 34, 52, 24, 2, 6, true);
-    // Resten af byen ud til horisonten: karréer med gårdrum, hvor hvert hus har sin egen farve og højde
+    // Resten af byen: københavnske karréer med gårdrum, hjørnetårne og varierede tage (nul z-fighting mellem huse)
     const R = kval.by,
       haven = (x, z) => x > 78 && x < 330 && z < 4 && z > -240,
       frit = (x0, x1, z0, z1) => x1 < -94 || x0 > 118 || z1 < -112 || z0 > 171;
@@ -1998,66 +2294,74 @@
       const c = Math.cos(ry),
         q = Math.sin(ry);
       for (let a = -l / 2; a < l / 2 - 6;) {
-        const b = Math.min(l / 2 - a, 13 + r() * 13),
+        const b = Math.min(l / 2 - a, 12 + r() * 14),
+          bUse = Math.max(4, b - 0.08),
           m = a + b / 2,
-          h = 15.5 + r() * 6.5,
-          th = 3.6 + r() * 2.6,
           X = x + m * c,
           Z = z - m * q,
-          d = 11.5;
-        til('by' + Math.floor(r() * 6), kasse(b, h, d, 12, 17), X, 0, Z, ry);
-        const t = KL.saml([
-          flade(
-            [
-              [-b / 2, 0, d / 2 + 0.4],
-              [b / 2, 0, d / 2 + 0.4],
-              [b / 2, th, 0],
-              [-b / 2, th, 0],
-            ],
-            2.4
-          ),
-          flade(
-            [
-              [b / 2, 0, -d / 2 - 0.4],
-              [-b / 2, 0, -d / 2 - 0.4],
-              [-b / 2, th, 0],
-              [b / 2, th, 0],
-            ],
-            2.4
-          ),
-          flade(
-            [
-              [b / 2, 0, d / 2],
-              [b / 2, 0, -d / 2],
-              [b / 2, th, 0],
-            ],
-            2.4
-          ),
-          flade(
-            [
-              [-b / 2, 0, -d / 2],
-              [-b / 2, 0, d / 2],
-              [-b / 2, th, 0],
-            ],
-            2.4
-          ),
-        ]);
-        til(r() < 0.07 ? 'kobber' : r() < 0.5 ? 'tegl' : 'skifer', t, X, h, Z, ry);
-        til('kalk', kasse(b, 0.45, d + 0.9), X, h - 0.4, Z, ry);
-        if (Math.hypot(X, Z) < 420) {
-          til('mur', kasse(1.3, 2.2, 0.8), X, h + th - 1, Z, ry);
-          // Kviste mod gaden
-          for (let i = 1; i < b / 5; i++)
-            til(
-              r() < 0.35 ? 'rude' : 'rudeslukket',
-              new T.PlaneGeometry(1.1, 1.3),
-              ...[-b / 2 + i * 5].flatMap(k => [
-                X + k * c + 4.6 * q,
-                h + 1.35,
-                Z - k * q + 4.6 * c,
-              ]),
-              ry
-            );
+          afst = Math.hypot(X, Z),
+          flad = afst > 210 && r() < 0.14,
+          h = flad ? 17.5 + r() * 10.5 : 13.8 + r() * 8.4,
+          th = 3.6 + r() * 2.8,
+          d = 11.4,
+          stil = flad ? (r() < 0.65 ? 4 : 2) : Math.floor(r() * 6);
+        til('by' + stil, bykasse(bUse, h, d, Math.floor(r() * 4) * 0.25), X, 0, Z, ry);
+        til('kalk', kasse(bUse + 0.04, 0.36, d + 0.64), X, h - 0.32, Z, ry);
+        if (flad) {
+          // Moderne mørk tagterrasse med lav brystning og teknikrum
+          til('skifer', kasse(bUse - 0.1, 0.55, d - 0.1), X, h + 0.04, Z, ry);
+          if (r() < 0.65)
+            til('sort', kasse(Math.min(bUse * 0.45, 7), 2.1, d * 0.45), X, h + 0.59, Z, ry);
+        } else {
+          const tagMat = r() < 0.09 ? 'kobber' : r() < 0.52 ? 'tegl' : 'skifer',
+            hb = bUse / 2,
+            hd = d / 2;
+          const t = KL.saml([
+            flade([
+              [-hb, 0, hd + 0.38],
+              [hb, 0, hd + 0.38],
+              [hb, th, 0],
+              [-hb, th, 0],
+            ]),
+            flade([
+              [hb, 0, -hd - 0.38],
+              [-hb, 0, -hd - 0.38],
+              [-hb, th, 0],
+              [hb, th, 0],
+            ]),
+            flade([
+              [hb, 0, hd],
+              [hb, 0, -hd],
+              [hb, th, 0],
+            ]),
+            flade([
+              [-hb, 0, -hd],
+              [-hb, 0, hd],
+              [-hb, th, 0],
+            ]),
+          ]);
+          til(tagMat, t, X, h + 0.04, Z, ry);
+          if (afst < 380) {
+            til('mur', kasse(1.2, 2.3, 0.8), X, h + th - 0.9, Z, ry);
+            // 3D-kvistkasser der stikker rent ud fra tagfladen uden diagonal z-fighting
+            if (afst < 310) {
+              const kz = hd * 0.66;
+              for (let i = 1; i < bUse / 5.5; i++) {
+                const kx = -hb + i * 5.2,
+                  wx = X + kx * c + kz * q,
+                  wz = Z - kx * q + kz * c;
+                til(tagMat, kasse(1.24, 1.35, 1.35), wx, h + 0.38, wz, ry);
+                til(
+                  r() < 0.35 ? 'rude' : 'rudeslukket',
+                  rudePlan(0.84, 0.92, r() * 1.6, r() * 1.6),
+                  wx + 0.69 * q,
+                  h + 1.02,
+                  wz + 0.69 * c,
+                  ry
+                );
+              }
+            }
+          }
         }
         a += b;
       }
@@ -2076,10 +2380,25 @@
         if (ok(x - b / 2, x + b / 2, z + d / 2 - 12, z + d / 2)) raekke(x, z + d / 2 - 6, b, 0);
         if (ok(x - b / 2, x + b / 2, z - d / 2, z - d / 2 + 12))
           raekke(x, z - d / 2 + 6, b, Math.PI);
-        if (ok(x + b / 2 - 12, x + b / 2, z - d / 2 + 12, z + d / 2 - 12))
-          raekke(x + b / 2 - 6, z, d - 24, Math.PI / 2);
-        if (ok(x - b / 2, x - b / 2 + 12, z - d / 2 + 12, z + d / 2 - 12))
-          raekke(x - b / 2 + 6, z, d - 24, -Math.PI / 2);
+        // Øst/vest-rækker afkortes til d - 26, så tagudhæng og gesimser aldrig støder sammen i karréhjørnerne
+        if (ok(x + b / 2 - 12, x + b / 2, z - d / 2 + 13, z + d / 2 - 13))
+          raekke(x + b / 2 - 6, z, d - 26, Math.PI / 2);
+        if (ok(x - b / 2, x - b / 2 + 12, z - d / 2 + 13, z + d / 2 - 13))
+          raekke(x - b / 2 + 6, z, d - 26, -Math.PI / 2);
+        // Klassiske københavnske hjørnetårne/kobberspir på udvalgte karréhjørner
+        if (Math.hypot(x, z) > 170 && r() < 0.36) {
+          const sx = r() < 0.5 ? -1 : 1,
+            sz = r() < 0.5 ? -1 : 1,
+            hx = x + sx * (b / 2 - 5.4),
+            hz = z + sz * (d / 2 - 5.4);
+          if (ok(hx - 5, hx + 5, hz - 5, hz + 5)) {
+            const hh = 22.5 + r() * 4.5,
+              ch = 6.5 + r() * 3.5;
+            til('by' + Math.floor(r() * 6), bykasse(8.8, hh, 8.8, r()), hx, 0, hz);
+            til('kalk', kasse(9.3, 0.45, 9.3), hx, hh, hz);
+            til('kobber', kegle(5.2, ch, 8), hx, hh + 0.45 + ch / 2, hz);
+          }
+        }
       }
     // Træer i forlystelseshaven og langs boulevarden
     mat.trae2 = opsaet(std({ color: '#26281a', roughness: 1 }), { snavs: 0.9 });
@@ -2100,23 +2419,228 @@
           z + (r() - 0.5) * h * 0.3
         );
       }
-      til('trae', new T.CylinderGeometry(0.12, 0.22, h * 0.6, 5), x, h * 0.3, z);
+      til('trae', cyl(0.12, 0.22, h * 0.6, 5), x, h * 0.3, z);
     };
     for (let i = 0; i < 260; i++) traeet(88 + r() * 235, -4 - r() * 225, 8 + r() * 8);
 
-    // Kirkespir og tårne i skylinen
-    for (const [x, z, h] of [
-      [-420, -60, 78],
-      [-560, 260, 88],
-      [-300, 330, 62],
-      [260, 430, 70],
-      [-240, -420, 84],
-      [520, 60, 66],
-      [-160, 560, 60],
-    ]) {
-      til('by0', kasse(10, h * 0.5, 10, 12, 17), x, 0, z);
-      til('kobber', new T.CylinderGeometry(3.5, 5.6, 5, 8), x, h * 0.5 + 2.5, z);
-      til('kobber', new T.ConeGeometry(3.5, h * 0.45, 8), x, h * 0.725 + 5, z);
+    // Historiske kirkespir, kupler og markante tårne i Københavns skyline (rigtig mursten/kalk/kobber i stedet for boligfacader)
+    const kirke = (x, z, h, art = 'spir') => {
+      if (art === 'kuppel') {
+        // Klassicistisk kobberkuppel (inspireret af Marmorkirken / Vor Frue)
+        const baseH = h * 0.48;
+        til('kalk', cyl(13.5, 14.5, baseH, 16), x, baseH / 2, z);
+        til('kalk', cyl(15.2, 15.2, 1.1, 16), x, baseH + 0.55, z);
+        til('kobber', cyl(9.5, 13.4, h * 0.14, 16), x, baseH + 1.1 + h * 0.07, z);
+        til('kobber', cyl(3.2, 9.5, h * 0.16, 16), x, baseH + 1.1 + h * 0.22, z);
+        til('kobber', cyl(2.6, 2.8, h * 0.11, 12), x, baseH + 1.1 + h * 0.355, z);
+        til('kobber', kegle(2.8, h * 0.11, 12), x, baseH + 1.1 + h * 0.465, z);
+        til('guld', new T.SphereGeometry(0.65, 10, 8), x, baseH + 1.1 + h * 0.525, z);
+        return;
+      }
+      if (art === 'hoejhus') {
+        // Markant mørkt højhus / hotel i yderkanten (fx SAS Royal / Axel Towers-silhuet)
+        til('by4', bykasse(18, h, 14, 0.25), x, 0, z);
+        til('sort', kasse(18.6, 0.8, 14.6), x, h, z);
+        return;
+      }
+      // Klassisk københavnsk kirke- eller slotstårn i mursten/sandsten med kobberlanterne og nålespir
+      const skaft = h * 0.44,
+        tb = 10.2;
+      til(art === 'sandsten' ? 'kalk' : 'mur', kasse(tb, skaft, tb), x, 0, z);
+      til('kalk', kasse(tb + 0.9, 0.9, tb + 0.9), x, skaft, z);
+      // Lanterne og overgang i patineret kobber
+      til('kobber', cyl(4.0, 5.6, 4.8, 8), x, skaft + 3.3, z);
+      til('kobber', cyl(3.4, 3.6, 7.5, 8), x, skaft + 9.45, z);
+      til('kobber', kegle(3.5, h * 0.42, 8), x, skaft + 13.2 + h * 0.21, z);
+      til('guld', new T.SphereGeometry(0.55, 10, 8), x, skaft + 13.2 + h * 0.425, z);
+    };
+    for (const [x, z, h, art] of [
+      [-420, -60, 82, 'spir'],
+      [-580, 250, 92, 'spir'],
+      [-310, 340, 68, 'kuppel'],
+      [250, 440, 74, 'spir'],
+      [-240, -430, 88, 'sandsten'],
+      [510, 70, 68, 'spir'],
+      [-160, 580, 66, 'spir'],
+      [-740, -210, 94, 'spir'],
+      [340, -180, 48, 'hoejhus'],
+      [480, -340, 56, 'hoejhus'],
+      [-690, 540, 76, 'kuppel'],
+    ])
+      kirke(x, z, h, art);
+
+    // Ydre byhorisont: tæt overgang fra R ud til 1520 m i ét samlet draw-call med sadeltage, blødt vindueslys og sømløs horisontdis
+    {
+      const q = terning(2026),
+        pos = [],
+        nor = [],
+        col = [],
+        meta = [],
+        nYdre = kval.by >= 850 ? 1150 : kval.by >= 600 ? 960 : 680,
+        rInd = R * 0.82,
+        rUd = 1520;
+      const farvePal = [
+        [0.14, 0.11, 0.1],
+        [0.17, 0.15, 0.13],
+        [0.13, 0.13, 0.15],
+        [0.18, 0.12, 0.1],
+        [0.11, 0.12, 0.14],
+        [0.16, 0.14, 0.12],
+      ];
+      const tagPal = [
+        [0.14, 0.08, 0.07],
+        [0.09, 0.1, 0.13],
+        [0.09, 0.13, 0.11],
+      ];
+      const skubTri = (a, B, C, N, cc, m3) => {
+        pos.push(...a, ...B, ...C);
+        for (let i = 0; i < 3; i++) {
+          nor.push(...N);
+          col.push(...cc);
+          meta.push(...m3);
+        }
+      };
+      const skubSide = (a, B, C, D, N, cc, m3) => {
+        skubTri(a, B, C, N, cc, m3);
+        skubTri(a, C, D, N, cc, m3);
+      };
+      for (let i = 0; i < nYdre; i++) {
+        // Tættest lige uden for karré-grænsen R (ingen "voldgrav"), derefter blød udtynding mod horisonten
+        const u = Math.pow(q(), 1.38),
+          rad = rInd + u * (rUd - rInd),
+          vink = q() * 6.2831853,
+          cx = Math.cos(vink) * rad,
+          cz = Math.sin(vink) * rad,
+          // Organiske kvarterretninger efter kompasvinkel (bryder gitteret i det fjerne)
+          ry = Math.floor(vink * 2.5) * 0.37 + (q() < 0.5 ? 0 : Math.PI / 2) + (q() - 0.5) * 0.08,
+          taarn = q() < 0.045,
+          bw = taarn ? 11 + q() * 11 : 18 + q() * 34,
+          bd = taarn ? 11 + q() * 11 : 11 + q() * 18,
+          bh = taarn ? 24 + q() * 15 : 12.5 + q() * 10.5,
+          c0 = farvePal[Math.floor(q() * farvePal.length)],
+          ton = 0.78 + q() * 0.44,
+          cc = [c0[0] * ton, c0[1] * ton, c0[2] * ton],
+          tc = tagPal[Math.floor(q() * tagPal.length)],
+          m3 = [bh, q(), taarn ? 1 : 0],
+          co = Math.cos(ry),
+          si = Math.sin(ry),
+          pt = (lx, ly, lz) => [cx + lx * co + lz * si, ly, cz - lx * si + lz * co],
+          nr = (nx, ny, nz) => [nx * co + nz * si, ny, -nx * si + nz * co],
+          hx = bw / 2,
+          hz = bd / 2;
+        skubSide(
+          pt(-hx, 0, hz),
+          pt(hx, 0, hz),
+          pt(hx, bh, hz),
+          pt(-hx, bh, hz),
+          nr(0, 0, 1),
+          cc,
+          m3
+        );
+        skubSide(
+          pt(hx, 0, -hz),
+          pt(-hx, 0, -hz),
+          pt(-hx, bh, -hz),
+          pt(hx, bh, -hz),
+          nr(0, 0, -1),
+          cc,
+          m3
+        );
+        skubSide(
+          pt(hx, 0, hz),
+          pt(hx, 0, -hz),
+          pt(hx, bh, -hz),
+          pt(hx, bh, hz),
+          nr(1, 0, 0),
+          cc,
+          m3
+        );
+        skubSide(
+          pt(-hx, 0, -hz),
+          pt(-hx, 0, hz),
+          pt(-hx, bh, hz),
+          pt(-hx, bh, -hz),
+          nr(-1, 0, 0),
+          cc,
+          m3
+        );
+        if (!taarn && q() < 0.7) {
+          // Klassisk københavnsk sadeltag på de ydre karréer
+          const rh = bh + 3.4 + q() * 2.4;
+          skubSide(
+            pt(-hx, bh, hz),
+            pt(hx, bh, hz),
+            pt(hx, rh, 0),
+            pt(-hx, rh, 0),
+            nr(0, 0.78, 0.62),
+            tc,
+            m3
+          );
+          skubSide(
+            pt(hx, bh, -hz),
+            pt(-hx, bh, -hz),
+            pt(-hx, rh, 0),
+            pt(hx, rh, 0),
+            nr(0, 0.78, -0.62),
+            tc,
+            m3
+          );
+          skubTri(pt(hx, bh, hz), pt(hx, bh, -hz), pt(hx, rh, 0), nr(1, 0, 0), tc, m3);
+          skubTri(pt(-hx, bh, -hz), pt(-hx, bh, hz), pt(-hx, rh, 0), nr(-1, 0, 0), tc, m3);
+        } else {
+          skubSide(
+            pt(-hx, bh, hz),
+            pt(hx, bh, hz),
+            pt(hx, bh, -hz),
+            pt(-hx, bh, -hz),
+            [0, 1, 0],
+            [cc[0] * 0.65, cc[1] * 0.65, cc[2] * 0.7],
+            m3
+          );
+        }
+      }
+      const fg = new T.BufferGeometry();
+      fg.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
+      fg.setAttribute('normal', new T.Float32BufferAttribute(nor, 3));
+      fg.setAttribute('aCol', new T.Float32BufferAttribute(col, 3));
+      fg.setAttribute('aMeta', new T.Float32BufferAttribute(meta, 3));
+      const fm = new T.ShaderMaterial({
+        uniforms: { ...BLITZ },
+        vertexShader: `
+          attribute vec3 aCol, aMeta;
+          varying vec3 vVerd, vN, vCol, vMeta;
+          void main(){
+            vVerd=(modelMatrix*vec4(position,1.)).xyz;
+            vN=normalize(mat3(modelMatrix)*normal);
+            vCol=aCol; vMeta=aMeta;
+            gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+          }`,
+        fragmentShader: `
+          varying vec3 vVerd, vN, vCol, vMeta;
+          ${STOEJ}${BLITZGLSL}${HORISONTGLSL}
+          void main(){
+            vec3 n=normalize(vN);
+            float dist=length(cameraPosition-vVerd);
+            // Blødt nattelys + varmt gadeskær ved foden + fyrværkeri
+            vec3 base=vCol*(vec3(.13,.15,.22)*(.55+.45*max(n.y,0.))+vec3(.38,.21,.10)*exp(-vVerd.y*.085)*.65+blitz(vVerd,n)*.7);
+            // Bløde varme vinduer på lodrette vægge, dæmpet blidt i disen så fjerne facader ikke prikker
+            if(abs(n.y)<.35 && vVerd.y>2.2 && vVerd.y<vMeta.x-1.2){
+              float s=abs(n.x)>abs(n.z)?vVerd.z:vVerd.x;
+              vec2 g=vec2(s/3.2, vVerd.y/3.4);
+              vec2 cell=floor(g), f=fract(g);
+              float h1=kh(vec3(cell, vMeta.y*37.));
+              float h2=kh(vec3(cell+19.3, vMeta.y*13.));
+              float mask=step(.24,f.x)*step(f.x,.76)*step(.22,f.y)*step(f.y,.74);
+              float taet=vMeta.z>.5?.26:.24;
+              float taendt=step(1.-taet,h1)*mask;
+              float aa=1.-smoothstep(480.,1180.,dist);
+              vec3 vLys=mix(vec3(1.,.58,.24),vec3(1.,.78,.46),h2)*(.42+h2*.45);
+              base+=vLys*taendt*aa*.62;
+            }
+            gl_FragColor=vec4(dis(base,vVerd),1.);
+          }`,
+      });
+      scene.add(new T.Mesh(fg, fm));
     }
 
     // Lysreklamer. Alle navne er opdigtede.
@@ -2197,37 +2721,31 @@
       til('sort', new T.CylinderGeometry(0.5, 0.14, 0.18, 12), p.x, 8.75, p.z);
       til('lampe', new T.SphereGeometry(0.32, 12, 8), p.x, 8.35, p.z);
     }
-    // Søjlen med lurblæserne
+    // Søjlen med lurblæserne (korrekt sten-skala i meter på skaft og kapitæl)
     til('granit', kasse(3.8, 0.55, 3.8), -46, 0, 84);
     til('granit', kasse(3.2, 1.1, 3.2), -46, 0.55, 84);
-    til('kalk', new T.CylinderGeometry(0.84, 1.06, 15, 20), -46, 9.1, 84);
-    til('kalk', new T.CylinderGeometry(1.45, 0.92, 0.75, 20), -46, 16.4, 84);
-    til('kalk', kasse(2.8, 0.55, 2.8), -46, 16.75, 84);
+    til('kalk', cyl(0.84, 1.06, 15, 20), -46, 9.15, 84);
+    til('kalk', cyl(1.45, 0.92, 0.75, 20), -46, 16.45, 84);
+    til('kalk', kasse(2.8, 0.55, 2.8), -46, 16.82, 84);
     for (const s of [-1, 1]) {
-      til('bronze', new T.CylinderGeometry(0.28, 0.42, 2.4, 10), -46 + s * 0.62, 18.5, 84);
-      til('bronze', new T.SphereGeometry(0.25, 10, 8), -46 + s * 0.62, 19.95, 84);
+      til('bronze', new T.CylinderGeometry(0.28, 0.42, 2.4, 10), -46 + s * 0.62, 18.55, 84);
+      til('bronze', new T.SphereGeometry(0.25, 10, 8), -46 + s * 0.62, 20.0, 84);
       // Svingende bronselurer i opadgående bue med skiveklangstykke
       const lur = new T.TorusGeometry(1.18, 0.065, 8, 22, 3.5).rotateZ(s > 0 ? 0.5 : -0.5);
-      til('bronze', lur, -46 + s * 0.78, 20.55, 84.25);
+      til('bronze', lur, -46 + s * 0.78, 20.6, 84.25);
       til(
         'guld',
         new T.CylinderGeometry(0.22, 0.08, 0.14, 12).rotateX(Math.PI / 2),
         -46 + s * 1.45,
-        21.65,
+        21.7,
         84.4
       );
     }
     // Dragespringvandet (Thorvald Bindesbøll og Joakim Skovgaard)
-    til('granit', new T.CylinderGeometry(6.2, 6.55, 0.82, 40, 1, true), -18, 0.41, 52);
-    til('granit', new T.RingGeometry(5.35, 6.3, 40).rotateX(-Math.PI / 2), -18, 0.83, 52);
-    til(
-      'granit',
-      new T.CylinderGeometry(5.4, 5.4, 0.82, 40, 1, true).scale(-1, 1, 1),
-      -18,
-      0.41,
-      52
-    );
-    til('rudeslukket', new T.CircleGeometry(5.5, 40).rotateX(-Math.PI / 2), -18, 0.58, 52);
+    til('granit', cyl(6.2, 6.55, 0.82, 40, true), -18, 0.41, 52);
+    til('granit', ringUv(5.35, 6.3, 40).rotateX(-Math.PI / 2), -18, 0.825, 52);
+    til('granit', cyl(5.4, 5.4, 0.82, 40, true).scale(-1, 1, 1), -18, 0.41, 52);
+    til('rudeslukket', new T.CircleGeometry(5.38, 40).rotateX(-Math.PI / 2), -18, 0.58, 52);
     til('bronze', new T.CylinderGeometry(0.55, 0.98, 2.8, 16), -18, 1.45, 52);
     til('bronze', new T.CylinderGeometry(2.75, 0.75, 0.85, 28), -18, 3.15, 52);
     til('bronze', new T.TorusGeometry(2.72, 0.12, 8, 32).rotateX(Math.PI / 2), -18, 3.55, 52);
@@ -2302,7 +2820,7 @@
         }
       );
       til('gran', geo(p, n, uv), JX, 0, JZ);
-      til('trae', new T.CylinderGeometry(0.1, 0.45, JH, 10), JX, JH / 2, JZ);
+      til('trae', cyl(0.1, 0.45, JH, 10), JX, JH / 2, JZ);
       const lg = new T.BufferGeometry();
       lg.setAttribute('position', new T.Float32BufferAttribute(lys, 3));
       const lm = new T.ShaderMaterial({
@@ -2332,7 +2850,7 @@
         JH + 1,
         JZ
       );
-      til('granit', new T.CylinderGeometry(3.4, 3.6, 0.7, 24), JX, 0.35, JZ);
+      til('granit', cyl(3.4, 3.6, 0.7, 24), JX, 0.35, JZ);
     }
 
     // Bløde atmosfæriske lysglorier om gadelygter, portallamper, julestjerne og klokkestokværkets projektører
@@ -2372,7 +2890,7 @@
       scene.add(new T.Points(gg, gm));
     }
 
-    // Lys i det fjerne: gader, haven med forlystelser og biler på boulevarden
+    // Lys i det fjerne: gader, ydre byglimt mod horisonten, haven med forlystelser og boulevarden
     {
       const p = [],
         f = [],
@@ -2388,16 +2906,23 @@
         for (let z = -R; z <= R; z += 25) {
           const x = 53 + i * 84,
             zz = Math.floor(z / 25) * 25 + 12.5;
-          if (fri(x, zz)) til2(x, 7.5, zz, varm, 2.4);
+          if (fri(x, zz)) til2(x, 7.5, zz, varm, 2.2);
         }
       for (let i = -10; i <= 10; i++)
         for (let x = -R; x <= R; x += 25) {
           const z = 80 + i * 100,
             xx = Math.floor(x / 25) * 25 + 12.5;
-          if (fri(xx, z)) til2(xx, 7.5, z, varm, 2.4);
+          if (fri(xx, z)) til2(xx, 7.5, z, varm, 2.2);
         }
+      // Organiske fjerne bylys ud mod horisonten (fra R ud til 1380 m), så byen glider naturligt ud i disen
+      for (let i = 0; i < 1100; i++) {
+        const rad = R * 0.85 + Math.pow(q(), 0.78) * (1380 - R * 0.85),
+          vink = q() * 6.2831853,
+          lysf = q() < 0.14 ? [1, 0.85, 0.62] : q() < 0.22 ? [0.95, 0.35, 0.22] : varm;
+        til2(Math.cos(vink) * rad, 5 + q() * 14, Math.sin(vink) * rad, lysf, 1.3 + q() * 1.2);
+      }
       for (let z = -100; z < 330; z += 26)
-        for (const x of [52.5, 79.5, -61]) til2(x, 9, z, varm, 2.6);
+        for (const x of [52.5, 79.5, -61]) til2(x, 9, z, varm, 2.5);
       const farver = [
         [1, 0.3, 0.25],
         [1, 0.75, 0.3],
@@ -2422,8 +2947,10 @@
         blending: T.AdditiveBlending,
         uniforms: { uPx: { value: 800 } },
         vertexShader: `attribute vec3 farve; uniform float uPx; varying vec3 vF; void main(){ vec4 q=modelViewMatrix*vec4(position,1.);
-          float s=uPx*.55/-q.z; vF=farve*min(1.,s*.5)*exp(q.z*.0016); gl_Position=projectionMatrix*q; gl_PointSize=clamp(s,2.,22.); }`,
-        fragmentShader: `varying vec3 vF; void main(){ float d=length(gl_PointCoord-.5)*2.; gl_FragColor=vec4(vF*exp(-d*d*4.5)*2.2,1.); }`,
+          float d=max(-q.z,1.); float s=uPx*.55/d;
+          float fald=exp(-d*.0012)*(1.-smoothstep(550.,1400.,d));
+          vF=farve*min(1.,s*.5)*fald; gl_Position=projectionMatrix*q; gl_PointSize=clamp(s,1.8,22.); }`,
+        fragmentShader: `varying vec3 vF; void main(){ float d=length(gl_PointCoord-.5)*2.; gl_FragColor=vec4(vF*exp(-d*d*4.5)*2.1,1.); }`,
       });
       KL.punktstr.push(m.uniforms.uPx);
       scene.add(new T.Points(g, m));
@@ -2438,9 +2965,10 @@
     }
     scene.add(statisk);
 
-    // Jorden: våde fliser med spejling
-    const bel = belaegning();
-    for (const t of Object.values(bel)) t.repeat.set((R * 2) / 9.6, (R * 2) / 9.6);
+    // Jorden: våde fliser med spejling, strækker sig langt ud til horisonten (4400 x 4400 m) så kanten aldrig ses
+    const JG = 4400,
+      bel = belaegning();
+    for (const t of Object.values(bel)) t.repeat.set(JG / 9.6, JG / 9.6);
     const jordmat = std({ ...bel, roughness: 0.5, normalScale: new T.Vector2(0.85, 0.85) }),
       spejl = {
         uSpejl: { value: null },
@@ -2476,23 +3004,25 @@
           float fl=smoothstep(-52.,-48.,jp.x)*(1.-smoothstep(50.,53.,jp.x))*smoothstep(-5.,-2.,jp.y)*(1.-smoothstep(133.,137.,jp.y));
           float have=smoothstep(80.,84.,jp.x)*(1.-smoothstep(326.,332.,jp.x))*smoothstep(-242.,-238.,jp.y)*(1.-smoothstep(0.,4.,jp.y));
           diffuseColor.rgb=mix(mix(vec3(.032,.033,.038)*(.7+.6*gr),vec3(.032,.034,.024),have),diffuseColor.rgb,fl);
-          float bl=step(51.,jp.x)*step(jp.x,81.); float str=max(step(abs(jp.x-58.5),.09),step(abs(jp.x-72.5),.09))*step(.45,fract(jp.y/9.))+step(abs(jp.x-65.5),.12);
+          float bl=step(51.,jp.x)*step(jp.x,81.)*smoothstep(640.,420.,abs(jp.y)); float str=max(step(abs(jp.x-58.5),.09),step(abs(jp.x-72.5),.09))*step(.45,fract(jp.y/9.))+step(abs(jp.x-65.5),.12);
           diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42),bl*min(str,1.)*(.5+.5*gr));
           vec3 vn=inverseTransformDirection(normal,viewMatrix);`
         )
         .replace(
           'totalEmissiveRadiance+=diffuseColor.rgb*till;',
           `vec2 g1=vec2(mod(jp.x-11.+42.,84.)-42.,jp.y); float gade=1.-fl;
+          float indre=1.-smoothstep(${(R * 0.72).toFixed(1)},${(R * 1.08).toFixed(1)},length(jp));
           vec2 q1=vec2(abs(g1.x)-42.,mod(jp.y,25.)-12.5), q2=vec2(mod(jp.x,25.)-12.5,abs(mod(jp.y-30.+50.,100.)-50.)-50.);
           float pl=1./(1.+dot(q1,q1)*.028)+1./(1.+dot(q2,q2)*.028);
-          till+=vec3(1.,.58,.27)*pl*pl*gade*(1.-have*.85)*11.;
+          float ydreLys=(.25+.75*ks(vec3(jp*.014,1.7)))*(1.-indre)*(1.-smoothstep(950.,1550.,length(jp)));
+          till+=vec3(1.,.58,.27)*(pl*pl*indre*11.+ydreLys*1.35)*gade*(1.-have*.85);
           totalEmissiveRadiance+=diffuseColor.rgb*till;`
         );
     };
     jordmat.customProgramCacheKey = () => 'kljord';
-    const jord = new T.Mesh(new T.PlaneGeometry(R * 2, R * 2).rotateX(-Math.PI / 2), jordmat);
+    const jord = new T.Mesh(new T.PlaneGeometry(JG, JG).rotateX(-Math.PI / 2), jordmat);
     scene.add(jord);
-    // Himlen: nordisk midnatsblå zenit, varmt københavnsk byskær ved horisonten, skyer og stjerner
+    // Himlen: nordisk midnatsblå zenit, varmt københavnsk byskær ved horisonten (identisk med horisont()-disen), skyer og stjerner
     const himmel = new T.Mesh(
       new T.SphereGeometry(3000, 48, 24),
       new T.ShaderMaterial({
@@ -2500,23 +3030,22 @@
         depthWrite: false,
         uniforms: { ...BLITZ },
         vertexShader: `varying vec3 vR; void main(){ vR=position; vec4 p=projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position,1.); gl_Position=p.xyww; }`,
-        fragmentShader: `varying vec3 vR; uniform float uTid; uniform vec3 uGloed; uniform vec4 uBlitzP[5]; uniform vec3 uBlitzF[5]; ${STOEJ}
+        fragmentShader: `varying vec3 vR; uniform float uTid; uniform vec3 uGloed; uniform vec4 uBlitzP[5]; uniform vec3 uBlitzF[5]; ${STOEJ}${HORISONTGLSL}
           float fb(vec3 p){ float a=.5,s=0.; for(int i=0;i<5;i++){ s+=a*ks(p); p=p*2.03+7.1; a*=.5; } return s; }
           void main(){ vec3 d=normalize(vR); float h=max(d.y,0.);
-            vec3 c=mix(vec3(.028,.022,.024),vec3(.0035,.0075,.0185),smoothstep(0.,.52,h));
-            c+=vec3(.082,.042,.018)*exp(-h*7.2);
-            vec2 u=d.xz/(h+.13); float s=smoothstep(.44,.82,fb(vec3(u*1.12+uTid*.004,uTid*.006)))*smoothstep(.03,.22,h);
+            vec3 c=horisont(h,uGloed);
+            vec2 u=d.xz/(h+.13); float s=smoothstep(.44,.82,fb(vec3(u*1.12+uTid*.004,uTid*.006)))*smoothstep(.04,.24,h);
             float st=step(.9983,kh(floor(d*260.)))*smoothstep(.12,.5,h)*(1.-s);
             c+=st*vec3(.58,.66,.88);
             vec3 skaer=vec3(.028,.018,.014)*(1.-h*.58)+uGloed*.11;
             for(int i=0;i<5;i++){ vec3 q=normalize(uBlitzP[i].xyz-cameraPosition); skaer+=uBlitzF[i]*uBlitzP[i].w*.05*pow(max(dot(q,d),0.),10.); }
-            c+=s*skaer+uGloed*.022*exp(-h*3.); gl_FragColor=vec4(c,1.); }`,
+            c+=s*skaer; gl_FragColor=vec4(c,1.); }`,
       })
     );
     himmel.frustumCulled = false;
     himmel.renderOrder = -10;
     scene.add(himmel);
-    scene.fog = new T.FogExp2('#151014', 0.0018);
+    scene.fog = new T.FogExp2('#523d35', 0.0011);
     scene.add(new T.HemisphereLight('#3b5285', '#3d2515', 0.36));
 
     return {
@@ -2547,5 +3076,6 @@
   KL.BLITZ = BLITZ;
   KL.STOEJ = STOEJ;
   KL.BLITZGLSL = BLITZGLSL;
+  KL.HORISONTGLSL = HORISONTGLSL;
   KL.LAMPER = LAMPER;
 })();

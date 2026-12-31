@@ -191,7 +191,7 @@
           p*=iA.w; p.xz*=mix(1.,1.16,iB.w);
           float c=cos(iA.z),s=sin(iA.z); mat3 Y=mat3(c,0.,-s,0.,1.,0.,s,0.,c);
           p=Y*p; vN=Y*n; p.xz+=iA.xy; vP=p; gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }`,
-      fragmentShader: `varying vec3 vP,vN,vF; varying float vL,vAo,vSk; uniform vec3 uLamper[12]; uniform vec3 uTraeP; uniform float uTid; ${KL.STOEJ}${KL.BLITZGLSL}
+      fragmentShader: `varying vec3 vP,vN,vF; varying float vL,vAo,vSk; uniform vec3 uLamper[12]; uniform vec3 uTraeP; uniform float uTid; ${KL.STOEJ}${KL.BLITZGLSL}${KL.HORISONTGLSL}
         void main(){ vec3 n=normalize(vN),v=normalize(cameraPosition-vP);
           if(vL>.5&&n.y<.5){
             vec3 skF=mix(vec3(.95,.78,.58),vec3(.56,.74,1.),vSk);
@@ -205,7 +205,7 @@
           float kant=pow(1.-max(dot(n,v),0.),3.);
           vec3 c=vF*l*vAo*2.1+kant*l*vAo*.16;
           c*=.86+.28*ks(vP*19.);
-          float t=1.-exp(-length(cameraPosition-vP)*.0011); gl_FragColor=vec4(mix(c,vec3(.02,.012,.01),t),1.); }`,
+          gl_FragColor=vec4(dis(c,vP),1.); }`,
     });
     const net = new T.Mesh(g, m);
     net.frustumCulled = false;
