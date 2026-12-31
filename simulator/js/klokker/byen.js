@@ -2278,19 +2278,210 @@
     }
     hus(-78, 66, 26, 32, 23, 1, 6, true);
     hus(-78, 101, 26, 34, 27, 3, 6, true);
-    // Nord: avis- og kontorhuse med lysreklamer
+    // Strøgets indgangshuse (Frederiksberggade) på begge sider af gågaden (z ∈ [120, 140])
+    hus(-107, 104, 29, 28, 24, 2, 5.5, true);
+    hus(-79, 153, 32, 26, 25, 0, 5.5, true);
+    hus(-109, 153, 26, 26, 23, 3, 5.5, true);
+    // Nord: avis- og kontorhuse med lysreklamer (holder sig fri af H.C. Andersens Boulevard ved x = 51)
     hus(-42, 154, 38, 24, 28, 2, 5, true);
     hus(-1, 156, 40, 26, 24, 1, 6, true);
-    hus(38, 154, 34, 24, 30, 5, 5, true);
+    hus(35, 154, 30, 24, 30, 5, 5, true);
     // Vest: på den anden side af boulevarden
     hus(98, 46, 34, 60, 26, 4, 2, true);
     hus(98, 112, 34, 52, 24, 2, 6, true);
-    // Resten af byen: københavnske karréer med gårdrum, hjørnetårne og varierede tage (nul z-fighting mellem huse)
+
+    // Fiktiv fastfood-restaurant ved indgangen til Strøget: KONGEBURGER (hjørnet af hus(-78, 101))
+    {
+      const kbVindue = laerred(1024, 320, (g, B, H) => {
+        // Varmt, lyst fastfood-interiør med disk, menuboard og gæster
+        g.fillStyle = '#241414';
+        g.fillRect(0, 0, B, H);
+        const fag = B / 4;
+        for (let i = 0; i < 4; i++) {
+          const x = i * fag;
+          // Mørkerøde piller og aluminiumsrammer
+          g.fillStyle = '#6f1414';
+          g.fillRect(x, 0, 20, H);
+          g.fillRect(x + fag - 20, 0, 20, H);
+          g.fillRect(x, H - 38, fag, 38);
+          g.fillStyle = '#181414';
+          g.fillRect(x + 20, 12, fag - 40, H - 50);
+          // Lyst interiør (varmt hvid-gyldent loftlys)
+          const v = g.createLinearGradient(0, 18, 0, H - 42);
+          v.addColorStop(0, '#fff7de');
+          v.addColorStop(0.45, '#ffd786');
+          v.addColorStop(1, '#9c5222');
+          g.fillStyle = v;
+          g.fillRect(x + 26, 18, fag - 52, H - 60);
+          // Lysende rød/gul menuboard i baggrunden
+          g.fillStyle = '#c81d1d';
+          g.fillRect(x + 42, 42, fag - 84, 48);
+          g.fillStyle = '#ffd54f';
+          for (let j = 0; j < 3; j++) g.fillRect(x + 52 + j * 48, 52, 36, 10);
+          g.fillStyle = '#fff5d6';
+          for (let j = 0; j < 3; j++) g.fillRect(x + 52 + j * 48, 68, 30, 8);
+          // Disk- og gæstesilhuetter
+          g.fillStyle = 'rgba(34, 16, 12, 0.72)';
+          g.fillRect(x + 26, H - 102, fag - 52, 60);
+          if (i === 3) {
+            // Indgangsparti / glasdør mod hjørnet
+            g.strokeStyle = '#d8b068';
+            g.lineWidth = 6;
+            g.strokeRect(x + 42, 32, fag - 84, H - 76);
+            g.fillStyle = '#ffd54f';
+            g.fillRect(x + fag / 2 - 4, 130, 8, 58);
+          } else {
+            for (let k = 0; k < 2; k++) {
+              const gx = x + 68 + k * 76;
+              g.beginPath();
+              g.arc(gx, H - 122, 13, 0, 7);
+              g.fill();
+              g.fillRect(gx - 15, H - 109, 30, 34);
+            }
+          }
+        }
+      });
+      const kbVindMat = opsaet(
+        std({
+          map: tekstur(kbVindue, true, false),
+          emissiveMap: tekstur(kbVindue, true, false),
+          emissive: '#fff4dc',
+          emissiveIntensity: 1.25,
+          roughness: 0.24,
+          metalness: 0.15,
+        }),
+        { snavs: 0.1 }
+      );
+      const kbFascia = laerred(1024, 160, (g, B, H) => {
+        g.fillStyle = '#8b1010';
+        g.fillRect(0, 0, B, H);
+        g.fillStyle = '#ffca3a';
+        g.fillRect(0, 0, B, 12);
+        g.fillRect(0, H - 14, B, 14);
+        // Lille krone-ikon til venstre og højre
+        const krone = cx => {
+          g.fillStyle = '#ffd23f';
+          g.beginPath();
+          g.moveTo(cx - 26, H * 0.72);
+          g.lineTo(cx - 32, H * 0.3);
+          g.lineTo(cx - 12, H * 0.5);
+          g.lineTo(cx, H * 0.22);
+          g.lineTo(cx + 12, H * 0.5);
+          g.lineTo(cx + 32, H * 0.3);
+          g.lineTo(cx + 26, H * 0.72);
+          g.closePath();
+          g.fill();
+        };
+        krone(96);
+        krone(B - 96);
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.shadowColor = '#ffaa22';
+        g.shadowBlur = 18;
+        g.fillStyle = '#fff3c4';
+        g.font = '800 84px "Familjen Grotesk", sans-serif';
+        g.fillText('KONGEBURGER', B / 2, H * 0.52);
+        g.shadowBlur = 0;
+        g.fillStyle = '#ffd23f';
+        g.font = '700 22px "Familjen Grotesk", sans-serif';
+        g.fillText('STRØGET  ·  ÅBEN 24T', B / 2, H * 0.84);
+      });
+      const kbFasciaMat = new T.MeshBasicMaterial({
+        map: tekstur(kbFascia, true, false),
+        color: new T.Color(1.45, 1.45, 1.45),
+      });
+      // Østfacade mod Rådhuspladsen (x = -64.94, z = 104.2..118.0)
+      const kbOest = new T.Mesh(new T.PlaneGeometry(13.8, 3.65), kbVindMat);
+      kbOest.position.set(-64.94, 1.85, 111.1);
+      kbOest.rotation.y = Math.PI / 2;
+      scene.add(kbOest);
+      const kbSkOest = new T.Mesh(new T.PlaneGeometry(14.3, 1.18), kbFasciaMat);
+      kbSkOest.position.set(-64.42, 4.18, 111.2);
+      kbSkOest.rotation.y = Math.PI / 2;
+      scene.add(kbSkOest);
+      til('sort', kasse(0.62, 1.24, 14.4), -64.76, 3.56, 111.2);
+      // Nordfacade mod Strøget (z = 118.06, x = -78.8..-65.0)
+      const kbNord = new T.Mesh(new T.PlaneGeometry(13.8, 3.65), kbVindMat);
+      kbNord.position.set(-71.9, 1.85, 118.06);
+      scene.add(kbNord);
+      const kbSkNord = new T.Mesh(new T.PlaneGeometry(14.3, 1.18), kbFasciaMat);
+      kbSkNord.position.set(-71.8, 4.18, 118.58);
+      scene.add(kbSkNord);
+      til('sort', kasse(14.4, 1.24, 0.62), -71.8, 3.56, 118.24);
+      // Hjørneklods der lukker baldakinen rent i 90° hjørnet
+      til('sort', kasse(0.7, 1.24, 0.7), -64.72, 3.56, 118.28);
+
+      // Lodret dobbeltsidet neon-udhængsskilt ved indgangen til Strøget
+      const kbBlade = laerred(256, 768, (g, B, H) => {
+        g.fillStyle = '#5c0b0b';
+        g.fillRect(0, 0, B, H);
+        g.strokeStyle = '#ffd23f';
+        g.lineWidth = 14;
+        g.strokeRect(12, 12, B - 24, H - 24);
+        // Krone i toppen
+        g.fillStyle = '#ffd23f';
+        g.beginPath();
+        g.moveTo(B * 0.25, 120);
+        g.lineTo(B * 0.18, 52);
+        g.lineTo(B * 0.38, 86);
+        g.lineTo(B * 0.5, 40);
+        g.lineTo(B * 0.62, 86);
+        g.lineTo(B * 0.82, 52);
+        g.lineTo(B * 0.75, 120);
+        g.closePath();
+        g.fill();
+        // Lodret tekst
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.shadowColor = '#ff9d22';
+        g.shadowBlur = 16;
+        g.fillStyle = '#fff3c4';
+        g.font = '800 56px "Familjen Grotesk", sans-serif';
+        const bogst = ['K', 'O', 'N', 'G', 'E', 'B', 'U', 'R', 'G', 'E', 'R'];
+        bogst.forEach((ch, idx) => {
+          g.fillStyle = idx < 5 ? '#ffd23f' : '#fff5dc';
+          g.fillText(ch, B / 2, 168 + idx * 52);
+        });
+      });
+      const kbBladeMat = new T.MeshBasicMaterial({
+        map: tekstur(kbBlade, true, false),
+        color: new T.Color(1.55, 1.55, 1.55),
+      });
+      const bx = -63.65,
+        bz = 119.35,
+        bry = Math.PI / 4;
+      til('sort', kasse(0.22, 4.7, 1.58), bx, 5.1, bz, bry);
+      for (const s of [-1, 1]) {
+        const pl = new T.Mesh(new T.PlaneGeometry(1.48, 4.56), kbBladeMat);
+        pl.position.set(bx + Math.cos(bry) * 0.13 * s, 7.45, bz - Math.sin(bry) * 0.13 * s);
+        pl.rotation.y = bry + (s > 0 ? Math.PI / 2 : -Math.PI / 2);
+        scene.add(pl);
+      }
+      // Stålbeslag fra hjørnemuren ud til skiltet
+      for (const y of [5.8, 9.1]) til('sort', kasse(0.14, 0.14, 1.85), -64.45, y, 118.55, bry);
+    }
+
+    // Resten af byen: københavnske karréer med gårdrum, hjørnetårne og varierede tage (nul z-fighting, frie hovedgader og havneløb)
     const R = kval.by,
+      havnZ = x => -510 - x * 0.22,
+      HAVN_HB = 76,
+      overlapp = (x0, x1, z0, z1, ax0, ax1, az0, az1) =>
+        x0 < ax1 && x1 > ax0 && z0 < az1 && z1 > az0,
+      iHavn = (x0, x1, z0, z1, margin = 6) => {
+        const zc = havnZ((x0 + x1) / 2),
+          pad = HAVN_HB + margin + Math.abs(x1 - x0) * 0.12;
+        return z0 < zc + pad && z1 > zc - pad;
+      },
       haven = (x, z) => x > 78 && x < 330 && z < 4 && z > -240,
+      iTivoli = (x0, x1, z0, z1) => overlapp(x0, x1, z0, z1, 78, 332, -242, 6),
+      iGlypto = (x0, x1, z0, z1) => overlapp(x0, x1, z0, z1, 83, 168, -338, -252),
+      iBoulevard = (x0, x1, z0, z1) => overlapp(x0, x1, z0, z1, 49, 83, -1500, 1500),
+      iVesterVold = (x0, x1, z0, z1) => overlapp(x0, x1, z0, z1, -64.5, -48, -450, 140),
+      iStroeget = (x0, x1, z0, z1) => overlapp(x0, x1, z0, z1, -1500, -60, 120, 140),
       frit = (x0, x1, z0, z1) => x1 < -94 || x0 > 118 || z1 < -112 || z0 > 171;
-    const raekke = (x, z, l, ry) => {
+    const raekke = (x, z, l, ry, butik = false) => {
       // En husrække langs en gade. Længderetningen er x, før den drejes.
+      if (l < 8) return;
       const c = Math.cos(ry),
         q = Math.sin(ry);
       for (let a = -l / 2; a < l / 2 - 6;) {
@@ -2300,12 +2491,17 @@
           X = x + m * c,
           Z = z - m * q,
           afst = Math.hypot(X, Z),
-          flad = afst > 210 && r() < 0.14,
-          h = flad ? 17.5 + r() * 10.5 : 13.8 + r() * 8.4,
+          flad = !butik && afst > 210 && r() < 0.14,
+          h = flad ? 17.5 + r() * 10.5 : 14.5 + r() * 8.2,
           th = 3.6 + r() * 2.8,
           d = 11.4,
-          stil = flad ? (r() < 0.65 ? 4 : 2) : Math.floor(r() * 6);
-        til('by' + stil, bykasse(bUse, h, d, Math.floor(r() * 4) * 0.25), X, 0, Z, ry);
+          stil = flad ? (r() < 0.65 ? 4 : 2) : Math.floor(r() * 6),
+          yBase = butik ? 4.46 : 0;
+        if (butik) {
+          til('butik', butikkasse(bUse - 0.16, 4.24, d - 0.16), X, 0, Z, ry);
+          til('sort', kasse(bUse + 0.36, 0.24, d + 0.62), X, 4.22, Z, ry);
+        }
+        til('by' + stil, bykasse(bUse, h - yBase, d, Math.floor(r() * 4) * 0.25), X, yBase, Z, ry);
         til('kalk', kasse(bUse + 0.04, 0.36, d + 0.64), X, h - 0.32, Z, ry);
         if (flad) {
           // Moderne mørk tagterrasse med lav brystning og teknikrum
@@ -2368,38 +2564,270 @@
     };
     const KB = 84,
       KD = 100,
-      GADE = 15;
+      GADE = 15,
+      okByg = (x0, x1, z0, z1) =>
+        frit(x0, x1, z0, z1) &&
+        !iTivoli(x0, x1, z0, z1) &&
+        !iGlypto(x0, x1, z0, z1) &&
+        !iBoulevard(x0, x1, z0, z1) &&
+        !iVesterVold(x0, x1, z0, z1) &&
+        !iStroeget(x0, x1, z0, z1) &&
+        !iHavn(x0, x1, z0, z1, 6);
+    const bygKaree = (x0, x1, z0, z1, stroegetNord = false, stroegetSyd = false) => {
+      const b = x1 - x0,
+        d = z1 - z0,
+        x = (x0 + x1) / 2,
+        z = (z0 + z1) / 2;
+      if (b < 14 || d < 14) return;
+      if (okByg(x0, x1, z1 - 12, z1)) raekke(x, z1 - 6, b, 0, stroegetNord);
+      if (okByg(x0, x1, z0, z0 + 12)) raekke(x, z0 + 6, b, Math.PI, stroegetSyd);
+      // Øst/vest-rækker afkortes til d - 26, så tagudhæng og gesimser aldrig støder sammen i karréhjørnerne
+      if (d >= 34) {
+        if (okByg(x1 - 12, x1, z0 + 13, z1 - 13)) raekke(x1 - 6, z, d - 26, Math.PI / 2);
+        if (okByg(x0, x0 + 12, z0 + 13, z1 - 13)) raekke(x0 + 6, z, d - 26, -Math.PI / 2);
+      }
+      // Klassiske københavnske hjørnetårne/kobberspir på udvalgte karréhjørner
+      if (Math.hypot(x, z) > 170 && r() < 0.36) {
+        const sx = r() < 0.5 ? -1 : 1,
+          sz = r() < 0.5 ? -1 : 1,
+          hx = x + sx * (b / 2 - 5.4),
+          hz = z + sz * (d / 2 - 5.4);
+        if (okByg(hx - 5, hx + 5, hz - 5, hz + 5)) {
+          const hh = 22.5 + r() * 4.5,
+            ch = 6.5 + r() * 3.5;
+          til('by' + Math.floor(r() * 6), bykasse(8.8, hh, 8.8, r()), hx, 0, hz);
+          til('kalk', kasse(9.3, 0.45, 9.3), hx, hh, hz);
+          til('kobber', kegle(5.2, ch, 8), hx, hh + 0.45 + ch / 2, hz);
+        }
+      }
+    };
     for (let gx = -Math.ceil(R / KB); gx <= R / KB; gx++)
       for (let gz = -Math.ceil(R / KD); gz <= R / KD; gz++) {
-        const x = gx * KB + 11,
-          z = gz * KD + 30,
-          b = KB - GADE,
-          d = KD - GADE;
-        if (Math.hypot(x, z - 30) > R) continue;
-        const ok = (x0, x1, z0, z1) => frit(x0, x1, z0, z1) && !haven((x0 + x1) / 2, (z0 + z1) / 2);
-        if (ok(x - b / 2, x + b / 2, z + d / 2 - 12, z + d / 2)) raekke(x, z + d / 2 - 6, b, 0);
-        if (ok(x - b / 2, x + b / 2, z - d / 2, z - d / 2 + 12))
-          raekke(x, z - d / 2 + 6, b, Math.PI);
-        // Øst/vest-rækker afkortes til d - 26, så tagudhæng og gesimser aldrig støder sammen i karréhjørnerne
-        if (ok(x + b / 2 - 12, x + b / 2, z - d / 2 + 13, z + d / 2 - 13))
-          raekke(x + b / 2 - 6, z, d - 26, Math.PI / 2);
-        if (ok(x - b / 2, x - b / 2 + 12, z - d / 2 + 13, z + d / 2 - 13))
-          raekke(x - b / 2 + 6, z, d - 26, -Math.PI / 2);
-        // Klassiske københavnske hjørnetårne/kobberspir på udvalgte karréhjørner
-        if (Math.hypot(x, z) > 170 && r() < 0.36) {
-          const sx = r() < 0.5 ? -1 : 1,
-            sz = r() < 0.5 ? -1 : 1,
-            hx = x + sx * (b / 2 - 5.4),
-            hz = z + sz * (d / 2 - 5.4);
-          if (ok(hx - 5, hx + 5, hz - 5, hz + 5)) {
-            const hh = 22.5 + r() * 4.5,
-              ch = 6.5 + r() * 3.5;
-            til('by' + Math.floor(r() * 6), bykasse(8.8, hh, 8.8, r()), hx, 0, hz);
-            til('kalk', kasse(9.3, 0.45, 9.3), hx, hh, hz);
-            til('kobber', kegle(5.2, ch, 8), hx, hh + 0.45 + ch / 2, hz);
+        const cx = gx * KB + 11,
+          cz = gz * KD + 30,
+          b0 = KB - GADE,
+          d0 = KD - GADE;
+        if (Math.hypot(cx, cz - 30) > R) continue;
+        // Klip karréer der grænser op til H.C. Andersens Boulevard (gx = 1) og Vester Voldgade (gx = -1)
+        let x0 = cx - b0 / 2,
+          x1 = cx + b0 / 2,
+          z0 = cz - d0 / 2,
+          z1 = cz + d0 / 2;
+        if (gx === 1) x0 = Math.max(x0, 84.5);
+        if (gx === -1) x1 = Math.min(x1, -65.5);
+        // Split karréer langs Strøget (gz = 1, x < -60) i en syd- og nordside med butiksfacader mod gågaden
+        if (gz === 1 && x1 <= -60) {
+          bygKaree(x0, x1, z0, 119.5, true, false);
+          bygKaree(x0, x1, 140.5, z1, false, true);
+        } else {
+          bygKaree(x0, x1, z0, z1);
+        }
+      }
+
+    // Strøget (Frederiksberggade): julebelysning / lysguirlander tværs over gågaden
+    for (let gx = -68; gx >= -220; gx -= 16) {
+      const seg = 8,
+        zA = 119.6,
+        zB = 140.4;
+      for (let s = 0; s < seg; s++) {
+        const t0 = s / seg,
+          t1 = (s + 1) / seg,
+          zz0 = zA + (zB - zA) * t0,
+          zz1 = zA + (zB - zA) * t1,
+          yy0 = 11.3 - Math.sin(t0 * Math.PI) * 1.55,
+          yy1 = 11.3 - Math.sin(t1 * Math.PI) * 1.55,
+          dx = zz1 - zz0,
+          dy = yy1 - yy0,
+          len = Math.hypot(dx, dy);
+        const w = new T.CylinderGeometry(0.035, 0.035, len, 5)
+          .rotateX(Math.PI / 2 - Math.atan2(dy, dx))
+          .translate(gx, (yy0 + yy1) / 2, (zz0 + zz1) / 2);
+        til('sort', w, 0, 0, 0);
+      }
+      // Lysende julestjerne midt på hver guirlande
+      til('lampe', new T.OctahedronGeometry(0.32, 0), gx, 9.65, 130);
+    }
+
+    // Ny Carlsberg Glyptotek: klassicistisk kunstmuseum syd for Tivoli langs H.C. Andersens Boulevard
+    {
+      const GX = 124,
+        GZ = -296,
+        GB = 68,
+        GD = 68;
+      // Sandstenssokkel, rød murstenskrop, kalkstensbånd og hovedgesims
+      til('kalk', kasse(GB + 1.2, 2.8, GD + 1.2), GX, 0, GZ);
+      til('mur', kasse(GB, 14.8, GD), GX, 2.8, GZ);
+      til('kalk', kasse(GB + 0.7, 0.55, GD + 0.7), GX, 9.6, GZ);
+      til('kalk', kasse(GB + 1.4, 1.15, GD + 1.4), GX, 17.6, GZ);
+      // Tagflader i mørkt skifer/kobber omkring Vinterhaven
+      til('skifer', kasse(GB - 0.8, 1.8, GD - 0.8), GX, 18.75, GZ);
+      // Høje oplyste gallerivinduer langs vest-, nord- og sydfacaderne
+      for (let i = -3; i <= 3; i++) {
+        const dz = i * 8.2;
+        if (Math.abs(i) >= 2) {
+          // Vestfacade mod boulevarden (uden for portikoen)
+          for (const wy of [6.4, 13.4]) {
+            til(
+              'rude',
+              rudePlan(2.5, 4.2, i * 0.4, wy * 0.2),
+              GX - GB / 2 - 0.08,
+              wy,
+              GZ + dz,
+              -Math.PI / 2
+            );
+            til('kalk', kasse(0.28, 0.3, 3.0), GX - GB / 2 - 0.12, wy - 2.25, GZ + dz);
+          }
+        }
+        // Nordfacade mod Tivoli og sydfacade mod havnen
+        for (const [zf, ry] of [
+          [GZ + GD / 2 + 0.08, 0],
+          [GZ - GD / 2 - 0.08, Math.PI],
+        ]) {
+          for (const wy of [6.4, 13.4]) {
+            til('rude', rudePlan(2.5, 4.2, i * 0.3, wy * 0.2), GX + dz, wy, zf, ry);
           }
         }
       }
+      // Klassisk søjleportiko mod H.C. Andersens Boulevard (x = 84.5..90)
+      const px = GX - GB / 2;
+      til('granit', kasse(5.4, 0.8, 22), px - 2.7, 0, GZ);
+      til('granit', kasse(4.2, 0.8, 20.6), px - 2.1, 0.8, GZ);
+      til('granit', kasse(3.2, 1.2, 19.4), px - 1.6, 1.6, GZ);
+      // Varmt oplyst indgangsparti bag søjlerne
+      til('rude', rudePlan(11.2, 8.6, 0.2, 0.1), px - 0.09, 7.6, GZ, -Math.PI / 2);
+      // 6 klassiske kalkstenssøjler
+      for (let i = 0; i < 6; i++) {
+        const sz = GZ - 8.0 + i * 3.2;
+        til('kalk', cyl(0.56, 0.68, 12.2, 12), px - 2.8, 8.9, sz);
+        til('kalk', kasse(1.5, 0.55, 1.5), px - 2.8, 14.95, sz);
+      }
+      // Portikoens entablatur og trekantsgavl (tympanon)
+      til('kalk', kasse(4.4, 2.2, 20.4), px - 2.0, 15.5, GZ);
+      const tymp = KL.saml([
+        flade([
+          [-2.2, 0, -10.4],
+          [-2.2, 0, 10.4],
+          [-2.2, 4.4, 0],
+        ]),
+        flade([
+          [2.2, 0, 10.4],
+          [2.2, 0, -10.4],
+          [2.2, 4.4, 0],
+        ]),
+        flade([
+          [-2.2, 0, 10.4],
+          [2.2, 0, 10.4],
+          [2.2, 4.4, 0],
+          [-2.2, 4.4, 0],
+        ]),
+        flade([
+          [2.2, 0, -10.4],
+          [-2.2, 0, -10.4],
+          [-2.2, 4.4, 0],
+          [2.2, 4.4, 0],
+        ]),
+      ]);
+      til('kalk', tymp, px - 2.0, 17.7, GZ);
+      // Den ikoniske Vinterhave-kuppel: oplyst glastromle + patineret grøn kobberkuppel + lanterne
+      til('kalk', cyl(17.2, 17.8, 3.6, 20), GX, 22.3, GZ);
+      // Oplyst varm glaskrans i tromlen (ses tydeligt over Tivolis trætoppe)
+      til('rude', cyl(16.9, 16.9, 3.2, 20, true), GX, 25.7, GZ);
+      til('kalk', cyl(17.5, 17.5, 0.7, 20), GX, 27.6, GZ);
+      // Trappet patineret grøn kobberkuppel
+      til('kobber', cyl(13.2, 16.9, 3.6, 20), GX, 29.75, GZ);
+      til('kobber', cyl(6.4, 13.2, 3.2, 20), GX, 33.15, GZ);
+      // Glastop-lanterne med varmt lys og forgyldt spir
+      til('rude', cyl(3.4, 3.6, 2.8, 12, true), GX, 36.15, GZ);
+      til('kobber', kegle(4.1, 2.9, 12), GX, 38.95, GZ);
+      til('guld', new T.SphereGeometry(0.62, 10, 8), GX, 40.6, GZ);
+    }
+
+    // Langebro over Københavns Havn (x = 66, spænder z = -444..-606 i forlængelse af H.C. Andersens Boulevard)
+    {
+      const LX = 66,
+        LZ0 = -444,
+        LZ1 = -606,
+        LZM = (LZ0 + LZ1) / 2,
+        LHB = (LZ0 - LZ1) / 2,
+        LB = 29.0,
+        broY = z => {
+          const u = (z - LZM) / LHB;
+          return 0.3 + 7.6 * Math.max(0, 1 - u * u);
+        };
+      // Mørkegrøn Kaj Gottlob-stålfarve til brodragere og de to karakteristiske brotårne
+      mat.broGroen = opsaet(std({ color: '#24443b', roughness: 0.62, metalness: 0.38 }), {
+        snavs: 0.25,
+      });
+      // Buet brodæk i 14 rene segmenter
+      const NSEG = 14;
+      for (let i = 0; i < NSEG; i++) {
+        const za = LZ0 + ((LZ1 - LZ0) * i) / NSEG,
+          zb = LZ0 + ((LZ1 - LZ0) * (i + 1)) / NSEG,
+          zm = (za + zb) / 2,
+          ya = broY(za),
+          yb = broY(zb),
+          ym = (ya + yb) / 2,
+          dz = zb - za,
+          dy = yb - ya,
+          len = Math.hypot(dz, dy),
+          vip = Math.atan2(dy, -dz);
+        // Mørk kørebaneplade
+        const pl = kasse(LB, 0.55, len + 0.25)
+          .translate(0, -0.55, 0)
+          .rotateX(vip)
+          .translate(LX, ym, zm);
+        til('sort', pl, 0, 0, 0);
+        // Mørkegrønne stål-dragerbjælker og rækværk på begge sider
+        for (const s of [-1, 1]) {
+          const dr = kasse(1.15, 2.2, len + 0.22)
+            .translate(0, -2.15, 0)
+            .rotateX(vip)
+            .translate(LX + s * (LB / 2 - 0.6), ym, zm);
+          til('broGroen', dr, 0, 0, 0);
+          const rk = kasse(0.24, 1.15, len + 0.15)
+            .translate(0, 0.02, 0)
+            .rotateX(vip)
+            .translate(LX + s * (LB / 2 - 0.2), ym, zm);
+          til('sort', rk, 0, 0, 0);
+        }
+      }
+      // 4 kraftige granit-bropiller i havnevandet med runde strømpiller
+      for (const pz of [-476, -507, -543, -574]) {
+        const ph = broY(pz) - 1.5;
+        til('granit', kasse(LB + 3.2, ph + 1.5, 4.6), LX, -1.0, pz);
+        for (const s of [-1, 1]) {
+          til('granit', cyl(2.3, 2.5, ph + 1.5, 12), LX + s * (LB / 2 + 1.6), (ph - 0.5) / 2, pz);
+        }
+      }
+      // De to ikoniske mørkegrønne Kaj Gottlob-kontroltårne ved klapfaget midt på broen
+      for (const s of [-1, 1]) {
+        const tx = LX + s * (LB / 2 + 2.2),
+          tz = LZM;
+        // Granitfundament i vandet
+        til('granit', kasse(5.6, 5.2, 9.2), tx, -1.0, tz);
+        // Slankt modernistisk grønt brotårn (skaft + let afrundede gavle)
+        til('broGroen', kasse(4.4, 15.2, 7.6), tx, 4.2, tz);
+        til('broGroen', cyl(2.15, 2.25, 15.2, 12), tx, 11.8, tz - 3.6);
+        til('broGroen', cyl(2.15, 2.25, 15.2, 12), tx, 11.8, tz + 3.6);
+        // Udkraget kontrolrum øverst med 360° varmt lysende panoramavinduer
+        til('broGroen', kasse(5.0, 0.75, 8.6), tx, 19.3, tz);
+        til('rude', kasse(4.75, 3.1, 8.2), tx, 20.05, tz);
+        // Udhængende flad mørkegrøn tagskive og lille mast
+        til('broGroen', kasse(5.8, 0.65, 9.6), tx, 23.15, tz);
+        til('sort', cyl(0.08, 0.14, 3.2, 6), tx, 25.4, tz);
+        til('lampe', new T.SphereGeometry(0.28, 8, 6), tx, 27.0, tz);
+      }
+      // Langebros karakteristiske gadelygter langs begge sider
+      for (let pz = LZ0 - 12; pz >= LZ1 + 12; pz -= 18) {
+        const py = broY(pz);
+        for (const s of [-1, 1]) {
+          const lx = LX + s * (LB / 2 - 1.1);
+          til('sort', cyl(0.08, 0.12, 7.2, 6), lx, py + 3.6, pz);
+          til('lampe', new T.SphereGeometry(0.32, 8, 6), lx - s * 0.6, py + 7.2, pz);
+        }
+      }
+    }
+
     // Træer i forlystelseshaven og langs boulevarden
     mat.trae2 = opsaet(std({ color: '#26281a', roughness: 1 }), { snavs: 0.9 });
     const traeet = (x, z, h) => {
@@ -2459,10 +2887,10 @@
       [-580, 250, 92, 'spir'],
       [-310, 340, 68, 'kuppel'],
       [250, 440, 74, 'spir'],
-      [-240, -430, 88, 'sandsten'],
+      [-240, -340, 88, 'sandsten'],
       [510, 70, 68, 'spir'],
       [-160, 580, 66, 'spir'],
-      [-740, -210, 94, 'spir'],
+      [-740, -180, 94, 'spir'],
       [340, -180, 48, 'hoejhus'],
       [480, -340, 56, 'hoejhus'],
       [-690, 540, 76, 'kuppel'],
@@ -2528,6 +2956,16 @@
           nr = (nx, ny, nz) => [nx * co + nz * si, ny, -nx * si + nz * co],
           hx = bw / 2,
           hz = bd / 2;
+        // Hold havneløbet, H.C. Andersens Boulevard, Strøget, Tivoli og Glyptoteket fri for ydre karréer
+        const pad = Math.hypot(hx, hz) + 6;
+        if (
+          Math.abs(cz - havnZ(cx)) < HAVN_HB + pad ||
+          (cx + pad > 48 && cx - pad < 84) ||
+          (cx < -50 && cz + pad > 118 && cz - pad < 142) ||
+          iTivoli(cx - pad, cx + pad, cz - pad, cz + pad) ||
+          iGlypto(cx - pad, cx + pad, cz - pad, cz + pad)
+        )
+          continue;
         skubSide(
           pt(-hx, 0, hz),
           pt(hx, 0, hz),
@@ -2687,7 +3125,7 @@
     const blinker = [
       skilt('DPS NYT', -42, 35, 141.6, 24, 5.4, Math.PI, '#ffefe0', true),
       skilt('HAVBLIK KAFFE', -1, 31, 142.6, 28, 4.6, Math.PI, '#ff4a4a'),
-      skilt('TREKANTEN', 38, 37.5, 141.6, 25, 5.5, Math.PI, '#53c8ff', true),
+      skilt('TREKANTEN', 35, 37.5, 141.6, 23, 5.5, Math.PI, '#53c8ff', true),
       skilt('Hotel Skiftesporet', -64.6, 28.8, 34, 24, 2.7, Math.PI / 2, '#ffbf66'),
       skilt('PAUSEKARTOFLEN', -64.6, 27, 66, 24, 3.2, Math.PI / 2, '#ffd23f'),
       skilt('VEJRFORLIGET', 80.6, 30, 46, 34, 5, -Math.PI / 2, '#8df0c0', true),
@@ -2721,6 +3159,153 @@
       til('sort', new T.CylinderGeometry(0.5, 0.14, 0.18, 12), p.x, 8.75, p.z);
       til('lampe', new T.SphereGeometry(0.32, 12, 8), p.x, 8.35, p.z);
     }
+
+    // Rådhuspladsen Metro-nedgang (M3 Cityringen): matsort trappeskakt, rulletrapper, glasværn, glaselevator og M-pylon
+    const MX = -22,
+      MZ = 116;
+    {
+      mat.metroSort = opsaet(std({ color: '#1b1d22', roughness: 0.48, metalness: 0.28 }), {
+        snavs: 0.18,
+      });
+      mat.metroStaal = opsaet(std({ color: '#8f98a2', roughness: 0.34, metalness: 0.72 }), {
+        snavs: 0.12,
+      });
+      mat.metroLys = new T.MeshBasicMaterial({ color: new T.Color(1.4, 1.32, 1.15) });
+      // Underjordisk skakt (y = -4.2..0, skåret gennem jordmat i x ∈ [-27.4, -16.6], z ∈ [113.8, 118.2])
+      til('metroSort', kasse(10.8, 4.25, 0.28), MX, -4.25, MZ - 2.26);
+      til('metroSort', kasse(10.8, 4.25, 0.28), MX, -4.25, MZ + 2.26);
+      til('metroSort', kasse(0.28, 4.25, 4.7), MX - 5.45, -4.25, MZ);
+      // Granitgulv nederst + oplyst underjordisk stationsvæg/forhal i bagenden
+      til('granit', kasse(11.0, 0.25, 4.6), MX, -4.45, MZ);
+      til('metroLys', kasse(0.14, 2.8, 3.6), MX - 5.24, -4.1, MZ);
+      // Varmt underjordisk loftlys over den dybe ende
+      til('metroSort', kasse(3.5, 0.26, 4.6), MX - 3.7, -0.34, MZ);
+      til('metroLys', kasse(2.4, 0.08, 3.4), MX - 3.6, -0.42, MZ);
+      // Lyse vandrette Cityringen-panelfuger langs indervæggene
+      for (const s of [-1, 1])
+        for (const ly of [-1.2, -2.5])
+          til('metroStaal', kasse(10.2, 0.06, 0.06), MX, ly, MZ + s * 2.08);
+      // Sydlige halvdel: 14 granittrin ned mod stationen (x = -17.0..-25.4)
+      for (let i = 0; i < 14; i++) {
+        const sx = MX + 4.9 - i * 0.58,
+          sy = -0.32 - i * 0.29;
+        til('granit', kasse(0.62, 0.34, 1.95), sx, sy, MZ - 1.1);
+      }
+      // Nordlige halvdel: to rustfri rulletrapper med lysende håndlistestriber der starter rent ved gadeniveau
+      const rulleLen = Math.hypot(8.4, 3.85),
+        rulleVip = Math.atan2(3.85, 8.4);
+      for (const rz of [MZ + 0.15, MZ + 1.1, MZ + 1.98]) {
+        const bal = kasse(rulleLen, 0.88, 0.14)
+          .translate(0, -0.1, 0)
+          .rotateZ(rulleVip)
+          .translate(MX + 0.6, -1.98, rz);
+        til('metroStaal', bal, 0, 0, 0);
+        const led = kasse(rulleLen - 0.3, 0.06, 0.16)
+          .translate(0, 0.78, 0)
+          .rotateZ(rulleVip)
+          .translate(MX + 0.6, -1.98, rz);
+        til('metroLys', led, 0, 0, 0);
+      }
+      for (const rz of [MZ + 0.62, MZ + 1.54]) {
+        const baand = kasse(rulleLen, 0.24, 0.82)
+          .translate(0, -0.24, 0)
+          .rotateZ(rulleVip)
+          .translate(MX + 0.6, -1.98, rz);
+        til('metroSort', baand, 0, 0, 0);
+      }
+      // Granitkarm omkring de 3 lukkede sider over gadeniveau (nul z-fighting med jorden)
+      til('granit', kasse(11.3, 0.28, 0.44), MX - 0.1, 0.01, MZ - 2.38);
+      til('granit', kasse(11.3, 0.28, 0.44), MX - 0.1, 0.01, MZ + 2.38);
+      til('granit', kasse(0.46, 0.28, 5.2), MX - 5.55, 0.01, MZ);
+      til('granit', kasse(0.45, 0.05, 4.8), MX + 5.42, 0.01, MZ);
+      // Slankt stål- og glasværn over granitkarmen
+      const glasMat = new T.MeshStandardMaterial({
+        color: '#a8c4d4',
+        transparent: true,
+        opacity: 0.34,
+        roughness: 0.12,
+        metalness: 0.25,
+        depthWrite: false,
+      });
+      for (const s of [-1, 1]) {
+        const glPan = new T.Mesh(new T.BoxGeometry(10.9, 1.02, 0.06), glasMat);
+        glPan.position.set(MX - 0.05, 0.8, MZ + s * 2.36);
+        scene.add(glPan);
+        til('metroStaal', kasse(11.1, 0.07, 0.09), MX - 0.05, 1.32, MZ + s * 2.36);
+        for (let px = MX - 5.4; px <= MX + 5.4; px += 2.7)
+          til('sort', kasse(0.08, 1.08, 0.08), px, 0.28, MZ + s * 2.36);
+      }
+      const glBag = new T.Mesh(new T.BoxGeometry(0.06, 1.02, 4.72), glasMat);
+      glBag.position.set(MX - 5.55, 0.8, MZ);
+      scene.add(glBag);
+      til('metroStaal', kasse(0.09, 0.07, 4.82), MX - 5.55, 1.32, MZ);
+      til('sort', kasse(0.08, 1.08, 0.08), MX - 5.55, 0.28, MZ);
+
+      // Glaselevator-kiosk lige vest for nedgangen (slanke stålskinner, gennemtrængeligt glas og varmt loftslys)
+      const EX = MX - 8.2,
+        EZ = MZ;
+      til('granit', kasse(2.7, 0.14, 2.7), EX, 0.01, EZ);
+      til('metroSort', kasse(2.8, 0.24, 2.8), EX, 3.02, EZ);
+      for (const sx of [-1.24, 1.24])
+        for (const sz of [-1.24, 1.24]) til('sort', kasse(0.12, 2.9, 0.12), EX + sx, 0.14, EZ + sz);
+      // Indre rustfri skakt-ramme og dæmpet varmt loftlys i elevatoren
+      til('metroStaal', kasse(0.16, 2.85, 1.65), EX - 0.88, 0.15, EZ);
+      til('metroStaal', kasse(1.3, 0.12, 0.12), EX + 1.18, 2.35, EZ);
+      til('metroLys', kasse(1.75, 0.08, 1.75), EX, 2.9, EZ);
+      const elGlas = new T.Mesh(new T.BoxGeometry(2.44, 2.82, 2.44), glasMat);
+      elGlas.position.set(EX, 1.56, EZ);
+      scene.add(elGlas);
+
+      // Københavns Metro M-pylon (totem) ved indgangen: høj slank sort stålpylon med belyst M3-skilt
+      const PX = MX + 6.5,
+        PZ = MZ + 2.75;
+      til('metroSort', kasse(0.76, 5.2, 0.26), PX, 0, PZ);
+      til('metroStaal', kasse(0.82, 0.12, 0.32), PX, 0.02, PZ);
+      const mSkilt = laerred(256, 768, (g, B, H) => {
+        g.fillStyle = '#14171c';
+        g.fillRect(0, 0, B, H);
+        // Øverste hvide/røde Metro M-emblem
+        g.fillStyle = '#ffffff';
+        g.beginPath();
+        g.arc(B / 2, 138, 86, 0, 7);
+        g.fill();
+        g.fillStyle = '#d41b2c';
+        g.font = '800 124px "Familjen Grotesk", sans-serif';
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.fillText('M', B / 2, 146);
+        // Cityringen rød M3-cirkel
+        g.fillStyle = '#d41b2c';
+        g.beginPath();
+        g.arc(B / 2, 310, 56, 0, 7);
+        g.fill();
+        g.fillStyle = '#ffffff';
+        g.font = '800 56px "Familjen Grotesk", sans-serif';
+        g.fillText('M3', B / 2, 314);
+        // Stationsnavn
+        g.fillStyle = '#f2f5fa';
+        g.font = '700 32px "Familjen Grotesk", sans-serif';
+        g.fillText('Rådhus-', B / 2, 434);
+        g.fillText('pladsen', B / 2, 474);
+        g.fillStyle = '#9aa6b8';
+        g.font = '600 24px "Familjen Grotesk", sans-serif';
+        g.fillText('METRO', B / 2, 540);
+        // Rød accentstribe nederst
+        g.fillStyle = '#d41b2c';
+        g.fillRect(28, 608, B - 56, 12);
+      });
+      const mSkiltMat = new T.MeshBasicMaterial({
+        map: tekstur(mSkilt, true, false),
+        color: new T.Color(1.45, 1.45, 1.45),
+      });
+      for (const s of [-1, 1]) {
+        const pl = new T.Mesh(new T.PlaneGeometry(0.68, 2.05), mSkiltMat);
+        pl.position.set(PX, 3.95, PZ + s * 0.14);
+        pl.rotation.y = s > 0 ? 0 : Math.PI;
+        scene.add(pl);
+      }
+    }
+
     // Søjlen med lurblæserne (korrekt sten-skala i meter på skaft og kapitæl)
     til('granit', kasse(3.8, 0.55, 3.8), -46, 0, 84);
     til('granit', kasse(3.2, 1.1, 3.2), -46, 0.55, 84);
@@ -2853,7 +3438,7 @@
       til('granit', cyl(3.4, 3.6, 0.7, 24), JX, 0.35, JZ);
     }
 
-    // Bløde atmosfæriske lysglorier om gadelygter, portallamper, julestjerne og klokkestokværkets projektører
+    // Bløde atmosfæriske lysglorier om gadelygter, portallamper, julestjerne, Metro, KONGEBURGER, Glyptoteket og Langebro
     {
       const gp = [],
         gf = [],
@@ -2871,6 +3456,17 @@
       glorie(TX - 3.15, 72.18, TZ + 3.35, [1.0, 0.66, 0.3], 2.4);
       glorie(TX + 3.15, 72.18, TZ + 3.35, [1.0, 0.66, 0.3], 2.4);
       glorie(TX, 72.18, TZ - 3.35, [1.0, 0.66, 0.3], 2.4);
+      // Metro M3-pylon og varmt stationsskær op fra nedgangen
+      glorie(MX + 6.5, 4.7, MZ + 2.75, [1.0, 0.34, 0.3], 3.2);
+      glorie(MX - 2.4, 0.8, MZ, [1.0, 0.88, 0.72], 4.6);
+      // KONGEBURGER varmt hjørneskær ved Strøgets indgang
+      glorie(-63.6, 7.6, 119.4, [1.0, 0.62, 0.24], 5.2);
+      // Ny Carlsberg Glyptoteks Vinterhave-kuppel og portiko
+      glorie(124, 26.5, -296, [1.0, 0.78, 0.42], 14.0);
+      glorie(88, 10.0, -296, [1.0, 0.72, 0.38], 9.0);
+      // Langebros to oplyste kontroltårne over havneløbet
+      glorie(49.3, 21.8, -525, [1.0, 0.82, 0.46], 11.5);
+      glorie(82.7, 21.8, -525, [1.0, 0.82, 0.46], 11.5);
       const gg = new T.BufferGeometry();
       gg.setAttribute('position', new T.Float32BufferAttribute(gp, 3));
       gg.setAttribute('farve', new T.Float32BufferAttribute(gf, 3));
@@ -2890,7 +3486,7 @@
       scene.add(new T.Points(gg, gm));
     }
 
-    // Lys i det fjerne: gader, ydre byglimt mod horisonten, haven med forlystelser og boulevarden
+    // Lys i det fjerne: gader, Strøgets guirlander, ydre byglimt, Tivoli, boulevarden og Langebro
     {
       const p = [],
         f = [],
@@ -2901,7 +3497,10 @@
         };
       const varm = [1, 0.62, 0.3];
       const fri = (x, z) =>
-        Math.hypot(x, z) < R && !(x > -94 && x < 118 && z > -112 && z < 171) && !haven(x, z);
+        Math.hypot(x, z) < R &&
+        !(x > -94 && x < 118 && z > -112 && z < 171) &&
+        !haven(x, z) &&
+        !iHavn(x - 2, x + 2, z - 2, z + 2, 2);
       for (let i = -12; i <= 12; i++)
         for (let z = -R; z <= R; z += 25) {
           const x = 53 + i * 84,
@@ -2914,15 +3513,52 @@
             xx = Math.floor(x / 25) * 25 + 12.5;
           if (fri(xx, z)) til2(xx, 7.5, z, varm, 2.2);
         }
-      // Organiske fjerne bylys ud mod horisonten (fra R ud til 1380 m), så byen glider naturligt ud i disen
+      // Organiske fjerne bylys ud mod horisonten (fra R ud til 1380 m), undtagen over havnevandet
       for (let i = 0; i < 1100; i++) {
         const rad = R * 0.85 + Math.pow(q(), 0.78) * (1380 - R * 0.85),
           vink = q() * 6.2831853,
-          lysf = q() < 0.14 ? [1, 0.85, 0.62] : q() < 0.22 ? [0.95, 0.35, 0.22] : varm;
-        til2(Math.cos(vink) * rad, 5 + q() * 14, Math.sin(vink) * rad, lysf, 1.3 + q() * 1.2);
+          xx = Math.cos(vink) * rad,
+          zz = Math.sin(vink) * rad;
+        if (Math.abs(zz - havnZ(xx)) < HAVN_HB + 8) continue;
+        const lysf = q() < 0.14 ? [1, 0.85, 0.62] : q() < 0.22 ? [0.95, 0.35, 0.22] : varm;
+        til2(xx, 5 + q() * 14, zz, lysf, 1.3 + q() * 1.2);
       }
-      for (let z = -100; z < 330; z += 26)
-        for (const x of [52.5, 79.5, -61]) til2(x, 9, z, varm, 2.5);
+      // H.C. Andersens Boulevard gadelygter hele vejen ned til Langebro (samt Vester Voldgade)
+      for (let z = -438; z < 360; z += 26) {
+        til2(52.5, 9, z, varm, 2.6);
+        til2(79.5, 9, z, varm, 2.6);
+        if (z > -280 && z < 140) til2(-61, 9, z, varm, 2.4);
+      }
+      // Langebro: buede brolamper, sejladslanterner og billygter over havneløbet
+      for (let pz = -456; pz >= -594; pz -= 18) {
+        const u = (pz + 525) / 81,
+          py = 0.3 + 7.6 * Math.max(0, 1 - u * u);
+        til2(52.0, py + 7.2, pz, [1, 0.74, 0.38], 3.2);
+        til2(80.0, py + 7.2, pz, [1, 0.74, 0.38], 3.2);
+      }
+      // Røde baglygter og varme forlygter langs boulevarden og over Langebro
+      for (let pz = -640; pz <= -220; pz += 38) {
+        const u = (pz + 525) / 81,
+          py = pz < -444 && pz > -606 ? 0.3 + 7.6 * Math.max(0, 1 - u * u) : 0;
+        til2(60.5, py + 1.1, pz, [1.0, 0.92, 0.78], 1.7);
+        til2(71.5, py + 1.1, pz + 14, [1.0, 0.22, 0.16], 1.7);
+      }
+      // Kaj-lys langs begge sider af Københavns Havn
+      for (let kx = -320; kx <= 440; kx += 28) {
+        if (kx > 46 && kx < 86) continue;
+        const hz = havnZ(kx);
+        til2(kx, 6.2, hz + HAVN_HB + 3, varm, 2.1);
+        til2(kx, 6.2, hz - HAVN_HB - 3, varm, 2.1);
+      }
+      // Strøgets julebelysning (tætte gyldne lysguirlander tværs over gågaden)
+      for (let gx = -68; gx >= -220; gx -= 16) {
+        for (let k = 0; k <= 12; k++) {
+          const t = k / 12,
+            zz = 120.2 + t * 19.6,
+            yy = 11.2 - Math.sin(t * Math.PI) * 1.55;
+          til2(gx, yy, zz, [1.0, 0.78, 0.4], k === 6 ? 1.55 : 1.15);
+        }
+      }
       const farver = [
         [1, 0.3, 0.25],
         [1, 0.75, 0.3],
@@ -2965,7 +3601,7 @@
     }
     scene.add(statisk);
 
-    // Jorden: våde fliser med spejling, strækker sig langt ud til horisonten (4400 x 4400 m) så kanten aldrig ses
+    // Jorden: våde fliser med spejling, Strøget, Metro-skakt og Københavns Havn mod Langebro
     const JG = 4400,
       bel = belaegning();
     for (const t of Object.values(bel)) t.repeat.set(JG / 9.6, JG / 9.6);
@@ -2983,7 +3619,7 @@
       s.fragmentShader = s.fragmentShader
         .replace(
           '#include <common>',
-          '#include <common>\nuniform sampler2D uSpejl; uniform mat4 uSpejlM; uniform float uSpejlS;'
+          '#include <common>\nuniform sampler2D uSpejl; uniform mat4 uSpejlM; uniform float uSpejlS; uniform float uTid;'
         )
         .replace(
           'totalEmissiveRadiance+=diffuseColor.rgb*till;',
@@ -3001,21 +3637,42 @@
         .replace(
           'vec3 vn=inverseTransformDirection(normal,viewMatrix);',
           `vec2 jp=vVerd.xz;
-          float fl=smoothstep(-52.,-48.,jp.x)*(1.-smoothstep(50.,53.,jp.x))*smoothstep(-5.,-2.,jp.y)*(1.-smoothstep(133.,137.,jp.y));
+          // Udskæring til Rådhuspladsen Metro-nedgang (M3)
+          if(jp.x>-27.4 && jp.x<-16.6 && jp.y>113.8 && jp.y<118.2) discard;
+          float flPlads=smoothstep(-52.,-48.,jp.x)*(1.-smoothstep(50.,53.,jp.x))*smoothstep(-5.,-2.,jp.y)*(1.-smoothstep(137.,141.,jp.y));
+          float flStroeg=(1.-smoothstep(-52.,-46.,jp.x))*smoothstep(119.,121.,jp.y)*(1.-smoothstep(139.,141.,jp.y));
+          float fl=max(flPlads,flStroeg);
           float have=smoothstep(80.,84.,jp.x)*(1.-smoothstep(326.,332.,jp.x))*smoothstep(-242.,-238.,jp.y)*(1.-smoothstep(0.,4.,jp.y));
+          float hz=-510.-jp.x*.22;
+          float dh=abs(jp.y-hz);
+          float vand=1.-smoothstep(74.,77.,dh);
+          float kaj=smoothstep(75.,76.5,dh)*(1.-smoothstep(79.,82.,dh));
           diffuseColor.rgb=mix(mix(vec3(.032,.033,.038)*(.7+.6*gr),vec3(.032,.034,.024),have),diffuseColor.rgb,fl);
-          float bl=step(51.,jp.x)*step(jp.x,81.)*smoothstep(640.,420.,abs(jp.y)); float str=max(step(abs(jp.x-58.5),.09),step(abs(jp.x-72.5),.09))*step(.45,fract(jp.y/9.))+step(abs(jp.x-65.5),.12);
+          diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.095,.092,.088)*(.8+.35*gr),kaj);
+          float bl=step(51.,jp.x)*step(jp.x,81.)*(1.-vand)*smoothstep(640.,420.,abs(jp.y));
+          float str=max(step(abs(jp.x-58.5),.09),step(abs(jp.x-72.5),.09))*step(.45,fract(jp.y/9.))+step(abs(jp.x-65.5),.12);
           diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42),bl*min(str,1.)*(.5+.5*gr));
+          diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.008,.018,.034),vand);
           vec3 vn=inverseTransformDirection(normal,viewMatrix);`
         )
         .replace(
           'totalEmissiveRadiance+=diffuseColor.rgb*till;',
-          `vec2 g1=vec2(mod(jp.x-11.+42.,84.)-42.,jp.y); float gade=1.-fl;
+          `vec2 g1=vec2(mod(jp.x-11.+42.,84.)-42.,jp.y); float gade=(1.-fl)*(1.-vand);
           float indre=1.-smoothstep(${(R * 0.72).toFixed(1)},${(R * 1.08).toFixed(1)},length(jp));
           vec2 q1=vec2(abs(g1.x)-42.,mod(jp.y,25.)-12.5), q2=vec2(mod(jp.x,25.)-12.5,abs(mod(jp.y-30.+50.,100.)-50.)-50.);
           float pl=1./(1.+dot(q1,q1)*.028)+1./(1.+dot(q2,q2)*.028);
           float ydreLys=(.25+.75*ks(vec3(jp*.014,1.7)))*(1.-indre)*(1.-smoothstep(950.,1550.,length(jp)));
           till+=vec3(1.,.58,.27)*(pl*pl*indre*11.+ydreLys*1.35)*gade*(1.-have*.85);
+          // Varmt butiksskær ned ad Strøget
+          till+=vec3(1.,.68,.34)*flStroeg*exp(-max(-jp.x-64.,0.)*.0065)*1.25;
+          // Københavns Havn: dybt midnatsblåt vand med bølgeglimt og varme refleksioner fra Langebro og kajen
+          if(vand>.01){
+            float boelge=.5+.5*sin(jp.x*.38+uTid*1.1+ks(vec3(jp*.09,uTid*.12))*5.5);
+            float broRef=exp(-pow((jp.x-66.)/18.,2.))*.95;
+            float kajRef=exp(-max(76.-dh,0.)*.14)*.38;
+            vec3 himRef=vec3(.006,.013,.026)+vec3(.012,.010,.014)*boelge;
+            totalEmissiveRadiance+=vand*(himRef+vec3(1.,.62,.28)*(broRef+kajRef)*boelge*.34);
+          }
           totalEmissiveRadiance+=diffuseColor.rgb*till;`
         );
     };
@@ -3064,6 +3721,7 @@
         Math.hypot(x - JX, z - JZ) < 6.4 ||
         Math.hypot(x + 18, z - 52) < 7 ||
         Math.hypot(x + 46, z - 84) < 3 ||
+        (x > MX - 10.2 && x < MX + 7.8 && z > MZ - 3.6 && z < MZ + 4.2) ||
         (Math.abs(x - 27) < 11 && Math.abs(z - 11) < 4.5) ||
         (Math.abs(x) < 6 && z < 7) ||
         LAMPER.slice(0, 12).some(l => Math.hypot(x - l.x, z - l.z) < 0.8),
